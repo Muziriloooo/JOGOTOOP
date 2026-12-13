@@ -1,11 +1,11 @@
-# Formato de carreira v8
+# Formato de carreira v9
 
 IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
 
 | Campo JSON | Conteúdo |
 |---|---|
-| version | 8 na gravação, 1 a 8 na leitura |
-| player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
+| version | 9 na gravação, 1 a 9 na leitura |
+| player | Nome, idade inicial, perfil, aparência, dificuldade opcional e semente de 0 a 999999 |
 | history | Comandos válidos em ordem de execução |
 | date | Milissegundos desde a época Unix |
 | checksum | FNV-1a de 32 bits em hexadecimal sobre o JSON dos campos anteriores em ordem de esquema, por unidade UTF-16 |
@@ -32,7 +32,11 @@ Históricos anteriores à v7 começam sem filiais externas, contratos ou conselh
 
 A v8 acrescenta `stage` (projeto e reforço), `bake` (três quantidades inteiras), `pilot` (plano e anúncios), `scenario` (cenário, compra e preço) e `retry` (cenário). A ordem dos projetos, das receitas, das mensalidades e dos exercícios faz parte da versão. O leitor rejeita esses comandos em versões anteriores. O histórico reconstitui dias de procura, perdas e consumo antigos, sem aplicar benefícios retroativos. Guarda-se o placar pelo histórico de tentativas. O arquivo `tests/fixtures/resultado-v7.json` foi gerado com o motor anterior a partir de Ipe-Global.json e permite comparar contratos, saldos consolidados, conselho e relógio.
 
-A próxima gravação usa a v8. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v8. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+A v9 admite `player.difficulty` com os nomes Iniciante, Normal, Realista ou Especialista. O campo ausente mantém o modo Normal, inclusive nas cópias de partidas antigas. O comando `contribute` registra o aporte à matriz em centavos. O leitor recusa esse comando e o campo de dificuldade em arquivos v1 a v8. O arquivo `tests/fixtures/resultado-v8.json` guarda saldos, projetos, assinaturas, conselho e embarques de Ipe-Estrategia.json antes da mudança.
+
+O menu reconstrói partidas em blocos, tanto na importação quanto ao usar a cópia anterior. Só apresenta a carreira depois de conferir o arquivo e executar todas as ações. Preferências de áudio, texto, contraste, movimento, atalhos e pausa automática ficam na chave local `preferences`, separadas dos dados econômicos.
+
+A próxima gravação usa a v9. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v9. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
 
 ## Backup
 

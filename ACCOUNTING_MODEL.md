@@ -129,3 +129,9 @@ A equipe de projeto é contratada por etapa. O custo, incluindo reforço ou retr
 Na padaria, o caixa paga o custo das encomendas e recebe a receita de serviços do turno. As assinaturas geram receita de serviços e despesa de hospedagem a cada 360 horas. O lançamento ocorre no fim do ciclo, antes dos cancelamentos. O modelo simplifica a competência para ciclos completos. Não provisiona frações de assinatura no fechamento. Publicidade é despesa de marketing na campanha. O tributo do varejo incide sobre vendas de mercadorias. O modelo não acrescenta tributação de serviços.
 
 A fábrica leva a energia efetiva para a produção em elaboração. As porções úteis recebem o custo total da ordem. Economia estimada, emissões, indicadores de assinatura e fichas dos exercícios não geram lançamentos adicionais.
+
+## Aportes posteriores
+
+O comando `contribute` transfere centavos disponíveis da carteira pessoal para a matriz. O lançamento debita caixa e credita capital social. O fluxo de financiamento e o patrimônio líquido sobem pelo valor transferido. A soma do patrimônio da rede e do dinheiro pessoal permanece constante. Uma filial recebe recursos por repasse da rede.
+
+O aporte não gera receita, juros ou limite adicional de empréstimos. A simulação de saldo livre subtrai do caixa a estimativa de obrigações usada pela mentoria. Valores projetados não são lançamentos. Cada nível altera as condições econômicas e preserva o método das partidas dobradas.

@@ -157,16 +157,26 @@ export function evaluate(cap: Capacity, mix: number[]) {
 export function optimize(cap: Capacity) {
   let best = [0, 0, 0],
     optimum = 0
-  for (let a = 0; a <= cap.items[0].orders; a++)
-    for (let b = 0; b <= cap.items[1].orders; b++)
-      for (let c = 0; c <= cap.items[2].orders; c++) {
-        const mix = [a, b, c],
-          plan = evaluate(cap, mix)
-        if (plan.valid && plan.margin > optimum) {
-          best = mix
-          optimum = plan.margin
-        }
+  // Fixados pães e tortas, a margem dos biscoitos é positiva. Só o maior
+  // valor viável pode ser ótimo. Mantemos a ordem original de desempate.
+  const [bread, pie, cookie] = cap.items
+  for (let a = 0; a <= bread.orders; a++) {
+    for (let b = 0; b <= pie.orders; b++) {
+      const c = Math.min(
+        cookie.orders,
+        Math.floor((cap.oven - a * bread.oven - b * pie.oven) / cookie.oven),
+        Math.floor((cap.labor - a * bread.labor - b * pie.labor) / cookie.labor),
+        Math.floor((cap.cash - a * bread.cost - b * pie.cost) / cookie.cost),
+      )
+      if (c < 0) break
+      const margin =
+        a * (bread.price - bread.cost) + b * (pie.price - pie.cost) + c * (cookie.price - cookie.cost)
+      if (margin > optimum) {
+        best = [a, b, c]
+        optimum = margin
       }
+    }
+  }
   return { best, optimum }
 }
 export function impact(

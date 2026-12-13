@@ -1,0 +1,183 @@
+{
+  "balances": {
+    "cash": 566844,
+    "foreignDue": 0,
+    "fxResult": 53,
+    "deposit": 50000,
+    "accrual": 65,
+    "portfolio": 67145,
+    "income": -1165,
+    "variation": 2985,
+    "fees": 162291,
+    "stake": 0,
+    "businessAssets": 480000,
+    "businessDebt": -195000,
+    "goodwill": 340644,
+    "equityIncome": 0,
+    "disposal": 0,
+    "services": -472176,
+    "serviceCost": 654400,
+    "distributions": 0,
+    "stock": 312978,
+    "transit": 0,
+    "fixed": 180000,
+    "equipment": 0,
+    "raw": 0,
+    "inbound": 0,
+    "wip": 0,
+    "finished": 0,
+    "maintenance": 0,
+    "freight": 20203,
+    "loss": -7500,
+    "due": 0,
+    "capital": -1800000,
+    "internalCash": 0,
+    "internalStock": 0,
+    "marketing": 18000,
+    "training": 0,
+    "penalties": 0,
+    "suppliers": 0,
+    "sales": -2177704,
+    "cost": 1301101,
+    "rent": 90750,
+    "pay": 164000,
+    "tax": 71296,
+    "wear": 7500,
+    "loan": 0,
+    "interest": 0,
+    "receivable": 143290,
+    "advance": 20000
+  },
+  "stages": [
+    [
+      {
+        "start": 372,
+        "end": 378,
+        "cost": 30000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      },
+      {
+        "start": 378,
+        "end": 390,
+        "cost": 30000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      },
+      {
+        "start": 390,
+        "end": 396,
+        "cost": 30000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      }
+    ],
+    [
+      {
+        "start": 396,
+        "end": 402,
+        "cost": 50000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      },
+      {
+        "start": 402,
+        "end": 414,
+        "cost": 50000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      },
+      {
+        "start": 414,
+        "end": 420,
+        "cost": 50000,
+        "late": 0,
+        "issue": false,
+        "fast": false
+      }
+    ],
+    [
+      {
+        "start": 420,
+        "end": 432,
+        "cost": 24500,
+        "late": 0,
+        "issue": true,
+        "fast": false
+      }
+    ],
+    []
+  ],
+  "app": {
+    "clients": 17,
+    "price": 2900,
+    "due": 780,
+    "next": 780,
+    "cycles": 1,
+    "spent": 18000,
+    "added": 17,
+    "lastAdded": 17,
+    "previous": 0,
+    "left": 0,
+    "revenue": 0
+  },
+  "board": {
+    "role": 1,
+    "director": 0,
+    "until": 720,
+    "mandate": {
+      "market": 0,
+      "id": 0,
+      "limit": 60000,
+      "spent": 10620,
+      "loads": 1
+    },
+    "loads": 1,
+    "log": [
+      {
+        "hour": 372,
+        "text": "Ana Braga enviou 30 un. de Café especial para Buenos Aires."
+      },
+      {
+        "hour": 360,
+        "text": "Comitê aprovou reposição de Café especial em Buenos Aires."
+      },
+      {
+        "hour": 360,
+        "text": "Mandato de 30 dias • Ana Braga"
+      },
+      {
+        "hour": 360,
+        "text": "Conselho constituído • CFO"
+      }
+    ]
+  },
+  "shipments": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "incoming": null,
+  "outgoing": {
+    "market": 2,
+    "id": 2,
+    "qty": 25,
+    "lock": true,
+    "start": 360,
+    "due": 432,
+    "foreign": 26775,
+    "original": 143290,
+    "current": 143290,
+    "cost": 152873,
+    "fee": 2150
+  },
+  "hour": 420
+}

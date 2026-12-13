@@ -2,11 +2,20 @@
 
 Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
-Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
+Jogo de estratégia em português para navegador desktop. A carreira começa em São Paulo, com R$ 20 mil na dificuldade Normal. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
 
-## Versão 0.8.0 • Gestão e novos negócios
+## Versão 0.9.0 • Dificuldade, áudio e acessibilidade
 
 Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
+
+Para experimentar a fase 9, use **Carregar jogo → Importar carreira** e escolha [Ipe-Realista.json](examples/Ipe-Realista.json). A loja está aberta no Centro e o relógio começa pausado. Há uma ordem de café quase pronta e 65 unidades de mel a caminho.
+
+1. Em **Crédito → Capital próprio**, simule um aporte de R$ 2.000 e compare o saldo livre projetado com a reserva pessoal. Confirme para transferir o dinheiro ou volte para avaliar o crédito emergencial.
+2. Em **Configurações**, ajuste texto, contraste, animações, pausa automática e atalhos. Na aba **Áudio**, cada categoria pode ser silenciada com volume zero. A música começa após uma interação com a página.
+3. Retome com **1**, visite a fábrica e avance até a conclusão do lote. Em **Cidade**, acompanhe a iluminação ao fim do dia. O modo econômico limita o desenho do cenário a cerca de 20 quadros por segundo.
+4. Para comparar condições iniciais, crie uma nova carreira. As dificuldades Iniciante, Normal, Realista e Especialista começam respectivamente com R$ 25 mil, R$ 20 mil, R$ 18 mil e R$ 16 mil. A escolha também muda aluguel, sazonalidade da procura, concorrência e exigência patrimonial para financiamento.
+
+## Gestão e novos negócios
 
 Para testar a fase 8, abra **Carregar jogo → Importar carreira**, escolha [Ipe-Estrategia.json](examples/Ipe-Estrategia.json) e abra **Gestão** na barra lateral. Role a barra para baixo se necessário. As ações da padaria, do software e dos projetos afetam a matriz, inclusive ao visitar outra loja.
 
@@ -92,7 +101,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.8.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.9.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -105,7 +114,11 @@ Para transferir uma carreira da versão anterior, use **Menu → Exportar** no j
 | Pausar ou retomar | Espaço ou botão no rodapé |
 | Velocidade | 1×, 2×, 5× e 10× |
 | Saltar no calendário | Avançar, até um dia, uma semana ou o encerramento do mês |
-| Fechar janela ou abrir menu | Esc |
+| Construir pelo teclado | C, escolha o móvel, use as setas no piso e confirme com Enter |
+| Abrir Estoque, Finanças, Gestão ou Tempo | E, F, G ou T |
+| Retomar em 1×, 2×, 5× ou 10× | 1, 2, 3 ou 4 |
+| Consultar valores dos gráficos | Tab até a barra de datas e setas, Home ou End |
+| Cancelar construção, fechar janela ou abrir menu | Esc |
 | Alterar som, dicas, contraste ou animações | Configurações |
 | Fazer backup | Menu → Exportar |
 | Restaurar um backup | Carregar jogo → Importar carreira |
@@ -128,6 +141,7 @@ Abra o endereço informado pelo Vite. Use o mesmo navegador, perfil e endereço 
 | Comando | Resultado |
 |---|---|
 | npm test | Testes de regras, contabilidade e simulações |
+| node scripts/balance.mjs | Simula 36 carreiras de 12 meses e confere os saldos e a restauração |
 | npm run build | Verificação TypeScript e compilação em dist |
 | npm run preview | Servidor da compilação existente |
 | npm run portable | Compila e gera dist/Business-Empire.html |
@@ -143,4 +157,4 @@ Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](EC
 
 ## Recursos e licenças
 
-Cenários originais de capa, cidade e loja gerados com OpenAI para o projeto. Personagens, mobiliário, veículos, marca e efeitos sonoros são produzidos com Canvas, SVG e Web Audio. Barlow e Manrope via Fontsource usam SIL Open Font License. Lucide inclui ícones sob ISC e MIT. React, React DOM, Scheduler e Zod usam MIT. O HTML portátil inclui os avisos de licença das bibliotecas distribuídas. As versões estão em package-lock.json.
+Cenários originais de capa, cidade e loja gerados com OpenAI para o projeto. Personagens, mobiliário, veículos, marca, músicas originais e efeitos sonoros são produzidos com Canvas, SVG e Web Audio. Barlow e Manrope via Fontsource usam SIL Open Font License. Lucide inclui ícones sob ISC e MIT. React, React DOM, Scheduler e Zod usam MIT. O HTML portátil inclui os avisos de licença das bibliotecas distribuídas. As versões estão em package-lock.json.

@@ -1,3 +1,4 @@
+import { difficulty } from './difficulty'
 import type { Game } from '../game/engine'
 import { post, statement } from './accounting'
 export const principal = 600000,
@@ -32,7 +33,7 @@ export function growthEligible(g: Game) {
     g.creditMonth === null &&
     !!m &&
     statement(m, g.months.at(-2)).net > 0 &&
-    s.equity >= 1000000 &&
+    s.equity >= difficulty(g).equity &&
     s.liabilities === 0 &&
     g.book.balances.cash >= cashLimit
   )

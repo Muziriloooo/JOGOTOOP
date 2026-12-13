@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.9.0 • 13 de dezembro de 2026
+
+- Quatro dificuldades, crédito de expansão ajustado, aporte da reserva pessoal e exemplo Ipe-Realista.json. Leitura de v1 a v9 e gravação em v9.
+- Iluminação no fim da tarde, instalação de móveis, chegada de estoque e circulação de clientes. Dois temas instrumentais originais, cinco canais e volume geral.
+- Texto ampliável, gráficos navegáveis por data, contraste, redução de movimentos, atalhos, construção por teclado e pausa ao sair da aba.
+- HTML portátil reduzido de 21,1 MB para 13,1 MB. Restauração em blocos e cálculo da produção ótima com menos combinações. Em seis leituras locais de uma carreira de 1.800 turnos de padaria e 3.607 comandos, a mediana do leitor síncrono caiu de 194 ms para 32 ms. O tempo varia por máquina e histórico.
+- Passaram 128 testes de simulação, 30 testes no Chromium em Linux e a compilação TypeScript e Vite. O portátil carregou cidade e loja com a rede bloqueada. O ensaio de equilíbrio validou 36 carreiras. A abertura direta no Windows e a avaliação auditiva por jogadores continuam pendentes.
+
 ## 0.8.0 • 13 de dezembro de 2026
 
 - Gestão com gráfico de procura, estatística descritiva, regressão linear, previsão e comparação das políticas de reposição da loja.

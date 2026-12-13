@@ -9,14 +9,16 @@
 - [x] 6 • Carteiras separadas, Business Exchange, renda fixa, avaliação de projetos e empresas, aquisições integrais, fusão por incorporação, holding e demonstrações consolidadas.
 - [x] 7 • Seis mercados externos, cinco moedas, comércio com risco cambial, filiais, conselho, diretoria e delegação de reposições.
 - [x] 8 • Cenários históricos, estatística avançada, pesquisa operacional, projetos, sustentabilidade e novos segmentos.
-- [ ] 9 • Refinamento de animação, áudio, acessibilidade, desempenho e equilíbrio.
+- [x] 9 • Refinamento de animação, áudio, acessibilidade, desempenho e equilíbrio.
 - [ ] 10 • Sincronização, mods e multijogador após validação do jogo local.
 
 ## Próximo ciclo
 
-A fase 9 refina animações, áudio, acessibilidade, desempenho e balanceamento. Verificar o uso do teclado e o contraste dos gráficos, o tempo de retomada de carreiras longas e a dificuldade de recuperar caixa após investir na matriz. Preservar as etapas, clientes e cargas de Ipe-Estrategia.json.
+A fase 10 começa pela sincronização opcional de carreiras. Definir como conciliar duas gravações divergentes sem perder o histórico local e validar exportação e restauração offline antes de integrar um serviço. Mods, editor de cenários, aplicativo e multijogador são frentes posteriores. Manter os exemplos das fases 8 e 9 como referências de compatibilidade.
 
 ## Limites desta entrega
+
+A fase 9 mantém o português brasileiro e a resolução adaptada à janela. A escala de texto afeta a interface HTML. A arte em pixel e as legendas desenhadas no cenário usam o zoom. O teste de balanceamento cobre estratégias automatizadas. Ainda é preciso avaliar conforto de leitura, som e dificuldade com jogadores e tecnologias assistivas.
 
 A fase 8 trabalha com uma equipe de projeto, quatro projetos e dois negócios agregados na matriz. A otimização resolve um turno da padaria. A gestão de filas e a otimização de rotas com várias paradas ficam para ampliação. Os oito exercícios históricos usam parâmetros fictícios. A revisão das fontes originais continua pendente.
 

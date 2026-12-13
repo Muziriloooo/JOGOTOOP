@@ -67,3 +67,12 @@ A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de co
 - `strategy.ts` valida os projetos, calcula o uso de recursos da padaria, enumera combinações viáveis e trata aquisição e renovação de assinantes. A matriz conclui os projetos e fatura assinaturas no último intervalo do ciclo, antes de fechar o mês. O consumo industrial é contabilizado ao iniciar a ordem. Não se recalcula um lote em produção.
 - `history.ts` mantém fichas, preços, estoques e recordes de cada exercício separados dos livros financeiros. As ações usam o mesmo histórico validado da carreira.
 - `Strategy.tsx` apresenta os seis painéis e reutiliza os comandos normais de compra, pedido e importação. Só a seleção de abas, produtos e parâmetros ainda não confirmados é local à interface.
+
+## Refinamento na fase 9
+
+- `systems/difficulty.ts` concentra os coeficientes econômicos. Motor, jornal, consultoria e crédito usam o mesmo nível. A semente permanece independente da dificuldade.
+- `ui/audio.ts` sintetiza as duas músicas e os efeitos com Web Audio. Um único contexto criado por interação serve cinco canais de ganho. O sequenciador agenda notas no relógio de áudio e suspende a reprodução quando a página fica oculta. As ações da simulação nunca dependem da reprodução.
+- `ui/Settings.tsx` valida os valores salvos e mantém preferências anteriores. `SeriesReader` expõe a data e o valor dos gráficos por meio de controles nativos. A construção permite percorrer a grade com setas. Os atalhos de gestão ficam inativos nas janelas.
+- `game/World.tsx` suspende o desenho do fundo sob uma janela e interrompe a atualização contínua em modo reduzido quando não há deslocamento. O modo econômico limita a frequência de desenho do mapa e da loja, sem mudar o intervalo de avanço da carreira. Cada cenário fica embutido apenas uma vez no HTML e a cena herda o fundo do contêiner.
+- `persistence/save.ts` compartilha um gerador de reprodução entre o leitor síncrono e o menu. O menu cede tempo ao navegador quando o processamento acumulado supera 12 ms em uma verificação de bloco. Leitura do JSON, validação inicial e checksum ainda são síncronos.
+- Na padaria, fixadas as quantidades dos dois primeiros produtos, cada lote adicional de biscoitos tem margem positiva. O terceiro lote é limitado pelo menor valor entre procura, forno, equipe e caixa disponíveis. Essa redução preserva a ordem de desempate da enumeração completa. Reavaliar a premissa de margem positiva ao mudar as receitas.

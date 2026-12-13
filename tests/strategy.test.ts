@@ -53,7 +53,7 @@ it('preserva saldos, contratos, remessa e mandato do exemplo v7 e reconstitui a 
   }).toEqual(original)
   expect(g.world.offices[0].cargo?.qty).toBe(30)
   expect(analyze(g.strategy.observations[0], 14)?.data.length).toBe(14)
-  expect(encode(g).version).toBe(8)
+  expect(encode(g).version).toBe(9)
   check(g)
 })
 it('mede dispersão, preço e tendência só em dias completos, inclusive com faltas', () => {

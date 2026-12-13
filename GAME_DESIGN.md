@@ -86,3 +86,13 @@ O painel Gestão pausa o relógio. A aba Demanda usa a loja visitada. Compare pr
 A padaria aceita uma combinação diária de três encomendas. A comparação com a solução ótima fica disponível após a escolha. O lançamento de Agenda na Nuvem permite testar um produto mínimo viável para lojistas, contratar anúncios e rever o preço nas renovações. Os dois projetos ambientais mudam as próximas ordens e turnos. O jogador acompanha as porções recuperadas e a economia de energia em relação ao mesmo volume sem melhorias.
 
 Os oito exercícios históricos duram até três rodadas cada e permitem repetição. A meta é preservar a reserva inicial. Cada cenário pode ser retomado separadamente. O primeiro projeto, uma combinação ótima e a preservação da reserva concedem experiência pela prática. Cinco conquistas registram marcos de gestão, otimização, assinaturas, impacto e história.
+
+## Fase 9 • Ritmo, apresentação e recuperação
+
+O jogador escolhe a dificuldade na criação da carreira. A opção Normal reproduz a economia anterior. A escolha afeta o varejo e o crédito de expansão. Dicas e acessibilidade ficam disponíveis em todos os níveis. É possível investir a reserva pessoal em capital social para atravessar uma falta de caixa sem contrair outro empréstimo.
+
+Os clientes desaceleram nas paradas. A instalação de móveis, o recebimento e os valores das vendas têm sinais visuais próprios. O fim da tarde muda a luz da cidade e do salão. Os veículos acendem os faróis. As animações são ilustrativas e o resultado de cada operação continua vindo do motor.
+
+Dois temas instrumentais originais acompanham o menu e a carreira. Os ambientes incluem loja, escritório, trânsito e maquinário. A trilha começa após interação. Volume geral, música, ambiente, interações, vendas e avisos são ajustáveis separadamente. Os eventos importantes têm retorno visual mesmo com o áudio desligado.
+
+A interface permite texto em 100%, 110% e 120%, alto contraste, foco de teclado na construção, consulta dos gráficos por data e pausa ao ocultar a página. O navegador informa a preferência inicial por movimento reduzido. As escolhas explícitas do jogador prevalecem.

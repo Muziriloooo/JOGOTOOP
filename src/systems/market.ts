@@ -17,10 +17,10 @@ export function demand(
   profile: number,
   price: number,
   rival: number,
+  season: number = eventAt(h)[1],
 ) {
   const rush = [4, 5, 9, 10].includes(h % 12) ? 1.52 : 0.86
-  const potential =
-    0.43 * traffic * rush * eventAt(h)[1] * (0.78 + rep / 200) * (profile === 1 ? 1.08 : 1)
+  const potential = 0.43 * traffic * rush * season * (0.78 + rep / 200) * (profile === 1 ? 1.08 : 1)
   const factor = Math.max(0, Math.min(1.8, 1 + 2.8 * (1 - price / rival)))
   return Math.floor(random(seed, h, i + 10) + potential * factor)
 }

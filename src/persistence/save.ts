@@ -16,6 +16,7 @@ const format = z.object({
     z.literal(6),
     z.literal(7),
     z.literal(8),
+    z.literal(9),
   ]),
   player: profile,
   history: z.array(action).max(historyLimit),
@@ -29,13 +30,17 @@ function checksum(data: string) {
   return (n >>> 0).toString(16)
 }
 export function encode(g: Game, date = Date.now()): Save {
-  const data = { version: 8 as const, player: g.player, history: structuredClone(g.history), date }
+  const data = { version: 9 as const, player: g.player, history: structuredClone(g.history), date }
   return { ...data, checksum: checksum(JSON.stringify(data)) }
 }
-export function decode(input: unknown) {
+function* replay(input: unknown): Generator<number, Game> {
   const { checksum: hash, ...data } = format.parse(input)
   if (checksum(JSON.stringify(data)) !== hash) throw Error('Arquivo corrompido')
+  if (data.version < 9 && data.player.difficulty !== undefined)
+    throw Error('Dificuldade incompatível com versão anterior')
   const g = create(data.player)
+  let index = 0,
+    hours = 0
   for (const a of data.history) {
     if (data.version === 1 && (a.type === 'order' || a.type === 'borrow' || a.type === 'mix'))
       throw Error('Comando incompatível com v1')
@@ -71,9 +76,37 @@ export function decode(input: unknown) {
       throw Error('Comando internacional incompatível com versão anterior')
     if (data.version < 8 && strategyActions.some((s) => s.shape.type.value === a.type))
       throw Error('Comando de gestão incompatível com versão anterior')
+    if (data.version < 9 && a.type === 'contribute')
+      throw Error('Aporte incompatível com versão anterior')
     run(g, a)
+    index++
+    if (a.type === 'advance') hours += a.hours
+    if (index % 128 === 0 || hours >= 720) {
+      hours = 0
+      yield index / data.history.length
+    }
   }
   return g
+}
+export function decode(input: unknown) {
+  const steps = replay(input)
+  let result = steps.next()
+  while (!result.done) result = steps.next()
+  return result.value
+}
+// A reconstrução é local. Só expomos a carreira depois de validar o histórico inteiro.
+export async function restore(input: unknown, progress: (percent: number) => void) {
+  const steps = replay(input)
+  let last = performance.now()
+  for (;;) {
+    const result = steps.next()
+    if (result.done) return result.value
+    if (performance.now() - last >= 12) {
+      progress(Math.floor(result.value * 100))
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      last = performance.now()
+    }
+  }
 }
 type Slot = { id: string; current: Save; previous?: Save }
 let db: Promise<IDBDatabase> | undefined

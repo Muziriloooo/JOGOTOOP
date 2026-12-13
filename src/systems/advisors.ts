@@ -1,3 +1,4 @@
+import { shopRent, seasonalDemand } from './difficulty'
 import type { Game } from '../game/engine'
 import { activeStore, stores, networkBalance } from './network'
 import { statement } from './accounting'
@@ -71,11 +72,7 @@ export const instruments = [
 ] as const
 export function fixed(g: Game) {
   if (g.site < 0) return 0
-  return (
-    Math.round(districts[g.site].rent * (g.player.profile === 0 ? 0.9 : 1)) +
-    payroll(g.workers) +
-    industrialRent(g)
-  )
+  return shopRent(g) + payroll(g.workers) + industrialRent(g)
 }
 export function obligations(g: Game) {
   const b = g.book.balances
@@ -164,11 +161,11 @@ export function coach(root: Game, index: number, id: number, brl: (v: number) =>
       ' de lucro bruto. O custo de um lote só entra na DRE quando a mercadoria é vendida.',
     season[0] +
       ' altera a procura da cidade em ' +
-      Math.round((season[1] - 1) * 100) +
+      Math.round((seasonalDemand(g) - 1) * 100) +
       '%. ' +
       local[0] +
       ' no bairro. Juntos, os dois fatores levam a procura a ' +
-      Math.round(season[1] * local[1] * 100) +
+      Math.round(seasonalDemand(g) * local[1] * 100) +
       '% da base, antes de preço e reputação.',
     'Com ' +
       brl(b.cash) +

@@ -19,7 +19,7 @@ it('reproduz a rede v4 com fábrica e viagem, sem alterar o balanço', () => {
   const g = decode(factory)
   expect(g).toMatchObject(snapshot)
   expect(g.academy.jobs).toBe(0)
-  expect(encode(g).version).toBe(8)
+  expect(encode(g).version).toBe(9)
   expect(g.branches[0].cargo?.receipt.qty).toBe(68)
   advance(g, 2)
   expect(g.branches[0].academy.delivery?.qty).toBe(68)

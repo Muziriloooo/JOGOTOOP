@@ -8,28 +8,24 @@ import '@fontsource/manrope/latin-800.css'
 import './style.css'
 import { Menu, type Slots } from './ui/Menu'
 import { Career } from './ui/Career'
-import { Panel, tone } from './ui/common'
+import { Panel } from './ui/common'
 import { slots, save } from './persistence/save'
 import type { Game } from './game/engine'
 
-const defaults = { sound: true, tips: true, contrast: false, reduce: false }
-const labels = {
-  sound: 'Efeitos sonoros',
-  tips: 'Assistência educacional',
-  contrast: 'Alto contraste',
-  reduce: 'Reduzir animações',
-}
+import { readSettings, Settings, type Preferences } from './ui/Settings'
+import { configure, unlock, cue, ambience } from './ui/audio'
 function App() {
   const [session, play] = useState<{ g: Game; id: string }>()
   const [modal, set] = useState('')
   const [list, update] = useState<Slots>([])
-  const [prefs, settings] = useState<typeof defaults>(() => {
-    try {
-      return { ...defaults, ...JSON.parse(localStorage.getItem('preferences') || '{}') }
-    } catch {
-      return defaults
-    }
-  })
+  const [prefs, settings] = useState(readSettings)
+  useEffect(() => {
+    configure(prefs)
+    document.documentElement.style.fontSize = (15 * prefs.text) / 100 + 'px'
+  }, [prefs])
+  useEffect(() => {
+    if (!session) ambience('menu')
+  }, [session])
   const [toast, notify] = useState('')
   const status = useRef<HTMLDivElement>(null)
   const failure = useCallback(
@@ -44,6 +40,7 @@ function App() {
   }, [session])
   useEffect(() => {
     if (toast) {
+      cue('notice')
       status.current?.showPopover?.()
       const timer = setTimeout(() => notify(''), 3600)
       return () => clearTimeout(timer)
@@ -57,10 +54,14 @@ function App() {
     play({ g, id })
     if (!list.some((s) => s.id === id)) save(id, g).catch(failure)
   }
-  function toggle(k: keyof typeof prefs) {
-    const next = { ...prefs, [k]: !prefs[k] }
+  function change(patch: Partial<Preferences>) {
+    const next = { ...prefs, ...patch }
     settings(next)
-    if (k === 'sound' && next.sound) tone()
+    configure(next)
+    if (next.sound && next.volume) {
+      unlock()
+      if (patch.sound) cue('click')
+    }
     try {
       localStorage.setItem('preferences', JSON.stringify(next))
     } catch {
@@ -69,7 +70,8 @@ function App() {
   }
   useEffect(() => {
     function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape') set((m) => (m ? '' : session ? 'Menu' : ''))
+      if (!e.defaultPrevented && !e.repeat && e.key === 'Escape')
+        set((m) => (m ? '' : session ? 'Menu' : ''))
     }
     document.addEventListener('keydown', escape)
     return () => document.removeEventListener('keydown', escape)
@@ -78,8 +80,10 @@ function App() {
   return (
     <div
       className={(prefs.contrast ? 'contrast ' : '') + (prefs.reduce ? 'reduce' : '')}
+      onKeyDownCapture={unlock}
       onClickCapture={(e) => {
-        if (prefs.sound && (e.target as Element).closest('button')) tone(420)
+        unlock()
+        if ((e.target as Element).closest('button')) cue('click')
       }}
     >
       {session ? (
@@ -88,6 +92,9 @@ function App() {
           {...props}
           notify={notify}
           tips={prefs.tips}
+          low={prefs.low}
+          shortcuts={prefs.shortcuts}
+          autopause={prefs.autopause}
           reduce={prefs.reduce}
           leave={() => {
             play(undefined)
@@ -96,21 +103,17 @@ function App() {
           failure={failure}
         />
       ) : (
-        <Menu {...props} error={notify} list={list} enter={enter} toggle={() => toggle('sound')} />
+        <Menu
+          {...props}
+          error={notify}
+          list={list}
+          enter={enter}
+          toggle={() => change({ sound: !prefs.sound })}
+        />
       )}
       {modal === 'Configurações' && (
         <Panel title={modal} close={() => set('')}>
-          {(Object.keys(labels) as (keyof typeof prefs)[]).map((k) => (
-            <label className="line" key={k}>
-              {labels[k]}
-              <input type="checkbox" checked={prefs[k]} onChange={() => toggle(k)} />
-            </label>
-          ))}
-          <p>
-            Espaço pausa ou retoma o relógio. Esc fecha janelas ou abre o menu. Use as setas ou WASD para
-            andar. Na loja, clique na prateleira para comprar e no caixa para consultar as finanças. Com
-            zoom, arraste o cenário.
-          </p>
+          <Settings prefs={prefs} change={change} />
         </Panel>
       )}
       {toast && (

@@ -67,3 +67,18 @@ O primeiro ciclo de Agenda na Nuvem gera R$ 493 de receita e R$ 102 de hospedage
 ### Ensaio de doze ciclos
 
 Uma verificação adicional percorreu as sementes 0 a 29, alternando PEPS e média móvel, na Vila das Flores com o varejo fechado. Cada carreira concluiu os quatro projetos, usou reforço em uma etapa de cada projeto e rodou 12 ciclos de assinatura. Os planos se alternaram entre os três preços, com anúncios a cada dois ciclos. A padaria executou a combinação ótima diariamente. Foram 10.800 turnos. Os saldos de caixa ao fim ficaram entre R$ 96.451,50 e R$ 102.352,25. A equação patrimonial e o fluxo de caixa fecharam em cada ciclo. O estado de cada carreira foi idêntico após exportar e importar. O resultado reflete decisões ótimas repetidas. O equilíbrio com jogadores iniciantes permanece para a fase 9.
+
+## Fase 9 • Liquidez e dificuldade
+
+Ipe-Realista.json abre na manhã de 2 de janeiro de 2026. Há R$ 1.873,20 em caixa e R$ 3.600 na reserva pessoal. Sem contar vendas futuras faltam R$ 1.902,48 para os compromissos estimados. O aporte de R$ 2.000 deixa R$ 97,52 de folga e R$ 1.600 pessoais. A alternativa emergencial aumenta a dívida e exige juros. Cada decisão pode ser testada importando o exemplo em uma nova carreira.
+
+O comando `node scripts/balance.mjs` compara 36 carreiras de 12 meses na Vila das Flores com formação em Logística e as sementes 1, 42 e 1234. A loja começa com Ana, 55 unidades por produto e reposição a cada cinco dias. Serra repõe imediatamente. Vale usa a cooperativa e desconta o estoque em trânsito. SaaS combina a Serra com desenvolvimento acelerado e anúncios mensais do plano de R$ 29. O script compara o estado restaurado e verifica a equação patrimonial e o fluxo de caixa em todos os fechamentos.
+
+| Nível | Lucro anual com Serra | Com Vale | Com Serra e SaaS |
+|---|---:|---:|---:|
+| Iniciante | R$ 62.258,89 | R$ 72.387,81 | R$ 77.024,67 |
+| Normal | R$ 53.258,97 | R$ 62.386,61 | R$ 68.024,14 |
+| Realista | R$ 42.061,39 | R$ 50.301,81 | R$ 56.823,31 |
+| Especialista | R$ 32.945,47 | R$ 40.259,64 | R$ 47.705,59 |
+
+A tabela usa a semente 42. As 36 carreiras fecharam o ano com lucro. A combinação com SaaS venceu em todas as sementes deste ensaio, que inclui capital para concluir o projeto e manter anúncios. O teste não cobre todas as localizações, decisões de preço ou restrições de liquidez. A vantagem do SaaS merece acompanhamento com jogadores.

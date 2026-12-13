@@ -1,3 +1,4 @@
+import { SeriesReader } from './common'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Wheat, Cloud, Leaf, Zap, Check, Clock3, ChartSpline, Landmark } from 'lucide-react'
 import type { Action, Game } from '../game/engine'
@@ -101,6 +102,8 @@ export function Strategy(props: Props) {
 }
 
 function Chart({ data }: { data: Observation[] }) {
+  const [pick, select] = useState(data.length - 1)
+  const selected = data[pick]
   const peak = Math.max(2, Math.ceil(Math.max(...data.map((p) => p.want)) / 2) * 2),
     w = 550 / data.length
   return (
@@ -115,6 +118,19 @@ function Chart({ data }: { data: Observation[] }) {
         </small>
       </div>
       <svg viewBox="0 0 600 140" role="img" aria-label="Procura diária dividida em vendas e faltas">
+        <defs>
+          <pattern
+            id="lostOrders"
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(35)"
+          >
+            <rect width="6" height="6" fill="#ffd471" />
+            <path d="M0 0V6" stroke="#915519" strokeWidth="3" />
+          </pattern>
+        </defs>
+        <rect x={35 + w * pick} y={5} width={w} height={111} fill="#ffffff17" stroke="#e6efff" rx={4} />
         {[0, 1, 2].map((i) => (
           <g key={i}>
             <text x="25" y={116 - i * 51} textAnchor="end">
@@ -133,7 +149,7 @@ function Chart({ data }: { data: Observation[] }) {
               y={(-d.want * 102) / peak}
               width={Math.min(w * 0.72, 46)}
               height={(d.want * 102) / peak}
-              fill="#ffc960"
+              fill="url(#lostOrders)"
               rx="2"
             />
             <rect
@@ -152,6 +168,20 @@ function Chart({ data }: { data: Observation[] }) {
           </g>
         ))}
       </svg>
+      <SeriesReader
+        name="Dia da procura"
+        index={pick}
+        last={data.length - 1}
+        value={
+          day(selected.day) +
+          ' • ' +
+          selected.sold +
+          ' vendas • ' +
+          (selected.want - selected.sold) +
+          ' faltas'
+        }
+        select={select}
+      />
     </div>
   )
 }
@@ -188,7 +218,7 @@ function Demand({ root, act, go }: Page) {
         </div>
       ) : (
         <>
-          <Chart data={s.data} />
+          <Chart key={id + '-' + period} data={s.data} />
           <div className="metrics">
             <div>
               Média diária<b>{num(s.avg)} un.</b>
@@ -202,7 +232,8 @@ function Demand({ root, act, go }: Page) {
           </div>
           <details>
             <summary>
-              Estatísticas • {s.data.length} dias completos • {num(s.risk * 100)}% com faltas
+              Estatísticas • {s.data.length === 1 ? '1 dia completo' : s.data.length + ' dias completos'}{' '}
+              • {num(s.risk * 100)}% com faltas
             </summary>
             <div className="metrics">
               <div>
@@ -511,7 +542,7 @@ function Bakery({ root: g, act, advance, tab }: Page) {
             {last.optimum === last.margin
               ? 'Você atingiu o máximo!'
               : 'Você deixou de ganhar ' + money(last.optimum - last.margin) + '.'}{' '}
-            Comparamos todas as combinações inteiras que respeitam pedidos, horas e caixa. O ótimo ocupa{' '}
+            Calculamos a maior margem possível respeitando pedidos, horas e caixa. O ótimo ocupa{' '}
             {optimal?.oven} blocos de forno e {optimal?.labor} de equipe.
           </p>
         </div>

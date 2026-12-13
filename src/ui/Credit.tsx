@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { difficulty } from '../systems/difficulty'
+import { obligations } from '../systems/advisors'
 import type { Game, Action } from '../game/engine'
 import {
   cashLimit,
@@ -12,6 +15,9 @@ import {
 import { money, month } from './common'
 import { Landmark } from 'lucide-react'
 export function Credit({ g, act }: { g: Game; act: (a: Action) => boolean }) {
+  const [value, edit] = useState('')
+  const amount = Math.round(Number(value) * 100)
+  const free = g.book.balances.cash - obligations(g)
   const balance = -g.book.balances.loan
   const first = g.creditMonth ?? g.months.length
   const due = scheduled(g, g.months.length - 1)
@@ -19,6 +25,46 @@ export function Credit({ g, act }: { g: Game; act: (a: Action) => boolean }) {
   const choices: Plan[] = applied ? [g.plan] : ['emergency', 'sac', 'price']
   return (
     <>
+      {!g.isBranch && (
+        <details className="card" open={free < 0 && g.personal > 0}>
+          <summary>Capital próprio • reserva pessoal de {money(g.personal)}</summary>
+          <p>
+            Saldo estimado após os compromissos •{' '}
+            <b className={free < 0 ? 'negative' : ''}>{money(free)}</b>. O aporte transfere sua reserva
+            para o capital da matriz e não gera lucro.
+          </p>
+          {g.personal > 0 ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (act({ type: 'contribute', amount })) edit('')
+              }}
+            >
+              <label>
+                Aporte em reais
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  max={Math.min(g.personal, 100000000) / 100}
+                  required
+                  value={value}
+                  onChange={(e) => edit(e.target.value)}
+                />
+              </label>
+              {amount > 0 && amount <= g.personal && (
+                <small>
+                  Reserva após o aporte • {money(g.personal - amount)}. Caixa livre estimado •{' '}
+                  {money(free + amount)}.
+                </small>
+              )}
+              <button className="full primary">Aportar na matriz</button>
+            </form>
+          ) : (
+            <small>Sem dinheiro pessoal disponível. Confira os investimentos na carteira pessoal.</small>
+          )}
+        </details>
+      )}
       {applied ? (
         <>
           <div className="line">
@@ -39,8 +85,8 @@ export function Credit({ g, act }: { g: Game; act: (a: Action) => boolean }) {
           <h3>Compare as propostas</h3>
           <p>
             Uma contratação por loja. O Horizonte oferece capital de giro abaixo de {money(cashLimit)} em
-            caixa. Para expansão, tenha ao menos esse caixa, R$ 10.000 de patrimônio líquido, lucro no
-            último mês e nenhuma dívida.
+            caixa. Para expansão, tenha ao menos esse caixa, {money(difficulty(g).equity)} de patrimônio
+            líquido, lucro no último mês e nenhuma dívida.
           </p>
         </>
       )}

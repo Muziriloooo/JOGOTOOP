@@ -146,3 +146,16 @@ A Loja Horizonte é fictícia. Todas as quantidades em fichas, preços, juros, l
 | Pandemia • Banco Central, Relatório de Inflação, junho de 2020 | A loja não recebe compras na segunda rodada |
 
 A consulta direta às publicações ficou pendente por bloqueio de rede. A versão utiliza descrições qualitativas e não transcreve dados dessas séries.
+
+## Dificuldade e caixa na fase 9
+
+| Nível | Capital pessoal | Aluguel | Preço rival | Intensidade sazonal da procura | PL mínimo para expansão a crédito |
+|---|---:|---:|---:|---:|---:|
+| Iniciante | R$ 25.000 | 85% | 104% | 55% | R$ 8.000 |
+| Normal | R$ 20.000 | 100% | 100% | 100% | R$ 10.000 |
+| Realista | R$ 18.000 | 108% | 96% | 115% | R$ 13.000 |
+| Especialista | R$ 16.000 | 115% | 93% | 135% | R$ 16.000 |
+
+O aluguel da loja considera o bairro, a formação e o nível antes de arredondar em centavos. A cotação da manhã do concorrente é multiplicada pelo fator do nível e arredondada. O multiplicador sazonal no varejo brasileiro é 1 + (fator mensal − 1) × intensidade. Um mês com procura de 70% no nível Normal fica em 83,5% no Iniciante e 59,5% no Especialista. Eventos locais, atacado, bolsa e mercado externo mantêm suas regras próprias.
+
+O crédito de expansão exige o patrimônio da tabela, ao menos R$ 2.000 em caixa, último mês lucrativo, ausência de passivos e crédito ainda disponível. A linha emergencial mantém as condições originais. O titular pode aportar dinheiro pessoal disponível, independentemente de já ter usado crédito.

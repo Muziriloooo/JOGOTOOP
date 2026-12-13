@@ -1,3 +1,4 @@
+import { levels, rules } from '../systems/difficulty'
 import { Academy } from './Academy'
 import {
   GraduationCap,
@@ -15,8 +16,8 @@ import {
 import { useState } from 'react'
 import { profiles } from '../systems/economy'
 import { create, type Game } from '../game/engine'
-import { slots, decode, encode } from '../persistence/save'
-import { Panel } from './common'
+import { slots, restore, encode } from '../persistence/save'
+import { Panel, money } from './common'
 import { Portrait } from '../game/World'
 export type Slots = Awaited<ReturnType<typeof slots>>
 type Props = {
@@ -31,13 +32,16 @@ type Props = {
 export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
   const [look, change] = useState(0)
   const [seed] = useState(() => Math.floor(Math.random() * 1000000))
-  function load(candidates: Slots) {
+  const [level, choose] = useState<(typeof levels)[number]>('Normal')
+  const [progress, report] = useState<number | null>(null)
+  async function load(candidates: Slots) {
+    report(0)
     for (const slot of candidates) {
       try {
-        return enter(decode(slot.current), slot.id)
+        return enter(await restore(slot.current, report), slot.id)
       } catch {
         try {
-          const restored = decode(slot.previous)
+          const restored = await restore(slot.previous, report)
           enter(restored)
           error('Cópia anterior recuperada em uma nova carreira.')
           return
@@ -46,8 +50,20 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
         }
       }
     }
+    report(null)
     error('Não foi possível recuperar o salvamento.')
   }
+  if (progress !== null)
+    return (
+      <main className="cover">
+        <section className="card loading" role="status">
+          <h3>Restaurando carreira</h3>
+          <p>Conferindo o histórico e reconstruindo a empresa…</p>
+          <progress aria-label="Histórico processado" value={progress} max={100} />
+          <strong>{progress}%</strong>
+        </section>
+      </main>
+    )
   const options = [
     ...(list.length ? [{ icon: Play, label: 'Continuar', click: () => load(list) }] : []),
     { icon: list.length ? Plus : Play, label: 'Nova carreira', click: () => set('Nova carreira') },
@@ -123,7 +139,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
           ))}
         </nav>
       </div>
-      <small className="version">v0.8.0</small>
+      <small className="version">v0.9.0</small>
       <button className="speaker" aria-label={sound ? 'Desativar som' : 'Ativar som'} onClick={toggle}>
         {sound ? <Volume2 /> : <VolumeX />}
       </button>
@@ -145,6 +161,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
                   name,
                   age: Number(data.get('age')),
                   look,
+                  difficulty: level,
                   seed: Number(data.get('seed')),
                   profile: Number(data.get('profile')),
                 }),
@@ -158,6 +175,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
                   key={i}
                   type="button"
                   className={look === i ? 'active' : ''}
+                  aria-pressed={look === i}
                   aria-label={'Aparência ' + (i + 1)}
                   onClick={() => change(i)}
                 >
@@ -185,12 +203,25 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
                 ))}
               </select>
             </label>
+            <label>
+              Dificuldade
+              <select value={level} onChange={(e) => choose(levels[e.target.selectedIndex])}>
+                {levels.map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </label>
+            <small>
+              Aluguel base a {Math.round(rules[level].rent * 100)}% • concorrência{' '}
+              {['moderada', 'equilibrada', 'forte', 'intensa'][levels.indexOf(level)]} • patrimônio de{' '}
+              {money(rules[level].equity)} para crédito de expansão. Nível fixo nesta carreira.
+            </small>
             <details>
               <summary>Semente do cenário</summary>
               <input type="number" min={0} max={999999} defaultValue={seed} name="seed" required />
             </details>
             <p className="between">
-              Capital pessoal <strong>R$ 20.000</strong>
+              Capital pessoal <strong>{money(rules[level].capital)}</strong>
             </p>
             <button className="primary full">
               Explorar cidade <ChevronRight />
@@ -220,8 +251,10 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
                 const file = e.target.files?.[0]
                 if (!file) return
                 try {
-                  enter(decode(JSON.parse(await file.text())))
+                  report(0)
+                  enter(await restore(JSON.parse(await file.text()), report))
                 } catch {
+                  report(null)
                   error('Arquivo inválido ou incompatível.')
                 }
                 e.target.value = ''
@@ -236,7 +269,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
           <p>From Zero to Billionaire • JOGOTOOP</p>
           <p>
             Design e programação com Codex. Cenários originais gerados com OpenAI. Personagens, móveis e
-            efeitos sonoros procedurais.
+            efeitos sonoros e trilha instrumental originais sintetizados no navegador.
           </p>
           <p>
             Fontes Barlow e Manrope • SIL OFL

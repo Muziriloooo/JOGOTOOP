@@ -1,3 +1,5 @@
+import { ambience, cue } from './audio'
+import { seasonalDemand } from '../systems/difficulty'
 import { International } from './International'
 import { Strategy } from './Strategy'
 import { Globe2, ChartSpline } from 'lucide-react'
@@ -61,13 +63,15 @@ import { Credit } from './Credit'
 import { reserved, nextArrival, forecast } from '../systems/logistics'
 import { eligible } from '../systems/credit'
 import { Trade, Deliveries } from './Trade'
-import { Panel, money, date, tone, month } from './common'
+import { Panel, money, date, month } from './common'
 type Props = {
   g: Game
   id: string
   modal: string
   set: (s: string) => void
-  sound: boolean
+  low: boolean
+  shortcuts: boolean
+  autopause: boolean
   reduce: boolean
   tips: boolean
   notify: (s: string) => void
@@ -76,7 +80,20 @@ type Props = {
 }
 type Tool = keyof typeof furniture | 'Mover' | ''
 const tools: Tool[] = ['Caixa', 'Prateleira', 'Mover']
-export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, leave, failure }: Props) {
+export function Career({
+  g: root,
+  id,
+  modal,
+  set,
+  low,
+  shortcuts,
+  autopause,
+  tips,
+  reduce,
+  notify,
+  leave,
+  failure,
+}: Props) {
   const g = activeStore(root),
     shops = stores(root),
     local = localMarket(g)
@@ -89,6 +106,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   const [speed, rate] = useState(1)
   const [paused, pause] = useState(true)
   const insolvent =
+    !root.personal &&
     !root.plant &&
     !root.strategy.app.due &&
     !root.strategy.done[1] &&
@@ -139,6 +157,10 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
       return false
     }
     refresh()
+    if (input.type === 'place' || input.type === 'move' || input.type === 'stage') cue('build')
+    if (input.type === 'produce') cue('machine')
+    if (input.type === 'bake') cue('sale')
+    if (input.type === 'contribute') notify('Aporte recebido • ' + money(input.amount))
     if (input.type === 'price') notify('Preço atualizado.')
     if (input.type === 'hire') notify(staff[input.id].name + ' entrou na equipe!')
     if (input.type === 'order' || (input.type === 'mix' && input.remote))
@@ -167,7 +189,10 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
       pause(true)
       return
     }
-    if (sound && sold < g.units) tone(850)
+    if ((previousCargo && !g.cargo) || g.received > received) cue('arrival')
+    else if (root.plant?.last !== previousLot) cue('machine')
+    else if (sold < g.units) cue('sale')
+    if (g.hour % 360 === 0) cue('notice')
     if (previousCargo && !g.cargo && modal !== 'Fábrica') notify('Entrega da fábrica recebida.')
     else if (modal !== 'Fábrica' && root.plant?.last !== previousLot)
       notify('Lote concluído. Abra Fábrica para despachar.')
@@ -187,6 +212,27 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
       notify('Estoque esgotado! Compre mais para continuar vendendo.')
     }
   }
+  useEffect(() => {
+    ambience(
+      modal === 'Fábrica' && root.plant?.job
+        ? 'factory'
+        : modal
+          ? 'office'
+          : city
+            ? 'city'
+            : g.open
+              ? 'shop'
+              : 'office',
+    )
+  }, [city, modal, g.open, root.plant?.job])
+  useEffect(() => {
+    if (!autopause) return
+    const hidden = () => {
+      if (document.hidden) pause(true)
+    }
+    document.addEventListener('visibilitychange', hidden)
+    return () => document.removeEventListener('visibilitychange', hidden)
+  }, [autopause])
   const step = useRef(advance)
   step.current = advance
   useEffect(() => {
@@ -196,6 +242,52 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   }, [suspended, speed, g.site])
   useEffect(() => {
     function keys(e: KeyboardEvent) {
+      if (
+        e.defaultPrevented ||
+        e.repeat ||
+        modal ||
+        g.site < 0 ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        e.shiftKey
+      )
+        return
+      if (build) {
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          tool('')
+          pick(-1)
+        }
+        return
+      }
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return
+      if (shortcuts) {
+        const key = e.key.toLowerCase()
+        const panels: Record<string, string> = {
+          e: 'Estoque',
+          f: 'Finanças',
+          g: 'Gestão',
+          t: 'Tempo',
+          c: 'Construção',
+        }
+        if (Object.hasOwn(panels, key)) {
+          e.preventDefault()
+          set(panels[key])
+          return
+        }
+        if (/^[1-4]$/.test(key)) {
+          e.preventDefault()
+          rate([1, 2, 5, 10][Number(key) - 1])
+          pause(false)
+          return
+        }
+      }
       if (
         e.code === 'Space' &&
         !modal &&
@@ -207,9 +299,9 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
         pause((v) => !v)
       }
     }
-    window.addEventListener('keydown', keys)
-    return () => window.removeEventListener('keydown', keys)
-  }, [modal, build, g.site])
+    window.addEventListener('keydown', keys, true)
+    return () => window.removeEventListener('keydown', keys, true)
+  }, [modal, build, g.site, shortcuts, set])
   function inspect(i: number) {
     if (shops.some((u) => u.site === i)) {
       if (i !== g.site && !act({ type: 'visit', site: i })) return
@@ -365,6 +457,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           build={build}
           select={inspect}
           place={place}
+          low={low}
           paused={suspended}
           speed={speed}
           modal={modal}
@@ -467,6 +560,12 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               {insolvent && (
                 <button className="full risk" onClick={() => go('Fim da operação')}>
                   Sem capital para operar
+                </button>
+              )}
+              {!g.isBranch && root.personal > 0 && a.cash < 200000 && (
+                <button className="full" onClick={() => go('Crédito')}>
+                  <Wallet />
+                  Usar reserva pessoal
                 </button>
               )}
               {eligible(g) && (
@@ -572,6 +671,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
             {[1, 2, 5, 10].map((n) => (
               <button
                 key={n}
+                aria-pressed={n === speed}
                 className={n === speed ? 'active' : ''}
                 onClick={() => {
                   rate(n)
@@ -835,7 +935,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           )}
           {modal === 'Fechamento mensal' && (
             <p>
-              Novo mês • {ev[0]} • Demanda {pct(ev[1])} • Custos {pct(ev[2])}
+              Novo mês • {ev[0]} • Demanda {pct(seasonalDemand(g))} • Custos {pct(ev[2])}
             </p>
           )}
           {['Finanças', 'Consolidado', 'Fechamento mensal'].includes(modal) && (
@@ -856,7 +956,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               <h4>{month(g.months.length)}</h4>
               <h2>{ev[0]}</h2>
               <p>
-                Impacto na procura • {pct(ev[1])}
+                Impacto na procura • {pct(seasonalDemand(g))}
                 <br />
                 Impacto no atacado • {pct(ev[2])}
               </p>
@@ -936,7 +1036,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                 {g.player.name} • {g.player.age + Math.floor(g.months.length / 12)} anos
               </h4>
               <p>
-                {profiles[g.player.profile]} • Semente {root.player.seed}
+                {profiles[g.player.profile]} • {root.player.difficulty ?? 'Normal'} • Semente{' '}
+                {root.player.seed}
               </p>
               <p>Salvamento automático local a cada ação.</p>
               <div className="row">

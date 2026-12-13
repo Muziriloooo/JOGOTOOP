@@ -1,0 +1,89 @@
+{
+  "version": 9,
+  "player": {
+    "name": "Lia",
+    "age": 26,
+    "profile": 2,
+    "look": 3,
+    "difficulty": "Realista",
+    "seed": 42
+  },
+  "history": [
+    {
+      "type": "lease",
+      "reserve": 360000,
+      "site": 1,
+      "method": "Média móvel",
+      "name": "Empório Ipê"
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 2
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 4
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 6
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 11
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 13
+    },
+    {
+      "type": "place",
+      "kind": "Caixa",
+      "cell": 15
+    },
+    {
+      "type": "hire",
+      "id": 0
+    },
+    {
+      "type": "mix",
+      "remote": false,
+      "qty": 55
+    },
+    {
+      "type": "plant",
+      "site": 0,
+      "model": 0
+    },
+    {
+      "type": "supply",
+      "id": 0,
+      "qty": 100,
+      "direct": true
+    },
+    {
+      "type": "produce",
+      "id": 0,
+      "qty": 100
+    },
+    {
+      "type": "toggle"
+    },
+    {
+      "type": "advance",
+      "hours": 13
+    },
+    {
+      "type": "order",
+      "id": 1,
+      "qty": 65
+    }
+  ],
+  "date": 1797182823102,
+  "checksum": "1fb3d9ea"
+}

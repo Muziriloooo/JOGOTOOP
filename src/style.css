@@ -545,17 +545,23 @@ footer span {
   place-items: center;
   container-type: size;
 }
+.world {
+  background-image: url(/shop.png);
+}
+.world:has(.city) {
+  background-image: url(/city.png);
+}
 .world:before {
   content: '';
   position: absolute;
   inset: -25px;
   z-index: -1;
-  background: center/cover url(/shop.png);
+  background-position: center;
+  background-size: cover;
+  background-image: inherit;
   filter: blur(18px) brightness(0.45);
 }
-.world:has(.city):before {
-  background-image: url(/city.png);
-}
+
 .scene {
   width: min(100cqw, 150cqh);
   aspect-ratio: 1.5;
@@ -564,11 +570,8 @@ footer span {
   background-size: 100% 100%;
   box-shadow: 0 0 20px #0004;
 }
-.shop {
-  background-image: url(/shop.png);
-}
-.city {
-  background-image: url(/city.png);
+.scene {
+  background-image: inherit;
 }
 .scene canvas {
   display: block;
@@ -802,7 +805,7 @@ small svg {
 @media (min-width: 781px) and (max-height: 975px) {
   .rail:not(.expanded) {
     display: grid;
-    grid-template-columns: repeat(2, 76px);
+    grid-template-columns: repeat(2, max(76px, 5.3rem));
     align-content: start;
     flex-shrink: 0;
     gap: 3px;
@@ -932,4 +935,163 @@ small svg {
   .industry .fields {
     grid-template-columns: 1fr;
   }
+}
+
+/* Preferências e foco de teclado */
+.preferences .tabs {
+  margin-top: 0;
+}
+.preferences .line {
+  margin: 0;
+  min-height: 48px;
+}
+.preferences small {
+  margin: 14px 0;
+}
+.audio-level {
+  display: grid;
+  grid-template-columns: 30% minmax(64px, 1fr) 3em;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.audio-level input[type='range'],
+.series-reader input[type='range'] {
+  accent-color: var(--green);
+  padding: 0;
+  margin: 0;
+  height: 24px;
+}
+.audio-level b {
+  text-align: right;
+  color: white;
+}
+.series-reader {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 0;
+}
+.series-reader output {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+.cell:focus-visible,
+.contrast .cell:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #091931;
+  background: #18385be8;
+  color: white;
+  border: 2px solid var(--gold);
+}
+.contrast .cell {
+  border: 3px dashed #071829;
+  background: #fff9;
+  color: #041730;
+}
+.contrast
+  :is(.card, .metrics, .tabs button:not(.active), .panel input:not([type='range']), .panel select) {
+  background: #020814;
+  color: white;
+  border-color: #a9c7df;
+}
+.contrast .metrics {
+  border: 1px solid #b2cada;
+}
+.contrast :is(small, p, .strategy p, summary, .strategy .metrics, .strategy .metrics b:not(.negative)) {
+  color: white;
+}
+.contrast .active {
+  border: 2px solid var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contrast .demand-chart text {
+  fill: white;
+  font-weight: bold;
+}
+.contrast svg[role='img'] polyline {
+  stroke-width: 4px;
+}
+.contrast .negative {
+  color: #ffad9d;
+}
+.contrast .pin {
+  background: #001123;
+  color: white;
+}
+.contrast button:disabled {
+  opacity: 0.72;
+}
+.contrast .primary small {
+  color: #032528;
+}
+.hud,
+footer {
+  flex-wrap: wrap;
+}
+.rail button {
+  overflow-wrap: anywhere;
+}
+.rail button:focus-visible {
+  outline-offset: -3px;
+}
+.panel .row.tabs button:focus-visible {
+  z-index: 1;
+}
+@keyframes appear-panel {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes appear-chart {
+  from {
+    transform: scaleY(0.05);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.panel {
+  animation: appear-panel 0.14s ease-out;
+}
+.demand-chart g rect {
+  animation: appear-chart 0.32s ease-out;
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+.reduce * {
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 480px) {
+  .series-reader {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .preferences .tabs button {
+    gap: 4px;
+  }
+  .preferences .tabs svg {
+    display: none;
+  }
+}
+.loading {
+  width: min(400px, 90vw);
+  margin: auto;
+}
+.loading strong {
+  display: block;
+  text-align: right;
 }

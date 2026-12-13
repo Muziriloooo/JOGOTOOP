@@ -49,20 +49,34 @@ export function Panel({
     </dialog>
   )
 }
-let ctx: AudioContext | undefined
-export function tone(freq = 500) {
-  try {
-    ctx ??= new AudioContext()
-    const t = ctx.currentTime,
-      osc = ctx.createOscillator(),
-      gain = ctx.createGain()
-    osc.frequency.value = freq
-    gain.gain.setValueAtTime(0.05, t)
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.15)
-    osc.connect(gain).connect(ctx.destination)
-    osc.start()
-    osc.stop(t + 0.16)
-  } catch {
-    /* Som opcional */
-  }
+
+export function SeriesReader({
+  name,
+  index,
+  last,
+  value,
+  select,
+}: {
+  name: string
+  index: number
+  last: number
+  value: string
+  select: (n: number) => void
+}) {
+  return (
+    <label className="series-reader">
+      {last > 0 && (
+        <input
+          aria-label={name}
+          type="range"
+          min={0}
+          max={last}
+          value={index}
+          aria-valuetext={value}
+          onChange={(e) => select(+e.target.value)}
+        />
+      )}
+      <span>{value}</span>
+    </label>
+  )
 }

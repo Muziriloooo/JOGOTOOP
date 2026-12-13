@@ -75,6 +75,7 @@ type Props = {
   factory: () => void
   interact: (kind: 'Finanças' | 'Estoque') => void
   reduce: boolean
+  low: boolean
   g: Game
   owned: number[]
   city: boolean
@@ -92,6 +93,7 @@ export function World({
   owned,
   interact,
   reduce,
+  low,
   g,
   city,
   build,
@@ -108,8 +110,15 @@ export function World({
   const drag = useRef<number[]>([])
   const dest = useRef({ x: 360, y: city ? 209 : 340 }),
     actor = useRef({ ...dest.current })
-  const latest = useRef({ paused, speed, modal })
-  latest.current = { paused, speed, modal }
+  const latest = useRef({ paused, speed, modal, build, low })
+  latest.current = { paused, speed, modal, build, low }
+  const wake = useRef(() => {})
+  useEffect(() => {
+    wake.current()
+  })
+  useEffect(() => {
+    if (build) frame.current?.querySelector<HTMLButtonElement>('.cell')?.focus({ preventScroll: true })
+  }, [build])
   useEffect(() => {
     let animation = 0,
       last = performance.now(),
@@ -119,6 +128,22 @@ export function World({
     let lastDelivery = g.lastDelivery,
       unloading = 1
     const keys = new Set<string>()
+    let furniture = g.furniture.map((f) => f.cell).join(','),
+      placed = -1,
+      settle = 1
+    let units = stock(g),
+      restock = 0,
+      received = 0
+    const schedule = () => {
+      if (!animation && !document.hidden) animation = requestAnimationFrame(draw)
+    }
+    wake.current = schedule
+    const clear = () => {
+      keys.clear()
+      schedule()
+    }
+    window.addEventListener('blur', clear)
+    document.addEventListener('visibilitychange', clear)
     const walk = (v: number, to: number, dt: number) =>
       v + Math.sign(to - v) * Math.min(dt * 0.13, Math.abs(v - to))
     function marker(c: C, x: number, y: number) {
@@ -130,13 +155,35 @@ export function World({
       c.fill()
     }
     const down = (e: KeyboardEvent) => {
-      if (!latest.current.modal) keys.add(e.key.toLowerCase())
+      if (
+        e.defaultPrevented ||
+        latest.current.modal ||
+        latest.current.build ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey
+      )
+        return
+      const key = e.key.toLowerCase()
+      if (!['a', 's', 'd', 'w', 'arrowup', 'arrowdown', 'arrowright', 'arrowleft'].includes(key)) return
+      e.preventDefault()
+      keys.add(key)
+      schedule()
     }
     const up = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase())
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     function draw(t: number) {
-      const dt = Math.min(60, t - last)
+      animation = 0
+      if (latest.current.modal || document.hidden) {
+        keys.clear()
+        return
+      }
+      if (t - last < (latest.current.low ? 49 : 15)) {
+        schedule()
+        return
+      }
+      const dt = Math.min(65, t - last)
       last = t
       if (!reduce && !latest.current.modal) clock += dt
       const c = ref.current!.getContext('2d')!
@@ -146,10 +193,31 @@ export function World({
         tick = g.hour
       }
       if (!latest.current.paused) phase = Math.min(1, phase + (dt * latest.current.speed) / 2000)
+      const evening = Math.max(0, ((g.hour % 12) + (reduce ? 0 : phase) - 8) / 4)
       if (city) {
+        if (evening) {
+          c.fillStyle = 'rgba(27,28,85,' + evening * 0.38 + ')'
+          c.fillRect(0, 0, 720, 480)
+        }
         for (let i = 0; i < 4; i++) {
           const x = ((clock * 0.035 + 210 * i) % 850) - 60
-          car(c, i % 2 ? 720 - x : x, i % 2 ? 227 : 244, ['#eaac22', '#db4737', '#3c84ba', '#dddedd'][i])
+          c.save()
+          c.translate(i % 2 ? 720 - x : x, i % 2 ? 227 : 244)
+          if (i % 2) c.scale(-1, 1)
+          if (evening > 0) {
+            const beam = c.createLinearGradient(17, 0, 74, 0)
+            beam.addColorStop(0, 'rgba(255,249,157,' + evening * 0.85 + ')')
+            beam.addColorStop(1, 'rgba(255,249,157,0)')
+            c.fillStyle = beam
+            c.beginPath()
+            c.moveTo(16, -5)
+            c.lineTo(72, -11)
+            c.lineTo(72, 12)
+            c.lineTo(16, 5)
+            c.fill()
+          }
+          car(c, 0, 0, ['#eaac22', '#db4737', '#3c84ba', '#dddedd'][i])
+          c.restore()
         }
         for (const u of [root, ...root.branches]) {
           const trip = u.cargo
@@ -224,7 +292,32 @@ export function World({
         const shelves = g.furniture.filter((f) => f.kind === 'Prateleira')
         const target = cashier ? point(cashier.cell) : { x: 360, y: 248 }
         const people = g.workers.map((id) => id + 1)
-        const draws = g.furniture.map((f) => ({ y: point(f.cell).y, fn: () => fixture(c, f, g) }))
+        const layout = g.furniture.map((f) => f.cell).join(',')
+        if (layout !== furniture) {
+          const old = furniture ? furniture.split(',').map(Number) : []
+          placed = g.furniture.find((f) => !old.includes(f.cell))?.cell ?? -1
+          furniture = layout
+          settle = reduce ? 1 : 0
+        }
+        const onHand = stock(g)
+        if (units < onHand) {
+          received = onHand - units
+          restock = reduce ? 0 : 1
+        }
+        units = onHand
+        const draws = g.furniture.map((f) => ({
+          y: point(f.cell).y,
+          fn: () => {
+            if (f.cell !== placed || settle >= 1) return fixture(c, f, g)
+            c.save()
+            const lift =
+              -28 * (1 - settle) ** 3 - Math.max(0, Math.sin((settle - 0.38) * Math.PI * 2)) * 5
+            c.translate(0, Math.round(lift))
+            fixture(c, f, g)
+            c.restore()
+          },
+        }))
+        settle = Math.min(1, settle + dt / 380)
         const a = actor.current,
           d = dest.current
         const prev = a.x + a.y
@@ -258,8 +351,8 @@ export function World({
         if (g.open && shelves.length && stock(g) + g.last.length > 0) {
           g.last.forEach((sale, i) => {
             const s = point(shelves[(g.hour + i) % shelves.length].cell)
-            // Offset arrivals so each sale has its own turn at the counter.
-            const progress = reduce ? 0.76 : (phase - 0.095 * i) / (1 - 0.095 * (g.last.length - 1))
+            // Cada cliente ganha um intervalo próprio no balcão.
+            const progress = reduce ? 0.7 : (phase - 0.095 * i) / (1 - 0.095 * (g.last.length - 1))
             if (progress < 0 || progress >= 1) return
             const lane = 348 + i * 12
             const queue = target.x - 28 + i * 28
@@ -277,7 +370,8 @@ export function World({
             const k = progress * 8,
               n = Math.floor(k),
               f = k - n
-            const [x, y] = route[n].map((v, j) => v + (route[n + 1][j] - v) * f)
+            const eased = f * f * (3 - 2 * f)
+            const [x, y] = route[n].map((v, j) => v + (route[n + 1][j] - v) * eased)
             draws.push({
               y,
               fn: () => {
@@ -293,7 +387,7 @@ export function World({
                   const text = '+' + money(sale.total),
                     width = Math.ceil(c.measureText(text).width) + 14
                   const left = target.x - width / 2,
-                    top = target.y - 73 - i * 18
+                    top = target.y - 73 - i * 18 - (reduce ? 0 : Math.round((k - 5) * 6))
                   rect(c, left, top, width, 17, '#054b3a')
                   c.fillStyle = '#c1ffcd'
                   c.fillText(text, left + 7, top + 13)
@@ -311,13 +405,40 @@ export function World({
           delivery(c, unloading)
           if (!latest.current.modal) unloading += dt / 3100
         }
-        if (g.hour % 12 >= 10) rect(c, 0, 0, 720, 480, '#31265430')
+        if (restock > 0 && shelves.length) {
+          const p = point(shelves[0].cell),
+            top = p.y - 78 - Math.round(22 * (1 - restock))
+          c.save()
+          c.globalAlpha = Math.min(1, restock * 3)
+          rect(c, p.x - 40, top, 80, 21, '#0c263d')
+          c.font = 'bold 13px Manrope'
+          c.fillStyle = '#8cffe1'
+          c.textAlign = 'center'
+          c.fillText('+' + received + ' un.', p.x, top + 15)
+          c.restore()
+          restock = Math.max(0, restock - dt / 1600)
+        }
+        if (evening > 0) {
+          const lights = c.createLinearGradient(0, 0, 0, 480)
+          lights.addColorStop(0, 'rgba(255,181,69,' + evening * 0.19 + ')')
+          lights.addColorStop(1, 'rgba(33,26,95,' + evening * 0.29 + ')')
+          c.fillStyle = lights
+          c.fillRect(0, 0, 720, 480)
+        }
       }
-      animation = requestAnimationFrame(draw)
+      if (
+        !reduce ||
+        keys.size ||
+        dest.current.x !== actor.current.x ||
+        dest.current.y !== actor.current.y
+      )
+        schedule()
     }
-    animation = requestAnimationFrame(draw)
+    schedule()
     return () => {
       cancelAnimationFrame(animation)
+      window.removeEventListener('blur', clear)
+      document.removeEventListener('visibilitychange', clear)
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
     }
@@ -350,6 +471,7 @@ export function World({
           const r = frame.current!.getBoundingClientRect()
           const px = ((x - r.left) * 720) / r.width,
             py = ((y - r.top) * 480) / r.height
+          wake.current()
           if (city) dest.current = { x: px, y: py > 240 ? 268 : 209 }
           else {
             const item = g.furniture.find((f) => {
@@ -364,7 +486,22 @@ export function World({
           }
         }}
       >
-        <canvas ref={ref} width={720} height={480} />
+        <canvas
+          ref={ref}
+          width={720}
+          height={480}
+          role="img"
+          aria-label={
+            city
+              ? 'Mapa de São Paulo. Selecione um bairro pelos botões.'
+              : g.name +
+                ' • ' +
+                (g.open ? 'aberta' : 'fechada') +
+                ' • ' +
+                stock(g) +
+                ' unidades em estoque.'
+          }
+        />
         {city && (
           <button
             className="pin campusPin"
@@ -407,6 +544,32 @@ export function World({
                   key={i}
                   className="cell"
                   aria-label={'Espaço ' + (i + 1)}
+                  aria-description={
+                    'Linha ' +
+                    (Math.floor(i / 6) + 1) +
+                    ', coluna ' +
+                    ((i % 6) + 1) +
+                    ', ' +
+                    (g.furniture.find((f) => f.cell === i)?.kind ?? 'livre')
+                  }
+                  onKeyDown={(e) => {
+                    const delta =
+                      e.key === 'ArrowLeft' && i % 6 !== 0
+                        ? -1
+                        : e.key === 'ArrowRight' && i % 6 !== 5
+                          ? 1
+                          : e.key === 'ArrowUp'
+                            ? -6
+                            : e.key === 'ArrowDown'
+                              ? 6
+                              : 0
+                    if (e.key.startsWith('Arrow')) {
+                      e.preventDefault()
+                      frame.current
+                        ?.querySelectorAll<HTMLButtonElement>('.cell')
+                        [i + delta]?.focus({ preventScroll: true })
+                    }
+                  }}
                   style={{ left: p.x / 7.2 + '%', top: (p.y - 18) / 4.8 + '%' }}
                   onClick={() => place(i)}
                 >

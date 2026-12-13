@@ -27,7 +27,7 @@ import { catalog } from '../systems/economy'
 import { distributable, firms, lotOffer, valuation, registration, auditFee } from '../systems/holding'
 import { obligations } from '../systems/advisors'
 import { project } from '../systems/valuation'
-import { money, date } from './common'
+import { money, date, SeriesReader } from './common'
 import './exchange.css'
 
 type Props = { root: Game; act: (a: Action) => boolean; go: (s: string) => void }
@@ -100,6 +100,13 @@ function Chart({ root: g, id }: { root: Game; id: number }) {
         <path d={'M' + x(pick) + ' 0v104'} stroke="currentColor" opacity=".5" />
         <circle cx={x(pick)} cy={y(prices[pick])} r="5" fill="currentColor" />
       </svg>
+      <SeriesReader
+        name="Dia da cotação"
+        index={pick}
+        last={30}
+        value={(pick === 30 ? 'Hoje' : 'Há ' + (30 - pick) + ' dia(s)') + ' • ' + money(prices[pick])}
+        select={focus}
+      />
       <small className="between">
         <span>Mín. {money(min)}</span>
         <span>Máx. {money(max)}</span>

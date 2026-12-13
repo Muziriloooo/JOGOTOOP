@@ -1,3 +1,4 @@
+import { levels, rules, shopRent, difficulty, seasonalDemand } from '../systems/difficulty'
 import { strategy, strategyActions, strategyCommand, strategyTick } from '../systems/strategy'
 import { observe } from '../systems/analysis'
 import { abroad, arrivals, international, worldActions, worldClose } from '../systems/international'
@@ -52,6 +53,7 @@ export const profile = z.object({
   age: z.int().min(18).max(90),
   profile: z.int().min(0).max(2),
   look: z.int().min(0).max(3),
+  difficulty: z.enum(levels).optional(),
   seed: z.int().min(0).max(999999),
 })
 export const historyLimit = 100000
@@ -96,6 +98,7 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  z.object({ type: z.literal('contribute'), amount: z.int().min(1).max(100000000) }),
   ...strategyActions,
   ...worldActions,
   ...marketActions,
@@ -109,7 +112,7 @@ export type Player = z.infer<typeof profile>
 function initial(player: Player) {
   return {
     player: profile.parse(player),
-    personal: 2000000,
+    personal: rules[player.difficulty ?? 'Normal'].capital,
     academy: notebook(),
     strategy: strategy(),
     world: international(),
@@ -166,8 +169,7 @@ export const create = (player: Player): Game => ({ ...initial(player), branches:
 export const stock = (g: Game) => g.products.reduce((s, p) => s + count(p.lots), 0)
 export const space = (g: Game) => g.furniture.filter((f) => f.kind === 'Prateleira').length * 300
 export const quote = localQuote
-export const rent = (g: Game, site = g.site) =>
-  Math.round(districts[site].rent * (g.player.profile === 0 ? 0.9 : 1))
+export const rent = shopRent
 export const tax = (revenue: number) => Math.round(revenue * 0.04)
 function pay(g: Game, closing = false) {
   const a = g.book.balances,
@@ -200,11 +202,14 @@ function tick(g: Game) {
   g.last = []
   if (h % 12 === 0)
     g.products.forEach((p, i) => {
-      p.rival = rival(i, h, seed, p.price, wholesale(i, h, seed, g.player.profile))
+      p.rival = Math.round(
+        rival(i, h, seed, p.price, wholesale(i, h, seed, g.player.profile)) * difficulty(g).rival,
+      )
     })
   const ad = running(g),
     leads = impressions(g)
   if (g.open) {
+    const season = seasonalDemand(g)
     let limit = capacity(g)
     for (let j = 0; j < 3; j++) {
       const id = (j + h) % 3,
@@ -218,6 +223,7 @@ function tick(g: Game) {
         g.player.profile,
         p.price,
         p.rival,
+        season,
       )
       const want = organic + (ad?.id === id ? leads : 0)
       recordDemand(g, id, want)
@@ -277,6 +283,12 @@ export function run(root: Game, input: Action) {
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'contribute':
+      if (g.isBranch) throw Error('Faça o aporte na matriz.')
+      if (a.amount > root.personal) throw Error('Reserva pessoal insuficiente.')
+      post(b, g.hour, 'Aporte do titular', 'cash', 'capital', a.amount)
+      root.personal -= a.amount
+      break
     case 'stage':
     case 'bake':
     case 'pilot':

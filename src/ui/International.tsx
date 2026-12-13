@@ -30,7 +30,7 @@ import { count } from '../systems/inventory'
 import { available } from '../systems/network'
 import { statement } from '../systems/accounting'
 import { obligations } from '../systems/advisors'
-import { money, date } from './common'
+import { money, date, SeriesReader } from './common'
 import './international.css'
 
 type Props = {
@@ -152,6 +152,7 @@ function Product({ g, id, choose }: Pick<Page, 'g' | 'id' | 'choose'>) {
   )
 }
 function CurrencyHistory({ g, i }: { g: Game; i: number }) {
+  const [pick, select] = useState(30)
   const series = Array.from({ length: 31 }, (_, j) => fx(g.player.seed, i, g.hour + (j - 30) * 12))
   const lo = Math.min(...series),
     hi = Math.max(...series)
@@ -173,7 +174,22 @@ function CurrencyHistory({ g, i }: { g: Game; i: number }) {
           fill="none"
           strokeWidth="3"
         />
+        <circle
+          cx={pick * 20}
+          cy={72 - (64 * (series[pick] - lo)) / (hi - lo || 1)}
+          r="5"
+          fill="#ffda71"
+        />
       </svg>
+      <SeriesReader
+        name="Dia do câmbio"
+        index={pick}
+        last={30}
+        value={
+          (pick === 30 ? 'Hoje' : 'Há ' + (30 - pick) + ' dia(s)') + ' • ' + rateDisplay(series[pick])
+        }
+        select={select}
+      />
       <small>
         Mínima {rateDisplay(lo)} • Máxima {rateDisplay(hi)} • Variação{' '}
         {number(100 * (series[30] / series[0] - 1))}%

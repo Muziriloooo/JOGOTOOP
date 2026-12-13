@@ -95,3 +95,11 @@ Cada projeto concluído dá acesso a uma indicação de estudo antes da abertura
 | Produto mínimo viável | Alterar mensalidade e publicidade em ciclos sucessivos | Comparar receita mensal (MRR) e anualizada (ARR), aquisição (CAC), margem esperada por cliente (LTV) e cancelamentos (churn) |
 | Sustentabilidade | Repetir um lote após cada melhoria | Conferir o consumo, o custo por unidade e as porções descartadas |
 | História econômica | Repetir o mesmo cenário com outra política de estoque | Distinguir a referência histórica dos parâmetros fictícios da loja |
+
+## Fase 9 • Liquidez e sensibilidade
+
+| Conceito | Experimento | Limite |
+|---|---|---|
+| Capital próprio e dívida | Em Ipe-Realista.json, compare aportar R$ 2.000 com contratar o Horizonte. Veja a diferença na DRE, no balanço e nos próximos vencimentos | A reserva é finita e o modelo não remunera o capital próprio |
+| Sensibilidade à demanda | Use a mesma semente em dois níveis e compare a procura durante as obras. No Especialista a queda de 30% passa a 40,5% | Preços rivais e aluguel também mudam. A diferença de lucro reúne os efeitos |
+| Custo de oportunidade | Compare a aplicação pessoal com o aporte para evitar juros | O saldo livre desconta compromissos estimados e não prevê as próximas vendas |
