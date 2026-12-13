@@ -4,9 +4,19 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
 
-## Versão 0.6.0 • Mercado financeiro
+## Versão 0.7.0 • Internacionalização
 
 Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
+
+Para testar a fase 7, abra **Carregar jogo → Importar carreira** e selecione [Ipe-Global.json](examples/Ipe-Global.json). Em **Exterior → Rotas**, use **Avançar até a chegada** três vezes. Confira a fatura do mel argentino, a entrega de café na filial e o recebimento da exportação para Miami. Compare a variação cambial das duas faturas e consulte **Filiais → Ver balanços**.
+
+1. Em **Exterior**, selecione um destino no mapa ou no menu. O gráfico mostra 30 dias de câmbio fictício. Brasil é a origem das operações.
+2. Em **Importar**, escolha o produto e a quantidade. Compare o custo com a Serra e, se houver fábrica, com a produção própria. A matriz precisa ter espaço para receber o lote. O frete, o seguro e a tarifa saem do caixa no embarque.
+3. Em **Exportar**, venda itens da matriz para um comprador externo. Confira a margem, o prazo e o custo de travar a cotação. É possível ter uma compra e uma venda em trânsito simultaneamente.
+4. Após o primeiro mês, abra uma unidade em **Filiais**, envie estoque e ajuste os preços. Compare o caixa local com o da matriz antes de enviar dinheiro ou repatriar recursos.
+5. Em **Conselho**, escolha seu cargo, contrate um executivo e avalie o plano de reposição. Se aprovar, defina um limite de gasto em transporte. Consulte a auditoria ou revogue a autorização a qualquer momento.
+
+## Mercado financeiro
 
 Para experimentar a fase 6, abra **Carregar jogo → Importar carreira** e escolha [Grupo-Ipe.json](examples/Grupo-Ipe.json). Entre em **Mercado → Holding**. A Bento Entregas está sob controle há 30 dias. Receba R$ 100 em dividendos e compare o caixa de cada empresa com o grupo em **Ver consolidado**. Exporte uma cópia antes de testar a venda e a incorporação da mesma empresa.
 
@@ -46,7 +56,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 29 conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 35 conquistas.
 
 ## Produção e distribuição
 
@@ -72,7 +82,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.6.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.7.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -117,7 +127,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal nem multijogador. O capítulo Mercado nacional usa os três bairros locais. O mercado oferece sete ativos negociáveis, um título a prazo e três empresas para compra integral. Abertura de capital, governança e operações internacionais ficam para etapas futuras.
+Até três lojas brasileiras, seis filiais externas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal nem multijogador. O capítulo Mercado nacional usa os três bairros locais. O mercado oferece sete ativos negociáveis, um título a prazo e três empresas para compra integral. As filiais externas têm operação diária agregada e livros em reais. As taxas e tarifas servem apenas à simulação. A diretoria internacional administra uma delegação de reposição por vez. Abertura de capital e equipes executivas simultâneas ficam para etapas futuras.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 

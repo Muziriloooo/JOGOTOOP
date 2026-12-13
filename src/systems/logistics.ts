@@ -20,9 +20,12 @@ export function deliveredCost(g: Game, id: number) {
   return Math.round(wholesale(id, g.hour, g.player.seed, g.player.profile) * 0.86) + freight
 }
 export function reserved(g: Game, id?: number) {
+  const imports = g.world.incoming
   const cargo = g.cargo?.load
   return (
-    bookedVale(g, id) + (cargo ? (id === undefined ? cargo.reduce((s, v) => s + v, 0) : cargo[id]) : 0)
+    (imports && (id === undefined || imports.id === id) ? imports.qty : 0) +
+    bookedVale(g, id) +
+    (cargo ? (id === undefined ? cargo.reduce((s, v) => s + v, 0) : cargo[id]) : 0)
   )
 }
 export function bookedVale(g: Game, id?: number) {
@@ -32,7 +35,11 @@ export function quota(g: Game) {
   return dailyLimit - (g.dispatchDay === Math.floor(g.hour / 12) ? g.dispatched : 0)
 }
 export function nextArrival(g: Game) {
-  return Math.min(g.cargo?.due ?? Infinity, ...g.shipments.map((r) => r.due))
+  return Math.min(
+    g.world.incoming?.due ?? Infinity,
+    g.cargo?.due ?? Infinity,
+    ...g.shipments.map((r) => r.due),
+  )
 }
 export function order(g: Game, id: number, qty: number) {
   if (qty > quota(g)) throw Error('Cota diária da cooperativa insuficiente.')
@@ -89,6 +96,8 @@ export function forecast(g: Game, id: number) {
   for (let h = 1; h <= lead + 12; h++) {
     balance -= daily / 12
     shortage = Math.max(shortage, -balance)
+    if (g.world.incoming?.due === g.hour + h && g.world.incoming.id === id)
+      balance += g.world.incoming.qty
     if (g.cargo?.due === g.hour + h) balance += g.cargo.load[id]
     for (const r of g.shipments) if (r.id === id && r.due === g.hour + h) balance += r.qty
   }

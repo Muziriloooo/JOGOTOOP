@@ -97,3 +97,27 @@ Na desvalorização e no prejuízo da controlada, invertem-se os respectivos lan
 Na consolidação, elimina-se a participação contra caixa, ativos operacionais, dívida assumida e ágio. O ágio é o preço pago menos o patrimônio adquirido. A coluna de ajustes inclui os serviços e custos da controlada e estorna a equivalência. O aporte ou dividendo interno altera a distribuição de caixa e mantém os saldos consolidados. A venda reconhece o preço recebido menos o valor contábil da participação. A incorporação substitui a participação pelos ativos e passivos transferidos. O histórico anterior de serviços continua no grupo.
 
 A DFC classifica movimentações de principal e compras e vendas de empresas em investimento, pelo caixa líquido adquirido ou alienado. Exclui marcação a mercado, equivalência e ganho ou perda de alienação da variação dos saldos investidos. Juros recebidos, proventos externos e taxas são operacionais. Distribuições ao titular são saídas de financiamento. No livro da controlada, a dívida de abertura financia parte dos ativos adquiridos.
+
+## Câmbio, importação e exportação
+
+O real é a moeda funcional. Os centavos da fatura estrangeira são convertidos pela cotação do dia. A trava contratual fixa o valor em reais na origem. Sua tarifa é despesa imediata. É uma simplificação didática sem contabilização separada de derivativos.
+
+| Evento | Débito | Crédito |
+|---|---|---|
+| Fatura de importação | Mercadorias em trânsito | Fornecedores externos |
+| Frete, seguro e tarifa de entrada | Mercadorias em trânsito | Caixa |
+| Alta da moeda na importação | Variação cambial | Fornecedores externos |
+| Recebimento do lote | Estoques | Mercadorias em trânsito |
+| Conversão da dívida vencida | Fornecedores externos | Contas a pagar |
+| Liquidação até o caixa disponível | Contas a pagar | Caixa |
+| Venda ao embarcar | Clientes | Vendas |
+| Baixa ao exportar | CMV | Estoques |
+| Frete e seguro de saída | Distribuição | Caixa |
+| Alta da moeda na exportação | Clientes | Variação cambial |
+| Recebimento da venda | Caixa | Clientes |
+
+Na queda da moeda, invertem-se os lançamentos de variação. A reavaliação no fechamento e na chegada reconhece somente a diferença desde a última avaliação. A variação entra no resultado sem reescrever o custo do estoque. O custo histórico do lote é rateado em centavos entre as unidades. A dívida que restar continua em reais. A exportação está sujeita ao mesmo imposto didático de 4% do varejo, reconhecido no fechamento.
+
+A filial externa recebe dinheiro e produtos pelo valor de origem. As contrapartidas internas de estoque e caixa se anulam no consolidado. A matriz paga a instalação e o transporte. A filial baixa o estoque pelo método da rede, registra as vendas já convertidas em reais, reconhece a diária de operação e paga as obrigações até o limite do caixa. O saldo local fica em reais. O fluxo de caixa trata a atividade comercial como operacional e separa os repasses de caixa por unidade.
+
+A constituição do conselho é despesa de registro. A remuneração de 30 dias da diretoria sai antecipadamente do caixa e entra em despesas antecipadas. Cada dia completo transfere a diferença acumulada para salários, sem perder centavos.

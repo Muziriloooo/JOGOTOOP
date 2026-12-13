@@ -66,3 +66,15 @@ A Business Exchange fica em Mercado. O jogador pode examinar preços, comparar a
 A missão na Carteira da matriz acompanha quatro marcos. Leve um título ao vencimento, negocie na bolsa, compre o controle de uma empresa e retire dividendos dela. A venda ou a fusão posterior preserva os marcos já alcançados. O registro da holding, a auditoria e a integração são pagos. Cada empresa pode ser comprada uma vez. Depois de 30 dias sob controle, a incorporação transfere a atividade para a matriz e reduz os custos. A venda entrega dinheiro e encerra a atividade no grupo.
 
 Os cinco novos feitos acompanham investimento, proventos, aquisição, dividendos de controlada e fusão. A Academia reconhece como prática de Finanças a primeira negociação da matriz, o primeiro vencimento e a primeira aquisição.
+
+## Sétima entrega • Da matriz ao exterior
+
+São Paulo continua como origem. O mapa em Exterior permite escolher Buenos Aires, Santiago, Miami, Hamburgo, Lisboa ou Xangai. Linhas e marcadores mostram o trajeto selecionado. A lista de viagens acompanha as duas faturas externas e as remessas internas. O avanço rápido respeita o próximo fechamento mensal.
+
+O jogador compara comprar no país, produzir ou importar. A alternativa importada exige caixa para despesas imediatas, espaço nas prateleiras e capacidade de quitar uma fatura futura. Na exportação, os produtos deixam de estar disponíveis aos consumidores brasileiros no embarque. A trava protege o valor da fatura nos dois sentidos e custa 1,5% mesmo se o câmbio terminar favorável.
+
+Depois de um fechamento, o jogador pode instalar filiais e criar o conselho. Cada filial possui caixa, estoque, preço e livro próprios. O jogador financia a abertura, decide quando abastecer, observa as vendas e pode repatriar dinheiro. Cada dia sem mercadorias gera despesas e aumenta a demanda perdida.
+
+A diretoria apresenta um plano de reposição. Um executivo conservador preserva mais estoque na matriz. Um executivo expansionista envia lotes maiores e pode deixar o varejo brasileiro desabastecido. Os comitês mostram o custo da remessa e a verba livre após compromissos. O jogador pode aprovar, recusar deixando a gestão manual ou revogar. A auditoria exibe as 12 decisões e ocorrências mais recentes.
+
+As seis conquistas acompanham importação liquidada, exportação recebida, proteção cambial, venda por filial, remessa delegada e venda em todos os mercados. Importar e exportar contam como prática de Logística. Travar a taxa conta em Finanças.

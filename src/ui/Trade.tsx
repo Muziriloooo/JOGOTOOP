@@ -1,3 +1,4 @@
+import { markets } from '../systems/international'
 import { useState } from 'react'
 import { Store, Truck, PackageCheck, AlertTriangle } from 'lucide-react'
 import { type Game, type Action, stock, space, quote } from '../game/engine'
@@ -227,6 +228,26 @@ export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) 
   const all = booked + g.serraUnits
   return (
     <>
+      {g.world.incoming && (
+        <div className="card">
+          <h4>Importação • {markets[g.world.incoming.market].country}</h4>
+          <p>
+            {g.world.incoming.qty} × {catalog[g.world.incoming.id].name} • {date(g.world.incoming.due)}
+          </p>
+          <progress
+            max={g.world.incoming.due - g.world.incoming.start}
+            value={g.hour - g.world.incoming.start}
+          />
+          <button className="full" onClick={() => go('Exterior')}>
+            Ver rotas internacionais
+          </button>
+          {!g.shipments.length && !g.cargo && (
+            <button className="full primary" onClick={() => go('Próxima entrega')}>
+              Avançar até a próxima entrega
+            </button>
+          )}
+        </div>
+      )}
       {g.cargo && (
         <div className="card">
           <h4>

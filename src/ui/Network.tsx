@@ -45,6 +45,12 @@ export function Network({
           Resultado parcial<b className={s.net < 0 ? 'negative' : ''}>{money(s.net)}</b>
         </div>
       </div>
+      {root.world.offices.some((o) => o.opened >= 0) && (
+        <button className="full between" onClick={() => go('Exterior')}>
+          Filiais internacionais • {root.world.offices.filter((o) => o.opened >= 0).length}
+          <ArrowRightLeft />
+        </button>
+      )}
       <div className="units">
         {stores(root).map((u) => {
           const event = localMarket(u)

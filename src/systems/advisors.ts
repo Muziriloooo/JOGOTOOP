@@ -84,6 +84,7 @@ export function obligations(g: Game) {
   return (
     fixed(g) -
     b.due -
+    b.foreignDue -
     b.suppliers +
     scheduled(g) +
     interest +

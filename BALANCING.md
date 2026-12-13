@@ -47,3 +47,11 @@ Na partida Grupo-Ipe.json, a semente 42 começa com R$ 2.000 pessoais e R$ 18.00
 Apropriar o lucro da controlada e depois transferir R$ 100 de dividendos mantém o patrimônio do grupo. Incorporar custa R$ 288. A venda em fevereiro, quando a estimativa de lucro é negativa, elimina o ágio e gera perda de R$ 3.406,44. O preço de saída pode mudar no próximo mês.
 
 Os testes acompanham as sete posições em três sementes, a recusa de compras além da liquidez, o resgate parcial da carteira de bolsa, o vencimento entre meses, a venda, a incorporação e três anos de consolidação com duas controladas e uma filial. A avaliação de dificuldade com jogadores e o ajuste dos parâmetros de longo prazo permanecem em aberto.
+
+## Ipê Global
+
+A partida Ipe-Global.json continua Grupo-Ipe.json, com semente 42. A empresa abre uma filial em Buenos Aires, paga o registro do conselho e contrata Ana Braga. O comitê aprova R$ 600 para o envio de café. A primeira remessa automática transporta 30 unidades e consome R$ 106,20. A matriz ainda tem 43 cafés. Outra remessa de 30 violaria a reserva mínima de 35 sem reposição.
+
+O arquivo começa em 2 de fevereiro de 2026 às 8h, com três cargas em trânsito. Em 4 de fevereiro entram 60 unidades de mel por R$ 807,38 de custo histórico. A variação da fatura gera perda cambial de R$ 0,53. Em 5 de fevereiro chegam os cafés à filial. Em 7 de fevereiro o comprador de Miami paga R$ 1.432,90 pelos 25 azeites. O grupo tem R$ 24.618,47 em ativos e a filial vendeu dez unidades.
+
+Os testes cobrem as seis rotas, o euro comum, pagamento com insuficiência de caixa, reservas concorrentes, PEPS e média móvel, virada de mês, encerramento do mandato, transferência entre unidades e 36 meses de consolidação. As taxas são parâmetros para experimentar escolhas com custos e riscos diferentes. A dificuldade das estratégias de expansão ainda depende de testes com jogadores.

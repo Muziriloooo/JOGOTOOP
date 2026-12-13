@@ -1,0 +1,139 @@
+.overseas .oceanHeader {
+  background: linear-gradient(108deg, #123f54, #182e52);
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.oceanHeader select {
+  margin: 0;
+  flex: 1;
+}
+.oceanHeader .row {
+  min-width: 0;
+  flex: 1;
+}
+.oceanHeader svg {
+  color: var(--green);
+  width: 27px;
+  height: 27px;
+}
+.oceanHeader > div:last-child {
+  text-align: right;
+}
+.worldMap {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 30% 90%, #124060, #081e37);
+  border-radius: 13px;
+  margin: 9px 0 14px;
+  overflow: hidden;
+}
+.worldMap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.worldMap button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 1px solid #76a4c6;
+  background: #0d223f;
+  padding: 4px 8px;
+  min-height: 26px;
+  border-radius: 7px;
+  font-size: 0.81rem;
+  line-height: 1;
+  box-shadow: 0 3px 8px #011b37;
+}
+.worldMap button[aria-pressed='true'] {
+  background: #ffc86a;
+  color: #14243c;
+  border-color: #ffdc97;
+}
+.overseas .metrics {
+  margin: 12px 0;
+}
+.oceanButtons {
+  margin: 14px 0;
+}
+.oceanButtons button {
+  flex: 1;
+}
+.oceanButtons svg,
+.overseas [role='status'] svg {
+  color: var(--green);
+}
+.oceanTrip {
+  padding: 14px 16px;
+  margin: 10px 0;
+  background: #0a1c33;
+  border-radius: 10px;
+}
+.overseas progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--green);
+  margin: 8px 0;
+}
+.oceanFields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr);
+  gap: 14px;
+}
+.oceanFields label {
+  min-width: 0;
+}
+.overseas .line b {
+  text-align: right;
+}
+.overseas .line small {
+  min-width: 110px;
+}
+.overseas h4 {
+  margin-top: 10px;
+}
+@media (max-width: 590px) {
+  .oceanHeader,
+  .oceanButtons {
+    flex-wrap: wrap;
+  }
+  .oceanHeader .row {
+    flex-basis: 100%;
+  }
+  .oceanHeader > div:last-child {
+    text-align: left;
+  }
+  .oceanFields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .overseas .between,
+  .overseas .line {
+    flex-wrap: wrap;
+  }
+  .worldMap button {
+    font-size: 10px;
+    min-height: 18px;
+    padding: 3px;
+  }
+  .overseas .tabs button {
+    font-size: 0.78rem;
+    padding: 8px;
+  }
+  .oceanButtons button {
+    font-size: 0.85rem;
+  }
+}
+.fxHistory svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+  background: #091c31;
+  border-radius: 10px;
+}
+.fxHistory small {
+  margin: 6px 0;
+}

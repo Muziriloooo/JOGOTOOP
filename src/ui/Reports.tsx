@@ -1,3 +1,4 @@
+import { markets } from '../systems/international'
 import { firms } from '../systems/holding'
 import { industrialRent } from '../systems/industry'
 import { useState } from 'react'
@@ -30,7 +31,8 @@ export function Reports({
   const [tab, set] = useState('DRE')
   const [account, filter] = useState('')
   const [limit, more] = useState(30)
-  const child = site <= -2 ? root.group.companies[-2 - site] : undefined
+  const abroad = site >= 10 ? root.world.offices[site - 10] : undefined
+  const child = site <= -2 ? root.group.companies[-2 - site] : abroad
   const unit = child ?? g
   const a = all ? networkBalance(root, m) : (unit.months[m] ?? unit.book.balances),
     start = all ? networkBalance(root, m - 1) : (unit.months[m - 1] ?? blank()),
@@ -54,6 +56,7 @@ export function Reports({
       ['Custos dos serviços', -s.serviceCost],
       ['Rendimentos e proventos', s.income],
       ['Variação de mercado', s.variation],
+      ['Variação cambial', s.fxResult],
       ['Taxas e reorganização', -s.fees],
       ['Equivalência patrimonial', s.equityIncome],
       ['Venda de empresas', s.disposal],
@@ -63,7 +66,8 @@ export function Reports({
       ['Caixa', a.cash],
       ['Estoque', a.stock],
       ['Mercadorias em trânsito', a.transit],
-      ['Campanhas antecipadas', a.advance],
+      ['Clientes no exterior', a.receivable],
+      ['Despesas antecipadas', a.advance],
       ['Matéria-prima', a.raw],
       ['Insumos em trânsito', a.inbound],
       ['Produção em elaboração', a.wip],
@@ -80,7 +84,8 @@ export function Reports({
       ['Ativo total', s.assets],
       ['Dívidas adquiridas', -a.businessDebt],
       ['Contas a pagar', -a.due],
-      ['Fornecedores', -a.suppliers],
+      ['Fornecedores nacionais', -a.suppliers],
+      ['Fornecedores externos', -a.foreignDue],
       ['Financiamentos', -a.loan],
       ['Passivo total', s.liabilities],
       ['Capital social', -a.capital],
@@ -109,6 +114,11 @@ export function Reports({
                 u.book.journal.map((e) => ({ ...e, reason: districts[u.site].name + ' • ' + e.reason })),
               )
               .concat(
+                root.world.offices.flatMap((o, i) =>
+                  o.book.journal.map((e) => ({ ...e, reason: markets[i].city + ' • ' + e.reason })),
+                ),
+              )
+              .concat(
                 root.group.adjustments.journal.map((e) => ({
                   ...e,
                   reason: 'Consolidação • ' + e.reason,
@@ -126,7 +136,7 @@ export function Reports({
       : []
   return (
     <>
-      {(root.expanded || root.group.name) && (
+      {(root.expanded || root.group.name || root.world.offices.some((o) => o.opened >= 0)) && (
         <label>
           Visão financeira
           <select
@@ -135,6 +145,7 @@ export function Reports({
               const n = +e.target.value
               select(n)
               const u = shops.find((u) => u.site === n)
+              if (n >= 10) period(Math.max(m, Math.floor(root.world.offices[n - 10].opened / 360)))
               if (n <= -2) {
                 const c = root.group.companies[-2 - n]
                 period(
@@ -148,6 +159,14 @@ export function Reports({
             }}
           >
             <option value={-1}>{root.group.name ? 'Grupo consolidado' : 'Rede consolidada'}</option>
+            {root.world.offices.map(
+              (o, i) =>
+                o.opened >= 0 && (
+                  <option key={10 + i} value={10 + i}>
+                    {markets[i].city} • {markets[i].country}
+                  </option>
+                ),
+            )}
             {root.group.companies.map(
               (c, i) =>
                 c.acquired >= 0 && (
@@ -172,7 +191,7 @@ export function Reports({
             value={i}
             disabled={
               child
-                ? i < Math.floor(child.acquired / 360) ||
+                ? i < Math.floor(('acquired' in child ? child.acquired : child.opened) / 360) ||
                   (child.ended >= 0 && i > Math.floor(child.ended / 360))
                 : !all && i < Math.floor(g.opened / 360)
             }
@@ -190,7 +209,8 @@ export function Reports({
       </div>
       {child && (
         <small>
-          Livro da controlada • {child.ended < 0 ? 'em atividade' : 'encerrado em ' + date(child.ended)}
+          {abroad ? 'Filial internacional' : 'Livro da controlada'} •{' '}
+          {child.ended < 0 ? 'em atividade' : 'encerrado em ' + date(child.ended)}
         </small>
       )}
       {tips && !child && m === 0 && g.months.length > 0 && (
@@ -259,7 +279,7 @@ export function Reports({
         <>
           {m === g.months.length ? (
             <p>
-              Estimativa para o fechamento do mês •{' '}
+              Estimativa para o fechamento das lojas brasileiras •{' '}
               {money(
                 (all ? shops : [g]).reduce(
                   (sum, u) =>

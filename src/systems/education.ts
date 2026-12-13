@@ -4,6 +4,8 @@ import { catalog } from './economy'
 import { count } from './inventory'
 import { statement } from './accounting'
 export function guide(g: Game): [string, string] {
+  if (!stock(g) && (g.world.incoming || g.world.outgoing))
+    return ['Exterior', 'Confira a data de chegada e o valor da fatura internacional antes de repor.']
   if (!stock(g) && (g.shipments.length || g.cargo))
     return ['Entregas', 'Você já pagou por mercadorias. Avance até a chegada para abastecer a loja.']
   if (g.plant && !stock(g))

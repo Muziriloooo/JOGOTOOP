@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.7.0 • 13 de dezembro de 2026
+
+- Mapa de seis destinos, cinco moedas com histórico, fornecedores externos, importação e exportação, frete, seguro, tarifa e trava de câmbio. Comparação com a Serra e com o custo industrial.
+- Filiais com caixa e estoque próprios, preços, transferências, vendas e balanços consolidados. Conselho com sete cargos, três candidatos à diretoria, autorização de reposições, orçamento e histórico de decisões.
+- Seis conquistas novas e exemplo Ipe-Global.json com três cargas em trânsito. A versão lê carreiras v1 a v7 e grava v7.
+- Passaram 102 testes da simulação, a compilação TypeScript e Vite e 20 testes de interface no Chromium em Linux. O teste portátil importou a partida, liquidou os embarques e verificou o balanço com requisições externas bloqueadas. A abertura direta no Windows permanece sem teste.
+
 ## 0.6.0 • 13 de dezembro de 2026
 
 - Business Exchange com sete ativos, cotações diárias, indicadores trimestrais, gráficos, proventos e liquidez compartilhada. Renda fixa de 30 dias, reserva pessoal, distribuição ao titular e comparação de projetos.

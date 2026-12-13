@@ -364,7 +364,12 @@ test('compara bancos e aceita uma contraproposta com crédito da Serra', async (
   await expect(p.locator('.hud strong')).toHaveText(/29\.678/)
   await click(p, 'Finanças')
   await click(p, 'Balanço')
-  await expect(p.getByRole('dialog').getByText('Fornecedores').locator('b')).not.toHaveText(/R\$\s*0$/)
+  await expect(p.getByRole('dialog').getByText('Fornecedores nacionais').locator('b')).not.toHaveText(
+    /R\$\s*0$/,
+  )
+  await expect(p.getByRole('dialog').getByText('Fornecedores externos').locator('b')).toHaveText(
+    /R\$\s*0$/,
+  )
 })
 test('fabricação, retomada do lote e entrega na loja com reserva de espaço', async ({ page: p }) => {
   const errors: string[] = []

@@ -42,5 +42,11 @@ export function milestones(g: Game) {
     ['Primeira aquisição', g.group.companies.some((c) => c.acquired >= 0)],
     ['Dividendos da controlada', g.group.companies.some((c) => c.paid > 0)],
     ['Fusão por incorporação', g.group.companies.some((c) => c.status === 'merged')],
+    ['Primeira importação', g.world.imported > 0],
+    ['Primeira exportação', g.world.exported > 0],
+    ['Risco protegido', g.world.locked > 0],
+    ['Presença internacional', g.world.offices.some((o) => o.units > 0)],
+    ['Gestão delegada', g.world.board.loads > 0],
+    ['Seis destinos', g.world.offices.every((o) => o.units > 0)],
   ] as const
 }

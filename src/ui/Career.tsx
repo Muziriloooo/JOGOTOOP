@@ -1,3 +1,5 @@
+import { International } from './International'
+import { Globe2 } from 'lucide-react'
 import { Exchange } from './Exchange'
 import { ChartCandlestick } from 'lucide-react'
 import { Academy } from './Academy'
@@ -87,6 +89,9 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   const [paused, pause] = useState(true)
   const insolvent =
     !root.plant &&
+    !root.world.incoming &&
+    !root.world.outgoing &&
+    !root.world.offices.some((o) => o.opened >= 0) &&
     !root.group.name &&
     !root.book.balances.deposit &&
     !root.book.balances.portfolio &&
@@ -169,7 +174,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     if (g.hour % 360 === 0) {
       pause(true)
       set('Fechamento mensal')
-    } else if (modal === 'Fábrica') {
+    } else if (modal === 'Fábrica' || modal === 'Exterior') {
       pause(true)
     } else if (stocked.some((u) => u !== g && !stock(u))) {
       pause(true)
@@ -274,6 +279,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     { name: 'Crédito', icon: Landmark },
     { name: 'Finanças', icon: ChartNoAxesCombined },
     { name: 'Mercado', icon: ChartCandlestick },
+    { name: 'Exterior', icon: Globe2 },
     { name: 'Jornal', icon: Newspaper },
     { name: 'Conquistas', icon: Trophy },
     { name: 'Academia', icon: GraduationCap },
@@ -585,6 +591,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           title={modal === 'Empregos' || modal === 'Mentoria' ? 'Academia' : modal}
           close={close}
           wide={[
+            'Exterior',
             'Mercado',
             'Academia',
             'Empregos',
@@ -625,6 +632,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               start={modal === 'Empregos' ? 'Empregos' : 'Campanha'}
             />
           )}
+          {modal === 'Exterior' && <International g={root} act={act} go={go} advance={advance} />}
           {modal === 'Mercado' && <Exchange root={root} act={act} go={go} />}
           {modal === 'Ponto comercial' && (
             <>
@@ -829,7 +837,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               root={root}
               consolidated={
                 modal === 'Consolidado' ||
-                (modal === 'Fechamento mensal' && (root.expanded || !!root.group.name))
+                (modal === 'Fechamento mensal' &&
+                  (root.expanded || !!root.group.name || root.world.offices.some((o) => o.opened >= 0)))
               }
               g={g}
               tips={tips}

@@ -88,3 +88,32 @@ A auditoria estima vendas com base em demanda, semente e mês. Os custos estimad
 A receita diária oscila entre 74% e 126% da média projetada. O custo diário é a estimativa mensal dividida por 30. O negócio suspende o serviço do dia se faltar dinheiro para cobrir o déficit. A atividade resume os fluxos em dinheiro, com dívida constante e despesas agregadas. O modelo não calcula impostos adicionais, amortização da dívida adquirida ou depreciação desses ativos.
 
 A incorporação custa 6% dos ativos operacionais e economiza de 4% a 6% dos custos do negócio. O comprador externo oferece o patrimônio corrente da controlada mais 80% do prêmio do mês. Uma liquidação judicial por trimestre permite comprar de 30 a 80 unidades de um único produto a 75% da cotação local, com espaço reservado na matriz.
+
+## Comércio exterior e mercados simulados
+
+Os parâmetros representam um cenário de jogo. Não são cotações de mercado nem regras tributárias de qualquer país. A matriz compra e vende de 10 a 150 unidades por fatura. Cada viagem leva um número fixo de dias comerciais.
+
+| Destino | Moeda | Dias | Frete por unidade | Tarifa de entrada | Instalação | Operação diária |
+|---|---|---:|---:|---:|---:|---:|
+| Buenos Aires | ARS | 3 | R$ 1,20 | 6% | R$ 700 | R$ 19,50 |
+| Santiago | CLP | 4 | R$ 1,60 | 7% | R$ 850 | R$ 22 |
+| Miami | USD | 6 | R$ 2,30 | 12% | R$ 1.500 | R$ 39,50 |
+| Hamburgo | EUR | 8 | R$ 2,75 | 10% | R$ 1.450 | R$ 37,30 |
+| Lisboa | EUR | 7 | R$ 2,10 | 8% | R$ 990 | R$ 26 |
+| Xangai | CNY | 10 | R$ 3,10 | 13% | R$ 1.280 | R$ 36,50 |
+
+A cotação diária usa milionésimos de real por unidade estrangeira. A base é ajustada por uma volatilidade de 8% a 17% multiplicada por choques centrados em zero. Os pesos diário, semanal e mensal são 0,3, 0,6 e 1. Portugal e Alemanha compartilham o mesmo euro. A fatura em centésimos da moeda estrangeira é multiplicada pela cotação e dividida por um milhão, arredondando o resultado para centavos de real.
+
+Cada fornecedor tem um produto preferencial. Seu preço base é 64% do custo de catálogo nesse produto e 81% nos demais, ajustado semanalmente em até 6%. Na exportação, o preço base multiplica o preço de varejo de referência por 0,86 mais o índice de demanda do destino dividido por 40. O frete inclui R$ 24 fixos e a parcela por unidade. O seguro de 1% cobre toda a viagem simulada, sem perdas de mercadorias. Na importação, a tarifa incide sobre fatura, frete e seguro. A comparação industrial usa o custo da ordem por unidade aprovada antes da distribuição.
+
+A filial aceita até 300 itens e uma remessa em trânsito. A remessa interna paga o frete e adiciona seguro e tarifa calculados sobre o custo de catálogo. O preço local convertido acompanha o câmbio, o destino e o preço selecionado de 80% a 140% da referência. A demanda diária por produto usa o índice do destino, o evento do mês, uma parcela aleatória da semente e um fator de preço de 1 + 0,02 × (100 − percentual). A filial vende no máximo o estoque disponível.
+
+## Governança
+
+Fundar o conselho custa R$ 300. O cargo escolhido muda o indicador de acompanhamento. Cada contrato executivo dura 30 dias e a delegação exige aprovação explícita para um produto, uma filial e um limite de R$ 100 a R$ 3.000 em transporte. A verba não fica bloqueada. A avaliação ocorre na virada do dia, após a chegada das cargas. Um envio exige caixa, espaço, prazo e manutenção da reserva da matriz. Revogar interrompe apenas as remessas futuras. O contrato continua até o vencimento.
+
+| Diretoria | Honorários | Enviar se o saldo local for até | Lote | Reserva mínima na matriz |
+|---|---:|---:|---:|---:|
+| Ana Braga | R$ 240 | 12 | 30 | 35 |
+| Caio Vidal | R$ 320 | 24 | 50 | 20 |
+| Lara Dias | R$ 410 | 38 | 80 | 5 |

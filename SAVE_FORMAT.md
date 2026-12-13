@@ -1,10 +1,10 @@
-# Formato de carreira v6
+# Formato de carreira v7
 
 IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
 
 | Campo JSON | Conteúdo |
 |---|---|
-| version | 6 na gravação, 1 a 6 na leitura |
+| version | 7 na gravação, 1 a 7 na leitura |
 | player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
 | history | Comandos válidos em ordem de execução |
 | date | Milissegundos desde a época Unix |
@@ -24,7 +24,11 @@ A reprodução de uma rede v4 reconhece a experiência prática e reconstrói os
 
 A v6 aceita a reserva opcional em centavos em `lease`. A ausência de `reserve` mantém o aporte integral. Versões anteriores rejeitam o campo e os novos comandos. `trade`, `invest` e `redeem` indicam a carteira. `payout` distribui lucro ao titular. A holding usa `holding`, `audit`, `acquire`, `inject`, `dividend`, `merge`, `dispose` e `liquidation`. As ofertas aceitas gravam o percentual do preço pedido, com a avaliação refeita a partir do mês e da semente.
 
-O motor reconstitui cotações, posições, juros, livros e eliminações. Preserve os índices dos ativos e empresas, as fórmulas e a ordem dos eventos para manter a reprodução. A referência `tests/fixtures/resultado-v5.json` guarda os saldos consolidados e a Academia da versão anterior. A próxima gravação usa a v6. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v6. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+O motor reconstitui cotações, posições, juros, livros e eliminações. Preserve os índices dos ativos e empresas, as fórmulas e a ordem dos eventos para manter a reprodução. A referência `tests/fixtures/resultado-v5.json` guarda os saldos consolidados e a Academia da versão anterior.
+
+A v7 acrescenta `import`, `export`, `overseas`, `remit`, `supplyAbroad`, `markup`, `board`, `appoint`, `delegate` e `revoke`. Os valores de caixa e limites são centavos inteiros. O histórico registra mercado, produto, quantidade e decisão de travar a taxa conforme a operação. As cotações, viagens, remessas automáticas e os resultados dos escritórios são reconstruídos com a semente e a hora. Os índices de países, cargos e executivos fazem parte do contrato de reprodução.
+
+Históricos anteriores à v7 começam sem filiais externas, contratos ou conselho. Comandos internacionais em versões anteriores são rejeitados. A referência `tests/fixtures/resultado-v6.json` preserva os saldos, a carteira, o nome da holding e a hora de Grupo-Ipe.json antes da migração. A próxima gravação usa a v7. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v7. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
 
 ## Backup
 

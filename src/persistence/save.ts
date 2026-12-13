@@ -1,3 +1,4 @@
+import { worldActions } from '../systems/international'
 import { marketActions } from '../systems/exchange'
 import { groupActions } from '../systems/holding'
 import { academyActions } from '../systems/academy'
@@ -5,7 +6,15 @@ import { industrialActions } from '../systems/industry'
 import { z } from 'zod'
 import { profile, action, historyLimit, create, run, type Game } from '../game/engine'
 const format = z.object({
-  version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6)]),
+  version: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+    z.literal(6),
+    z.literal(7),
+  ]),
   player: profile,
   history: z.array(action).max(historyLimit),
   date: z.int().nonnegative(),
@@ -18,7 +27,7 @@ function checksum(data: string) {
   return (n >>> 0).toString(16)
 }
 export function encode(g: Game, date = Date.now()): Save {
-  const data = { version: 6 as const, player: g.player, history: structuredClone(g.history), date }
+  const data = { version: 7 as const, player: g.player, history: structuredClone(g.history), date }
   return { ...data, checksum: checksum(JSON.stringify(data)) }
 }
 export function decode(input: unknown) {
@@ -56,6 +65,8 @@ export function decode(input: unknown) {
         [...marketActions, ...groupActions].some((s) => s.shape.type.value === a.type))
     )
       throw Error('Operação financeira incompatível com versão anterior')
+    if (data.version < 7 && worldActions.some((s) => s.shape.type.value === a.type))
+      throw Error('Comando internacional incompatível com versão anterior')
     run(g, a)
   }
   return g

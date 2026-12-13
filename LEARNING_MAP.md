@@ -72,3 +72,14 @@ Cada projeto concluído dá acesso a uma indicação de estudo antes da abertura
 | Ágio, prêmio sobre o patrimônio | R$ 7.506,44 menos R$ 4.100 geram R$ 3.406,44 | Auditar a Bento e comparar preço e patrimônio | Compra integral |
 | Equivalência, reconhecimento do resultado da controlada | R$ 100 distribuídos diminuem a participação em R$ 100 | Comparar o caixa da matriz e do grupo | Sem minoritários |
 | Sinergia, economia ao unir operações | A integração da Bento custa R$ 288 e reduz custos em 4% | Comparar incorporar e vender em duas cópias da partida | Economia constante |
+
+## Internacionalização e governança
+
+| Conceito | Exemplo | Missão | Limite |
+|---|---|---|---|
+| Custo de aquisição, soma da fatura e despesas de entrada | R$ 659,08 + R$ 148,30 = R$ 807,38 | Comparar o mel argentino com a Serra e com a fábrica | Uma fatura de entrada por vez |
+| Exposição cambial, mudança do valor de uma obrigação em reais | Pagar R$ 659,61 por uma dívida de R$ 659,08 gera perda de R$ 0,53 | Conferir o ajuste na DRE | Uma cotação diária |
+| Proteção cambial, fixação antecipada da taxa | Travar R$ 1.432,90 custa R$ 21,50 | Comparar o valor contratado e o recebido | Trava integral sem derivativo negociável |
+| Competência, reconhecer o resultado quando a venda ocorre | A exportação gera Clientes no embarque e Caixa seis dias depois | Seguir os dois lançamentos no diário | Sem inadimplência do comprador externo |
+| Consolidação, eliminar movimentos entre unidades | Enviar 30 cafés reduz o estoque da matriz e aumenta o trânsito da filial pelo mesmo custo | Comparar saldo local e consolidado antes da venda | Livros mantidos em reais |
+| Governança, definir e fiscalizar poderes de decisão | Remessa de R$ 106,20 usa parte de um teto de R$ 600 | Conferir a auditoria e testar uma revogação | Uma autorização ativa por vez |

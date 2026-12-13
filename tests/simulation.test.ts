@@ -42,7 +42,7 @@ it('preço alto reduz demanda; custos mudam', () => {
 })
 it('save rejeita adulteração e versão desconhecida', () => {
   const s = encode(business())
-  expect(() => decode({ ...s, version: 7 })).toThrow()
+  expect(() => decode({ ...s, version: 8 })).toThrow()
   expect(() => decode({ ...s, history: [] })).toThrow()
 })
 it.each([1, 42, 1234])('3 anos, semente %i', (seed) => {

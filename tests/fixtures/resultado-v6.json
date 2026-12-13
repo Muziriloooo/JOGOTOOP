@@ -1,0 +1,143 @@
+{
+  "balances": {
+    "cash": 933742,
+    "deposit": 50000,
+    "accrual": 0,
+    "portfolio": 64665,
+    "income": -1100,
+    "variation": 5465,
+    "fees": 60141,
+    "stake": 0,
+    "businessAssets": 480000,
+    "businessDebt": -195000,
+    "goodwill": 340644,
+    "equityIncome": 0,
+    "disposal": 0,
+    "services": -421689,
+    "serviceCost": 340740,
+    "distributions": 0,
+    "stock": 359528,
+    "transit": 0,
+    "fixed": 180000,
+    "equipment": 0,
+    "raw": 0,
+    "inbound": 0,
+    "wip": 0,
+    "finished": 0,
+    "maintenance": 0,
+    "freight": 0,
+    "loss": -7500,
+    "due": 0,
+    "capital": -1800000,
+    "internalCash": 0,
+    "internalStock": 0,
+    "marketing": 0,
+    "training": 0,
+    "penalties": 0,
+    "suppliers": 0,
+    "sales": -1782400,
+    "cost": 1072968,
+    "rent": 81000,
+    "pay": 160000,
+    "tax": 71296,
+    "wear": 7500,
+    "loan": 0,
+    "interest": 0,
+    "receivable": 0,
+    "advance": 0
+  },
+  "market": {
+    "company": {
+      "deposit": {
+        "start": 360,
+        "principal": 50000,
+        "rate": 78,
+        "accrued": 0
+      },
+      "positions": [
+        {
+          "qty": 10,
+          "cost": 24960
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 5,
+          "cost": 45311
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        }
+      ],
+      "dividends": 240,
+      "realized": 860,
+      "orders": 2,
+      "investments": 2,
+      "matured": 1
+    },
+    "person": {
+      "deposit": null,
+      "positions": [
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 12,
+          "cost": 39091
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        },
+        {
+          "qty": 0,
+          "cost": 0
+        }
+      ],
+      "dividends": 0,
+      "realized": 0,
+      "orders": 1,
+      "investments": 0,
+      "matured": 0
+    },
+    "volume": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "holding": "Grupo Ipê",
+  "hour": 360
+}

@@ -72,11 +72,17 @@ export function skills(root: Game) {
         (_, i) => statement(networkBalance(root, i), networkBalance(root, i - 1)).net > 0,
       ),
       shops.some((s) => s.creditMonth !== null && s.book.balances.loan === 0),
+      root.world.locked > 0,
       root.exchange.company.matured > 0,
       root.exchange.company.orders > 0,
       root.group.companies.some((c) => c.acquired >= 0),
     ],
-    [shops.some((s) => s.received > 0), !!root.plant?.deliveries],
+    [
+      shops.some((s) => s.received > 0),
+      !!root.plant?.deliveries,
+      root.world.imported > 0,
+      root.world.exported > 0,
+    ],
     [shops.some((s) => s.workers.length > 0), shops.some((s) => s.trained.length > 0)],
   ]
   const jobFields = Array.from({ length: a.jobs }, (_, i) => assignment(i, root.player.seed).field)
@@ -124,7 +130,13 @@ export function campaign(root: Game): Chapter[] {
         ['Alugar o primeiro ponto', root.site >= 0, 'Cidade'],
         [
           'Comprar mercadorias ou receber produção',
-          shops.some((s) => s.serraUnits + s.received > 0 || s.academy.delivery || s.group.lastLot >= 0),
+          shops.some(
+            (s) =>
+              s.serraUnits + s.received > 0 ||
+              s.academy.delivery ||
+              s.group.lastLot >= 0 ||
+              s.world.imported > 0,
+          ),
           'Estoque',
         ],
         ['Aplicar um preço', shops.some((s) => s.priced), 'Estoque'],

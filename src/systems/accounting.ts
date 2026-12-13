@@ -1,5 +1,7 @@
 export const accounts = {
   cash: 'Caixa',
+  foreignDue: 'Fornecedores externos',
+  fxResult: 'Variação cambial',
   deposit: 'Aplicações a prazo',
   accrual: 'Juros a receber',
   portfolio: 'Títulos e valores mobiliários',
@@ -96,7 +98,9 @@ export function statement(a: Balance, start = blank()) {
     serviceCost = a.serviceCost - start.serviceCost
   const equityIncome = start.equityIncome - a.equityIncome,
     disposal = start.disposal - a.disposal
+  const fxResult = start.fxResult - a.fxResult
   const net =
+    fxResult +
     income +
     variation -
     fees +
@@ -134,9 +138,10 @@ export function statement(a: Balance, start = blank()) {
       a.finished +
       a.equipment +
       a.inbound,
-    liabilities = 0 - a.businessDebt - a.due - a.loan - a.suppliers
+    liabilities = 0 - a.foreignDue - a.businessDebt - a.due - a.loan - a.suppliers
   const retained =
-      -a.income -
+      -a.fxResult -
+      a.income -
       a.variation -
       a.fees -
       a.services -
@@ -174,6 +179,7 @@ export function statement(a: Balance, start = blank()) {
   const change = a.cash - start.cash,
     operating = change - financing - investing - transfers
   return {
+    fxResult,
     income,
     variation,
     fees,

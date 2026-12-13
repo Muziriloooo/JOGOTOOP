@@ -7,21 +7,23 @@
 - [x] 4 • Primeiro ciclo industrial com galpão, escolha de máquina, insumos, ordens, perdas, custos, CD, manutenção e rotas por transportadora ou utilitário próprio.
 - [x] 5 • Primeira versão da trajetória profissional, Academia, mentoria, habilidades, oito cenários e campanha até o primeiro milhão.
 - [x] 6 • Carteiras separadas, Business Exchange, renda fixa, avaliação de projetos e empresas, aquisições integrais, fusão por incorporação, holding e demonstrações consolidadas.
-- [ ] 7 • Comércio exterior, câmbio e governança.
-- [ ] 8 • Cenários históricos, estatística, projetos e sustentabilidade.
+- [x] 7 • Seis mercados externos, cinco moedas, comércio com risco cambial, filiais, conselho, diretoria e delegação de reposições.
+- [ ] 8 • Cenários históricos, estatística avançada, pesquisa operacional, projetos, sustentabilidade e novos segmentos.
 - [ ] 9 • Refinamento de animação, áudio, acessibilidade, desempenho e equilíbrio.
 - [ ] 10 • Sincronização, mods e multijogador após validação do jogo local.
 
 ## Próximo ciclo
 
-A fase 7 começa com a cotação de uma moeda fictícia e a comparação entre comprar no país ou importar o mesmo produto. Planejar o reconhecimento da dívida ao câmbio da compra, a variação até a liquidação e o custo total entregue. Testar o histórico Grupo-Ipe.json antes de ampliar a operação para exportação, filiais no exterior e governança.
+A fase 8 começa pela análise de demanda e de faltas. Usar a série de procura para comparar políticas de reposição, medir dispersão e estudar o efeito dos prazos internacionais. Preservar a partida Ipe-Global.json com os três embarques e o mandato em andamento. Os cenários históricos devem identificar as hipóteses econômicas e suas fontes.
 
 ## Limites desta entrega
+
+As filiais internacionais têm estoque, caixa e resultados próprios, com vendas diárias simuladas sem salão navegável. Cada uma recebe uma remessa por vez. A matriz mantém uma importação e uma exportação simultâneas. Os contratos liquidam na chegada. Os cargos alteram o indicador em destaque no conselho. A única rotina delegável é a reposição de um produto em uma filial. O jogador pode suspender a delegação.
 
 A trajetória profissional usa um projeto por cargo e contatos com os mentores. Os cursos têm um exercício cada. Cada cenário simula uma decisão. A crise trabalha a antecipação de recebíveis no laboratório. O capítulo Mercado nacional usa os três bairros atuais. A campanha fecha com o primeiro milhão, marco jogável com a economia atual. A missão de holding fica em Mercado → Carteira, separada dos oito capítulos para preservar as campanhas concluídas.
 
 Nesta primeira etapa industrial, a rede possui uma linha e um CD integrado. Múltiplas fábricas, filas de ordens, manutenção com estoque de peças, leilões de frete e rotas com várias paradas ficam para futuras ampliações.
 
-A holding controla até três empresas de serviços com operação diária agregada. O controle é integral. São simplificações desta etapa o livro de ofertas simulado, a dívida constante das controladas e o ágio sem teste de recuperabilidade. Participações com controle parcial, emissão de ações próprias e governança permanecem para ampliações.
+A holding controla até três empresas de serviços com operação diária agregada. O controle é integral. São simplificações desta etapa o livro de ofertas simulado, a dívida constante das controladas e o ágio sem teste de recuperabilidade. Participações com controle parcial, emissão de ações próprias e votação entre acionistas ficam para ampliações.
 
 O balanceamento atual foi verificado por simulações e testes de interface. A avaliação de dificuldade e diversão por jogadores continua em aberto.

@@ -12,8 +12,8 @@ export const available = (g: Game) =>
   g.products.reduce((s, p) => s + count(p.lots), 0)
 export function networkBalance(root: Game, month = root.months.length) {
   const result = blank()
-  for (const unit of stores(root)) {
-    const b = month === unit.months.length ? unit.book.balances : unit.months[month]
+  for (const unit of [...stores(root), ...root.world.offices.filter((o) => o.opened >= 0)]) {
+    const b = month === root.months.length ? unit.book.balances : unit.months[month]
     if (!b) continue
     for (const key of Object.keys(result) as Account[]) result[key] += b[key]
   }

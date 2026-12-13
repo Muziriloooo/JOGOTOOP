@@ -1,3 +1,4 @@
+import { abroad, arrivals, international, worldActions, worldClose } from '../systems/international'
 import { marketActions, exchange, deal, settleMarket } from '../systems/exchange'
 import { groupActions, group, restructure, operateGroup, groupClose } from '../systems/holding'
 import { academyActions, notebook, learn } from '../systems/academy'
@@ -93,6 +94,7 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  ...worldActions,
   ...marketActions,
   ...groupActions,
   ...academyActions,
@@ -106,6 +108,7 @@ function initial(player: Player) {
     player: profile.parse(player),
     personal: 2000000,
     academy: notebook(),
+    world: international(),
     exchange: exchange(),
     group: group(),
     plant: null as Plant | null,
@@ -247,6 +250,7 @@ function tick(g: Game) {
     }
   }
   if (!g.isBranch) {
+    worldClose(g)
     settleMarket(g)
     if (g.group.name && h % 12 === 11) operateGroup(g)
   }
@@ -256,6 +260,7 @@ function tick(g: Game) {
   if (h % 360 === 359) close(g)
   g.hour++
   receive(g)
+  if (!g.isBranch) arrivals(g)
 }
 export function run(root: Game, input: Action) {
   const g = activeStore(root)
@@ -266,6 +271,18 @@ export function run(root: Game, input: Action) {
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'import':
+    case 'export':
+    case 'overseas':
+    case 'remit':
+    case 'supplyAbroad':
+    case 'markup':
+    case 'board':
+    case 'appoint':
+    case 'delegate':
+    case 'revoke':
+      abroad(root, a)
+      break
     case 'trade':
     case 'invest':
     case 'redeem':
