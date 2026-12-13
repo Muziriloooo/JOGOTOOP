@@ -4,6 +4,12 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Sua meta é manter uma loja aberta por um ano, fechar um mês com lucro e formar uma reserva. É possível continuar depois de dezembro.
 
+## Baixar o jogo
+
+[**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip)
+
+Salve o HTML no computador e abra o arquivo no navegador. Se já tiver uma carreira, exporte uma cópia antes de trocar de versão.
+
 ## Primeira partida
 
 1. Em **Nova carreira**, escolha uma aparência, nome, idade e formação. A semente opcional reproduz as condições iniciais.
