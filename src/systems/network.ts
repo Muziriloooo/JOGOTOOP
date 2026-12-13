@@ -17,6 +17,8 @@ export function networkBalance(root: Game, month = root.months.length) {
     if (!b) continue
     for (const key of Object.keys(result) as Account[]) result[key] += b[key]
   }
+  const adj = month === root.months.length ? root.group.adjustments.balances : root.group.months[month]
+  if (adj) for (const key of Object.keys(result) as Account[]) result[key] += adj[key]
   return result
 }
 export function destination(root: Game, site: number) {

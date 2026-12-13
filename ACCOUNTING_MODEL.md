@@ -73,3 +73,27 @@ Antes da abertura, o jogador guarda 20% de cada remuneração. A empresa recebe 
 A mentoria compara o custo da carga mais a distribuição com a cotação da Serra no destino no momento do despacho. Essa diferença serve apenas para análise. Na venda, o CMV mostrado corresponde ao total do produto vendido naquela hora, inclusive se houver unidades de várias origens. O PEPS e a média móvel conservam a sequência física e podem gerar custos distintos.
 
 A meta de R$ 1 milhão considera ativos menos passivos da rede. Tomar crédito aumenta o caixa e a dívida pelo mesmo valor. Repasses internos se anulam na consolidação.
+
+## Mercado, titular e grupo
+
+Na v6 o capital inicial corresponde ao dinheiro pessoal menos a reserva escolhida. A carteira pessoal não integra o balanço empresarial. O limite de distribuição ao titular usa o menor resultado acumulado entre o último fechamento e a posição atual, descontando valorização líquida positiva da carteira e retiradas já feitas. Também exige saldo livre após os compromissos estimados da matriz.
+
+| Fato | Débito | Crédito |
+|---|---|---|
+| Aplicação a prazo | Aplicações | Caixa |
+| Apropriação diária | Juros a receber | Rendimentos |
+| Resgate | Caixa | Aplicações e juros a receber |
+| Compra de títulos | Títulos e valores mobiliários | Caixa |
+| Valorização diária | Títulos e valores mobiliários | Variação de mercado |
+| Proventos externos | Caixa | Rendimentos |
+| Corretagem, deságio, auditoria, registro e incorporação | Taxas e reorganização | Caixa |
+| Aquisição ou aporte | Participações | Caixa |
+| Lucro de controlada | Participações | Equivalência patrimonial |
+| Dividendo recebido da controlada | Caixa | Participações |
+| Distribuição ao titular | Dividendos distribuídos | Caixa |
+
+Na desvalorização e no prejuízo da controlada, invertem-se os respectivos lançamentos. O custo gerencial da carteira inclui a corretagem. Na contabilidade, a taxa é despesa imediata. A venda em bolsa ocorre pelo valor atualizado da posição. A diferença entre o custo original e o preço já passou pela DRE nas variações diárias.
+
+Na consolidação, elimina-se a participação contra caixa, ativos operacionais, dívida assumida e ágio. O ágio é o preço pago menos o patrimônio adquirido. A coluna de ajustes inclui os serviços e custos da controlada e estorna a equivalência. O aporte ou dividendo interno altera a distribuição de caixa e mantém os saldos consolidados. A venda reconhece o preço recebido menos o valor contábil da participação. A incorporação substitui a participação pelos ativos e passivos transferidos. O histórico anterior de serviços continua no grupo.
+
+A DFC classifica movimentações de principal e compras e vendas de empresas em investimento, pelo caixa líquido adquirido ou alienado. Exclui marcação a mercado, equivalência e ganho ou perda de alienação da variação dos saldos investidos. Juros recebidos, proventos externos e taxas são operacionais. Distribuições ao titular são saídas de financiamento. No livro da controlada, a dívida de abertura financia parte dos ativos adquiridos.

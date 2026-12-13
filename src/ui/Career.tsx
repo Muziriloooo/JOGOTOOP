@@ -1,3 +1,5 @@
+import { Exchange } from './Exchange'
+import { ChartCandlestick } from 'lucide-react'
 import { Academy } from './Academy'
 import { specialists } from '../systems/advisors'
 import { campaign, experience } from '../systems/academy'
@@ -76,6 +78,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     shops = stores(root),
     local = localMarket(g)
   const [, refresh] = useReducer((n) => n + 1, 0)
+  const [reserve, keep] = useState(0)
   const [site, select] = useState(0)
   const [city, visit] = useState(g.site < 0)
   const [build, tool] = useState<Tool>('')
@@ -84,6 +87,9 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   const [paused, pause] = useState(true)
   const insolvent =
     !root.plant &&
+    !root.group.name &&
+    !root.book.balances.deposit &&
+    !root.book.balances.portfolio &&
     shops.every(
       (u) =>
         u.creditMonth !== null &&
@@ -267,6 +273,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     { name: 'Negociar', icon: Handshake },
     { name: 'Crédito', icon: Landmark },
     { name: 'Finanças', icon: ChartNoAxesCombined },
+    { name: 'Mercado', icon: ChartCandlestick },
     { name: 'Jornal', icon: Newspaper },
     { name: 'Conquistas', icon: Trophy },
     { name: 'Academia', icon: GraduationCap },
@@ -578,6 +585,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           title={modal === 'Empregos' || modal === 'Mentoria' ? 'Academia' : modal}
           close={close}
           wide={[
+            'Mercado',
             'Academia',
             'Empregos',
             'Mentoria',
@@ -617,6 +625,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               start={modal === 'Empregos' ? 'Empregos' : 'Campanha'}
             />
           )}
+          {modal === 'Mercado' && <Exchange root={root} act={act} go={go} />}
           {modal === 'Ponto comercial' && (
             <>
               <h3>{district.name}</h3>
@@ -635,7 +644,13 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                     const name = String(data.get('name')).trim()
                     if (!name) return notify('Dê um nome à loja.')
                     if (
-                      act({ type: 'lease', site, name, method: data.get('method') as Game['method'] })
+                      act({
+                        type: 'lease',
+                        site,
+                        name,
+                        reserve: reserve * 100,
+                        method: data.get('method') as Game['method'],
+                      })
                     ) {
                       visit(false)
                       set('Construção')
@@ -659,9 +674,20 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                       itens disponíveis. A política vale para toda a carreira.
                     </p>
                   )}
+                  <label>
+                    Reserva pessoal para investir • {money(reserve * 100)}
+                    <input
+                      type="range"
+                      min="0"
+                      max="10000"
+                      step="100"
+                      value={reserve}
+                      onChange={(e) => keep(+e.target.value)}
+                    />
+                  </label>
                   <p>
-                    Seus {money(root.personal)} serão transferidos para a empresa. O aluguel vence no fim
-                    de cada mês.
+                    A empresa receberá {money(root.personal - reserve * 100)}. A reserva fica na carteira
+                    pessoal. O aluguel vence no fim de cada mês.
                   </p>
                   <button className="primary full">
                     Alugar e abrir empresa <ChevronRight />
@@ -801,7 +827,10 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           {['Finanças', 'Consolidado', 'Fechamento mensal'].includes(modal) && (
             <Reports
               root={root}
-              consolidated={modal === 'Consolidado' || (modal === 'Fechamento mensal' && root.expanded)}
+              consolidated={
+                modal === 'Consolidado' ||
+                (modal === 'Fechamento mensal' && (root.expanded || !!root.group.name))
+              }
               g={g}
               tips={tips}
               closed={modal === 'Fechamento mensal'}

@@ -34,5 +34,13 @@ export function milestones(g: Game) {
     ['Primeiro curso', g.academy.studied.length > 0],
     ['Laboratório completo', g.academy.solved.length === 8],
     ['Primeiro milhão', g.academy.chapters.length === 8],
+    [
+      'Primeiro investimento',
+      [g.exchange.person, g.exchange.company].some((w) => w.orders + w.investments > 0),
+    ],
+    ['Primeiros proventos', g.exchange.company.dividends + g.exchange.person.dividends > 0],
+    ['Primeira aquisição', g.group.companies.some((c) => c.acquired >= 0)],
+    ['Dividendos da controlada', g.group.companies.some((c) => c.paid > 0)],
+    ['Fusão por incorporação', g.group.companies.some((c) => c.status === 'merged')],
   ] as const
 }

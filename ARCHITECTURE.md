@@ -45,3 +45,10 @@ A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de co
 - `systems/academy.ts` valida atividades e etapas. A matriz registra os projetos, os cursos, as soluções e as horas de conclusão. Cada loja guarda a última entrega industrial e a primeira venda com produção própria. Experiência, ferramentas disponíveis e objetivos são derivados desses dados e da operação.
 - `systems/industry.ts` fixa a cotação alternativa no despacho. A origem segue com o lote em `inventory.ts`, inclusive em transferências entre lojas. O motor identifica a primeira venda que consome esse lote antes da baixa e registra o custo apurado na própria baixa. O rastreamento permanece independente do método de avaliação.
 - `systems/advisors.ts` lê o estado da unidade atual e da rede. As projeções são funções sem efeitos nos saldos. `ui/Academy.tsx` recebe os comandos na carreira e funciona sem eles na prática livre. O acesso pela cidade e pelos painéis usa a mesma janela com o relógio suspenso.
+
+## Mercado financeiro na fase 6
+
+- `systems/exchange.ts` define as duas carteiras da matriz, sete instrumentos, resultados trimestrais, negociação à vista, aplicação a prazo e liquidação. `quoteAt` obtém qualquer cotação da semente, do ativo e do dia. O gráfico e o motor usam a mesma função.
+- `systems/holding.ts` calcula o preço pedido, valida a transação e opera os negócios. Cada controlada mantém um diário e saldos mensais. Um livro de ajustes na matriz permite reproduzir a consolidação de cada mês, mesmo depois da venda da empresa.
+- `engine.ts` processa a competência da aplicação a cada 12 horas decorridas do aporte. No fim do dia, liquida a bolsa e processa os serviços antes das obrigações e do fechamento mensal. Apenas a matriz processa o mercado. A filial visitada não altera a origem dos recursos.
+- `networkBalance` agrega os livros das lojas e a coluna de ajustes do período. `Reports.tsx` oferece os livros individuais, o consolidado e o histórico das empresas vendidas ou incorporadas. `Exchange.tsx` usa apenas comandos para movimentar saldos. O simulador puro de `systems/valuation.ts` compara dois fluxos e não entra no histórico.

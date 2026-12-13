@@ -56,3 +56,13 @@ A Academia acompanha oito capítulos. O jogador confirma cada passagem quando os
 | Primeiro milhão | Atingir R$ 1 milhão de patrimônio líquido consolidado |
 
 O jogo reconhece a primeira remuneração, o primeiro curso concluído, os oito casos resolvidos e o fim da campanha com quatro conquistas. O jogador pode experimentar os cenários e os cursos pelo menu inicial sem criar uma carreira. Na empresa, as dicas são opcionais e os sete mentores só fazem recomendações.
+
+## Sexta entrega • Financiar o crescimento
+
+A primeira decisão de investimento ocorre na abertura da empresa. Reservar dinheiro pessoal permite negociar por conta própria e reduz o capital da loja. A opção inicial preserva o aporte integral. Após o primeiro fechamento, o titular pode receber distribuições em dinheiro dentro do limite da rede.
+
+A Business Exchange fica em Mercado. O jogador pode examinar preços, comparar a reserva para as contas com uma aplicação e testar a sensibilidade de um projeto. O relógio para durante a decisão. Após retomar a partida, os preços variam diariamente e os resultados das empresas listadas mudam a cada trimestre.
+
+A missão na Carteira da matriz acompanha quatro marcos. Leve um título ao vencimento, negocie na bolsa, compre o controle de uma empresa e retire dividendos dela. A venda ou a fusão posterior preserva os marcos já alcançados. O registro da holding, a auditoria e a integração são pagos. Cada empresa pode ser comprada uma vez. Depois de 30 dias sob controle, a incorporação transfere a atividade para a matriz e reduz os custos. A venda entrega dinheiro e encerra a atividade no grupo.
+
+Os cinco novos feitos acompanham investimento, proventos, aquisição, dividendos de controlada e fusão. A Academia reconhece como prática de Finanças a primeira negociação da matriz, o primeiro vencimento e a primeira aquisição.

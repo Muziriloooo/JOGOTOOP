@@ -1,0 +1,58 @@
+{
+  "balances": {
+    "cash": 423550,
+    "stock": 1104438,
+    "transit": 106730,
+    "fixed": 480000,
+    "equipment": 540000,
+    "raw": 62010,
+    "inbound": 0,
+    "wip": 117700,
+    "finished": 47070,
+    "maintenance": 0,
+    "freight": 2412,
+    "loss": -16288,
+    "due": 0,
+    "capital": -2000000,
+    "internalCash": 0,
+    "internalStock": 0,
+    "marketing": 8200,
+    "training": 45000,
+    "penalties": 0,
+    "suppliers": -350000,
+    "sales": -2421550,
+    "cost": 1440152,
+    "rent": 148500,
+    "pay": 160000,
+    "tax": 83188,
+    "wear": 10288,
+    "loan": 0,
+    "interest": 0,
+    "receivable": 0,
+    "advance": 8600
+  },
+  "academy": {
+    "jobs": 0,
+    "earnings": 0,
+    "studied": [
+      10,
+      6
+    ],
+    "solved": [
+      {
+        "id": 0,
+        "value": 1200
+      }
+    ],
+    "chapters": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "delivery": null,
+    "sale": null
+  },
+  "hour": 401
+}

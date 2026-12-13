@@ -72,3 +72,19 @@ Os 12 projetos precedem o relógio da empresa. A remuneração por projeto varia
 A formação inicial, cada projeto entregue, curso concluído, caso registrado e marco prático de habilidade valem 50 XP cada. Os capítulos somam 100 XP por conclusão. A cada 300 XP, o título avança de Aprendiz até Executivo, alcançado com 1.500 XP. Cada área libera um indicador com o primeiro ponto e um segundo com dois pontos. Os estudos preservam os preços, a demanda e os custos da operação.
 
 Os mentores usam regras locais. A previsão de compromissos reúne aluguéis, folha, contas pendentes, fornecedores, parcelas, juros aplicáveis e 4% da receita do mês. É uma estimativa conservadora que inclui obrigações com fornecedores mesmo antes do vencimento. As simulações de desconto, margem, reposição e treinamento dependem das hipóteses exibidas em cada ferramenta.
+
+## Business Exchange
+
+O ciclo tem 30 dias por mês e 90 dias por trimestre. O Aurora 30 fixa na contratação uma taxa mensal de 0,70% a 1,10%, conforme semente e mês. Juros acumulados em centavos = arredondar(principal × taxa × dias completos / 30). O resgate antecipado desconta 1% do principal, arredondado para cima. Cada carteira admite uma aplicação por vez.
+
+O preço diário parte da base do emissor, ajustada pela volatilidade do ativo, movimentos de ordens em janelas de 1, 5 e 15 dias e pelos eventos da cidade. Nas três ações entra também o efeito da margem trimestral. Perda de contrato, estabilidade e conquista de clientes geram margens de −6,5%, 9,5% e 19%. Distribui-se 40% do lucro trimestral positivo por ação, em centavos inteiros. PATI11 paga R$ 0,48 e TES30 paga R$ 0,65 por unidade ao mês. ETF e fundo multimercado acumulam o resultado no preço. O componente de cupom da cotação reinicia no começo de cada ciclo.
+
+O limite diário corresponde ao menor volume entre compradores e vendedores simulados. As duas carteiras compartilham a liquidez. Cada ordem a mercado executa por inteiro à cotação vigente e paga 0,2% de corretagem arredondada para cima. A carteira limita vendas à quantidade detida. O jogador consome volume disponível sem alterar o preço instantâneo. O histórico anterior à abertura também é simulado.
+
+## Grupos empresariais
+
+A auditoria estima vendas com base em demanda, semente e mês. Os custos estimados combinam 60% fixos e 40% proporcionais às vendas, sofrem o choque mensal de custos e incluem 1% da dívida. Preço pedido = patrimônio + lucro mensal positivo × múltiplo. Múltiplo = 3 + reputação / 25 + participação de mercado em pontos percentuais / 10 − 4 × dívida / ativos. A negociação nunca aceita menos que o patrimônio líquido.
+
+A receita diária oscila entre 74% e 126% da média projetada. O custo diário é a estimativa mensal dividida por 30. O negócio suspende o serviço do dia se faltar dinheiro para cobrir o déficit. A atividade resume os fluxos em dinheiro, com dívida constante e despesas agregadas. O modelo não calcula impostos adicionais, amortização da dívida adquirida ou depreciação desses ativos.
+
+A incorporação custa 6% dos ativos operacionais e economiza de 4% a 6% dos custos do negócio. O comprador externo oferece o patrimônio corrente da controlada mais 80% do prêmio do mês. Uma liquidação judicial por trimestre permite comprar de 30 a 80 unidades de um único produto a 75% da cotação local, com espaço reservado na matriz.

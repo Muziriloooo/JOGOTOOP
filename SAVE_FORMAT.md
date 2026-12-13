@@ -1,10 +1,10 @@
-# Formato de carreira v5
+# Formato de carreira v6
 
 IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
 
 | Campo JSON | Conteúdo |
 |---|---|
-| version | 5 na gravação, 1 a 5 na leitura |
+| version | 6 na gravação, 1 a 6 na leitura |
 | player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
 | history | Comandos válidos em ordem de execução |
 | date | Milissegundos desde a época Unix |
@@ -20,7 +20,11 @@ O contrato inicial sem campo method é interpretado como PEPS. Os arquivos v1 pa
 
 A v5 acrescenta `work` e `study` com identificador e resposta, `solve` com identificador e decisão e `chapter` com o índice do próximo capítulo. A reprodução valida cada solução e cada meta no instante do comando. As posições de projetos, cursos e cenários são identificadores persistentes. Preserve a ordem dos catálogos e as regras dos desafios ao ampliá-los.
 
-A reprodução de uma rede v4 reconhece a experiência prática e reconstrói os dados da carga a partir dos despachos antigos. As atividades de estudo e os capítulos começam sem conclusão registrada. O teste de migração compara os resultados anteriores de Fabrica-Ipe.json com `tests/fixtures/resultado-v4.json`. A próxima gravação usa a v5. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v5. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+A reprodução de uma rede v4 reconhece a experiência prática e reconstrói os dados da carga a partir dos despachos antigos. As atividades de estudo e os capítulos começam sem conclusão registrada. O teste de migração compara os resultados anteriores de Fabrica-Ipe.json com `tests/fixtures/resultado-v4.json`.
+
+A v6 aceita a reserva opcional em centavos em `lease`. A ausência de `reserve` mantém o aporte integral. Versões anteriores rejeitam o campo e os novos comandos. `trade`, `invest` e `redeem` indicam a carteira. `payout` distribui lucro ao titular. A holding usa `holding`, `audit`, `acquire`, `inject`, `dividend`, `merge`, `dispose` e `liquidation`. As ofertas aceitas gravam o percentual do preço pedido, com a avaliação refeita a partir do mês e da semente.
+
+O motor reconstitui cotações, posições, juros, livros e eliminações. Preserve os índices dos ativos e empresas, as fórmulas e a ordem dos eventos para manter a reprodução. A referência `tests/fixtures/resultado-v5.json` guarda os saldos consolidados e a Academia da versão anterior. A próxima gravação usa a v6. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v6. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
 
 ## Backup
 

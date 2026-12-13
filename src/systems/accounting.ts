@@ -1,5 +1,20 @@
 export const accounts = {
   cash: 'Caixa',
+  deposit: 'Aplicações a prazo',
+  accrual: 'Juros a receber',
+  portfolio: 'Títulos e valores mobiliários',
+  income: 'Rendimentos e proventos',
+  variation: 'Variação de mercado',
+  fees: 'Taxas e reorganização',
+  stake: 'Participações em controladas',
+  businessAssets: 'Ativos operacionais adquiridos',
+  businessDebt: 'Dívidas adquiridas',
+  goodwill: 'Ágio por rentabilidade futura',
+  equityIncome: 'Equivalência patrimonial',
+  disposal: 'Resultado na venda de empresas',
+  services: 'Receita de serviços',
+  serviceCost: 'Custos dos serviços',
+  distributions: 'Dividendos distribuídos',
   stock: 'Estoques',
   transit: 'Mercadorias em trânsito',
   fixed: 'Móveis e estantes',
@@ -74,10 +89,40 @@ export function statement(a: Balance, start = blank()) {
     penalties = a.penalties - start.penalties
   const maintenance = a.maintenance - start.maintenance,
     freight = a.freight - start.freight
+  const income = start.income - a.income,
+    variation = start.variation - a.variation,
+    fees = a.fees - start.fees
+  const services = start.services - a.services,
+    serviceCost = a.serviceCost - start.serviceCost
+  const equityIncome = start.equityIncome - a.equityIncome,
+    disposal = start.disposal - a.disposal
   const net =
-    gross - rent - pay - tax - wear - interest - marketing - training - penalties - maintenance - freight
+    income +
+    variation -
+    fees +
+    services -
+    serviceCost +
+    equityIncome +
+    disposal +
+    gross -
+    rent -
+    pay -
+    tax -
+    wear -
+    interest -
+    marketing -
+    training -
+    penalties -
+    maintenance -
+    freight
   const assets =
       a.cash +
+      a.accrual +
+      a.deposit +
+      a.portfolio +
+      a.stake +
+      a.businessAssets +
+      a.goodwill +
       a.stock +
       a.transit +
       a.fixed +
@@ -89,9 +134,16 @@ export function statement(a: Balance, start = blank()) {
       a.finished +
       a.equipment +
       a.inbound,
-    liabilities = 0 - a.due - a.loan - a.suppliers
+    liabilities = 0 - a.businessDebt - a.due - a.loan - a.suppliers
   const retained =
-      -a.sales -
+      -a.income -
+      a.variation -
+      a.fees -
+      a.services -
+      a.serviceCost -
+      a.equityIncome -
+      a.disposal -
+      a.sales -
       a.cost -
       a.rent -
       a.pay -
@@ -103,13 +155,32 @@ export function statement(a: Balance, start = blank()) {
       a.penalties -
       a.maintenance -
       a.freight,
-    equity = retained - a.capital - a.internalCash - a.internalStock
-  const investing = start.fixed - a.fixed + start.equipment - a.equipment,
-    financing = start.capital - a.capital + start.loan - a.loan
+    equity = retained - a.distributions - a.capital - a.internalCash - a.internalStock
+  // Isolar os ajustes sem caixa e a dívida assumida na compra de empresas.
+  const investments = (b: Balance) =>
+    b.deposit + b.portfolio + b.stake + b.businessAssets + b.goodwill + b.businessDebt
+  const investing =
+      investments(start) -
+      investments(a) +
+      variation +
+      equityIncome +
+      disposal +
+      start.fixed -
+      a.fixed +
+      start.equipment -
+      a.equipment,
+    financing = start.distributions - a.distributions + start.capital - a.capital + start.loan - a.loan
   const transfers = start.internalCash - a.internalCash
   const change = a.cash - start.cash,
     operating = change - financing - investing - transfers
   return {
+    income,
+    variation,
+    fees,
+    services,
+    serviceCost,
+    equityIncome,
+    disposal,
     revenue,
     cmv,
     gross,

@@ -39,3 +39,11 @@ A partida Fábrica Ipê combina duas lojas, um lote de café pronto, uma carga p
 A trajetória completa soma R$ 10.040 de economias e permite abrir com R$ 30.040. A abertura direta continua com R$ 20.000. A partida Academia-Ipe.json usa a segunda opção, semente 42, duas lojas, cinco capítulos concluídos e 1.050 XP.
 
 O teste em tests/academy.test.ts abre a terceira unidade com R$ 12.500 quando a matriz supera R$ 23.000. A cada 84 horas comerciais, repõe até 140 unidades por produto com meta de 165 itens, descontando a carga industrial e reservando R$ 500 para outras despesas em cada unidade. Na versão 0.5.0, o patrimônio alcançou R$ 1.004.167,51 após 48 meses fechados. A partida foi recarregada com os oito capítulos concluídos. O resultado demonstra que há um caminho possível com essa semente. A duração típica e o efeito da poupança na dificuldade ainda dependem de partidas de outros jogadores.
+
+## Mercado financeiro e controle
+
+Na partida Grupo-Ipe.json, a semente 42 começa com R$ 2.000 pessoais e R$ 18.000 de capital. O registro e a auditoria consomem R$ 600. O grupo compra a Bento por R$ 7.506,44. No primeiro fechamento a controlada soma R$ 809,49 de lucro. A carteira da matriz tem R$ 54,65 de desvalorização e recebe R$ 2,40 de proventos. A aplicação de R$ 1.000 vence e a matriz aplica outros R$ 500 no início de fevereiro. O patrimônio do grupo chega a R$ 22.060,79.
+
+Apropriar o lucro da controlada e depois transferir R$ 100 de dividendos mantém o patrimônio do grupo. Incorporar custa R$ 288. A venda em fevereiro, quando a estimativa de lucro é negativa, elimina o ágio e gera perda de R$ 3.406,44. O preço de saída pode mudar no próximo mês.
+
+Os testes acompanham as sete posições em três sementes, a recusa de compras além da liquidez, o resgate parcial da carteira de bolsa, o vencimento entre meses, a venda, a incorporação e três anos de consolidação com duas controladas e uma filial. A avaliação de dificuldade com jogadores e o ajuste dos parâmetros de longo prazo permanecem em aberto.

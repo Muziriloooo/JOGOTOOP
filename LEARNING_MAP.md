@@ -58,3 +58,17 @@ Cada projeto concluído dá acesso a uma indicação de estudo antes da abertura
 | Patrimônio líquido, ativos menos dívidas | R$ 8.000 + R$ 2.500 − R$ 10.000 = R$ 500 | Recompor patrimônio preservando caixa pessoal | Sem renegociação |
 | Gargalo, etapa que limita a entrega | Seis pessoas no atendimento e quatro na reposição permitem 90 vendas | Reter clientes diante do concorrente | Equipe homogênea |
 | Decisão de fabricar ou comprar | No exemplo, R$ 1.569,44 − R$ 1.067,30 − R$ 27 = R$ 475,14 | Seguir a entrega até o CMV no capítulo 6 | Comparação sem aluguel e manutenção |
+
+## Investimentos e grupos empresariais
+
+| Conceito | Cálculo e exemplo | Missão | Limite |
+|---|---|---|---|
+| Liquidez, disponibilidade de caixa | R$ 1.000 resgatados no mesmo dia devolvem R$ 990 | Comparar resgate com espera pelo vencimento | Uma aplicação por carteira |
+| Marcação a mercado, atualização do preço da posição | 10 ações caindo R$ 2 reduzem o ativo em R$ 20 | Conferir a DRE e a DFC no fechamento | Uma cotação diária |
+| VPL, valor presente dos fluxos menos o aporte | R$ 850 por mês por 12 meses a 1% menos R$ 8.000 geram R$ 1.566,82 | Reduzir a economia mensal em 20% | Fluxos mensais uniformes |
+| TIR, taxa que zera o VPL | Investir R$ 100 e receber R$ 110 após um mês implica 10% | Comparar TIR e taxa mínima | Apenas um desembolso inicial |
+| ROI e prazo de recuperação | R$ 10.200 recebidos sobre R$ 8.000 investidos geram 27,5% de retorno | Comparar recuperação simples e descontada | Sem valor residual |
+| Preço em relação ao lucro | Valor de mercado dividido por quatro vezes o lucro trimestral | Comparar dois emissores lucrativos | Anualização simplificada |
+| Ágio, prêmio sobre o patrimônio | R$ 7.506,44 menos R$ 4.100 geram R$ 3.406,44 | Auditar a Bento e comparar preço e patrimônio | Compra integral |
+| Equivalência, reconhecimento do resultado da controlada | R$ 100 distribuídos diminuem a participação em R$ 100 | Comparar o caixa da matriz e do grupo | Sem minoritários |
+| Sinergia, economia ao unir operações | A integração da Bento custa R$ 288 e reduz custos em 4% | Comparar incorporar e vender em duas cópias da partida | Economia constante |

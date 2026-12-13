@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.6.0 • 13 de dezembro de 2026
+
+- Business Exchange com sete ativos, cotações diárias, indicadores trimestrais, gráficos, proventos e liquidez compartilhada. Renda fixa de 30 dias, reserva pessoal, distribuição ao titular e comparação de projetos.
+- Registro de holding, auditoria e negociação de três empresas, aportes, dividendos, venda, incorporação e lotes de liquidação. Livros por empresa e ajustes de consolidação na DRE, no balanço, no diário e na DFC.
+- Cinco conquistas novas, missão na carteira e exemplo Grupo-Ipe.json. Leitura de v1 a v6 e gravação v6.
+- Passaram 82 testes de simulação, a compilação TypeScript e Vite e 17 testes de interface em Chromium no Linux. A versão portátil também importou o Grupo Ipê, distribuiu lucro ao titular e vendeu a controlada com requisições externas bloqueadas. A abertura por duplo clique no Windows segue sem validação.
+
 ## 0.5.0 • 13 de dezembro de 2026
 
 - Trajetória opcional de jovem aprendiz a CEO contratado, com 12 projetos, promoções, contatos e economia pessoal antes de abrir a empresa.

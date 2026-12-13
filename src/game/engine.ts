@@ -1,3 +1,5 @@
+import { marketActions, exchange, deal, settleMarket } from '../systems/exchange'
+import { groupActions, group, restructure, operateGroup, groupClose } from '../systems/holding'
 import { academyActions, notebook, learn } from '../systems/academy'
 import {
   industrialActions,
@@ -59,6 +61,7 @@ const employee = z
 export const action = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('lease'),
+    reserve: z.int().min(0).max(1000000).optional(),
     site: item,
     method: z.enum(['PEPS', 'Média móvel']).optional(),
     name: z.string().trim().min(1).max(32),
@@ -90,6 +93,8 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  ...marketActions,
+  ...groupActions,
   ...academyActions,
   ...industrialActions,
   z.object({ type: z.literal('advance'), hours: z.int().min(1).max(360) }),
@@ -101,6 +106,8 @@ function initial(player: Player) {
     player: profile.parse(player),
     personal: 2000000,
     academy: notebook(),
+    exchange: exchange(),
+    group: group(),
     plant: null as Plant | null,
     cargo: null as Cargo | null,
     isBranch: false,
@@ -177,6 +184,7 @@ function close(g: Game) {
   if (wear) post(b, g.hour, 'Uso dos móveis', 'wear', 'loss', wear)
   accrueInterest(g)
   pay(g, true)
+  groupClose(g)
   g.months.push({ ...b.balances })
 }
 function tick(g: Game) {
@@ -238,6 +246,10 @@ function tick(g: Game) {
       g.last.push({ id, qty, total })
     }
   }
+  if (!g.isBranch) {
+    settleMarket(g)
+    if (g.group.name && h % 12 === 11) operateGroup(g)
+  }
   const expires = g.contract?.end === h + 1
   settleContract(g)
   if (g.open || expires) pay(g)
@@ -254,6 +266,22 @@ export function run(root: Game, input: Action) {
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'trade':
+    case 'invest':
+    case 'redeem':
+      deal(root, a)
+      break
+    case 'payout':
+    case 'liquidation':
+    case 'holding':
+    case 'audit':
+    case 'acquire':
+    case 'dividend':
+    case 'inject':
+    case 'merge':
+    case 'dispose':
+      restructure(root, a)
+      break
     case 'work':
     case 'study':
     case 'solve':
@@ -319,12 +347,12 @@ export function run(root: Game, input: Action) {
     }
     case 'lease':
       if (g.site >= 0) throw Error('Já existe uma empresa')
-      post(b, 0, 'Integralização', 'cash', 'capital', g.personal)
+      post(b, 0, 'Integralização', 'cash', 'capital', g.personal - (a.reserve ?? 0))
       g.site = a.site
       root.activeSite = a.site
       g.method = a.method ?? 'PEPS'
       g.name = a.name
-      g.personal = 0
+      g.personal = a.reserve ?? 0
       break
     case 'place':
     case 'move': {

@@ -25,7 +25,7 @@ function check(g: Game) {
   expect(stock(g) + reserved(g)).toBeLessThanOrEqual(space(g))
 }
 const advance = (g: Game, hours = 360) => run(g, { type: 'advance', hours })
-it('reproduz o arquivo real da v1 e permite continuar em v5', () => {
+it('reproduz o arquivo real da v1 e permite continuar em v6', () => {
   const g = decode(legacy)
   expect(g).toMatchObject({
     book: { balances: original.balances },
@@ -37,7 +37,7 @@ it('reproduz o arquivo real da v1 e permite continuar em v5', () => {
     method: 'PEPS',
   })
   run(g, { type: 'order', id: 0, qty: 40 })
-  expect(encode(g).version).toBe(5)
+  expect(encode(g).version).toBe(6)
   expect(decode(encode(g))).toEqual(g)
   check(g)
 })

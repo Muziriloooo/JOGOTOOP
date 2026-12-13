@@ -1,3 +1,4 @@
+import { firms } from '../systems/holding'
 import { industrialRent } from '../systems/industry'
 import { useState } from 'react'
 import { type Game, rent, tax } from '../game/engine'
@@ -29,14 +30,16 @@ export function Reports({
   const [tab, set] = useState('DRE')
   const [account, filter] = useState('')
   const [limit, more] = useState(30)
-  const a = all ? networkBalance(root, m) : (g.months[m] ?? g.book.balances),
-    start = all ? networkBalance(root, m - 1) : (g.months[m - 1] ?? blank()),
+  const child = site <= -2 ? root.group.companies[-2 - site] : undefined
+  const unit = child ?? g
+  const a = all ? networkBalance(root, m) : (unit.months[m] ?? unit.book.balances),
+    start = all ? networkBalance(root, m - 1) : (unit.months[m - 1] ?? blank()),
     s = statement(a, start)
   const rows: Record<string, [string, number][]> = {
     DRE: [
       ['Receita de vendas', s.revenue],
       ['Custo das mercadorias', -s.cmv],
-      ['Lucro bruto', s.gross],
+      ['Lucro bruto do varejo', s.gross],
       ['Folha', -s.pay],
       ['Aluguel', -s.rent],
       ['Tributos', -s.tax],
@@ -47,6 +50,13 @@ export function Reports({
       ['Multas de contrato', -s.penalties],
       ['Manutenção', -s.maintenance],
       ['Distribuição', -s.freight],
+      ['Receita de serviços', s.services],
+      ['Custos dos serviços', -s.serviceCost],
+      ['Rendimentos e proventos', s.income],
+      ['Variação de mercado', s.variation],
+      ['Taxas e reorganização', -s.fees],
+      ['Equivalência patrimonial', s.equityIncome],
+      ['Venda de empresas', s.disposal],
       ['Resultado líquido', s.net],
     ],
     Balanço: [
@@ -61,14 +71,22 @@ export function Reports({
       ['Máquinas e veículos', a.equipment],
       ['Móveis e estantes', a.fixed],
       ['Depreciação acumulada', a.loss],
+      ['Aplicações a prazo', a.deposit],
+      ['Juros a receber', a.accrual],
+      ['Títulos e valores mobiliários', a.portfolio],
+      ['Participações em controladas', a.stake],
+      ['Ativos operacionais adquiridos', a.businessAssets],
+      ['Ágio', a.goodwill],
       ['Ativo total', s.assets],
+      ['Dívidas adquiridas', -a.businessDebt],
       ['Contas a pagar', -a.due],
       ['Fornecedores', -a.suppliers],
       ['Financiamentos', -a.loan],
       ['Passivo total', s.liabilities],
       ['Capital social', -a.capital],
       ['Repasses internos líquidos', -a.internalCash - a.internalStock],
-      ['Lucros acumulados', s.retained],
+      ['Resultado acumulado antes de distribuições', s.retained],
+      ['Dividendos distribuídos', -a.distributions],
       ['Patrimônio líquido', s.equity],
       ['Passivo + PL', s.equity + s.liabilities],
     ],
@@ -90,8 +108,14 @@ export function Reports({
               .flatMap((u) =>
                 u.book.journal.map((e) => ({ ...e, reason: districts[u.site].name + ' • ' + e.reason })),
               )
+              .concat(
+                root.group.adjustments.journal.map((e) => ({
+                  ...e,
+                  reason: 'Consolidação • ' + e.reason,
+                })),
+              )
               .sort((a, b) => a.hour - b.hour)
-          : g.book.journal
+          : unit.book.journal
         )
           .filter(
             (e) =>
@@ -102,7 +126,7 @@ export function Reports({
       : []
   return (
     <>
-      {root.expanded && (
+      {(root.expanded || root.group.name) && (
         <label>
           Visão financeira
           <select
@@ -111,10 +135,28 @@ export function Reports({
               const n = +e.target.value
               select(n)
               const u = shops.find((u) => u.site === n)
+              if (n <= -2) {
+                const c = root.group.companies[-2 - n]
+                period(
+                  Math.max(
+                    Math.floor(c.acquired / 360),
+                    Math.min(m, c.ended < 0 ? root.months.length : Math.floor(c.ended / 360)),
+                  ),
+                )
+              }
               if (u) period(Math.max(m, Math.floor(u.opened / 360)))
             }}
           >
-            <option value={-1}>Rede consolidada</option>
+            <option value={-1}>{root.group.name ? 'Grupo consolidado' : 'Rede consolidada'}</option>
+            {root.group.companies.map(
+              (c, i) =>
+                c.acquired >= 0 && (
+                  <option key={i} value={-2 - i}>
+                    {firms[i].name}
+                    {c.ended >= 0 ? ' • histórico' : ''}
+                  </option>
+                ),
+            )}
             {shops.map((u) => (
               <option key={u.site} value={u.site}>
                 {districts[u.site].name}
@@ -125,7 +167,16 @@ export function Reports({
       )}
       <select aria-label="Período" value={m} onChange={(e) => period(+e.target.value)}>
         {[...g.months, a].map((_, i) => (
-          <option key={i} value={i} disabled={!all && i < Math.floor(g.opened / 360)}>
+          <option
+            key={i}
+            value={i}
+            disabled={
+              child
+                ? i < Math.floor(child.acquired / 360) ||
+                  (child.ended >= 0 && i > Math.floor(child.ended / 360))
+                : !all && i < Math.floor(g.opened / 360)
+            }
+          >
             {month(i)} • {i === g.months.length ? 'em curso' : 'encerrado'}
           </option>
         ))}
@@ -137,7 +188,12 @@ export function Reports({
           </button>
         ))}
       </div>
-      {tips && m === 0 && g.months.length > 0 && (
+      {child && (
+        <small>
+          Livro da controlada • {child.ended < 0 ? 'em atividade' : 'encerrado em ' + date(child.ended)}
+        </small>
+      )}
+      {tips && !child && m === 0 && g.months.length > 0 && (
         <div className="advice">
           <h4>Primeiro fechamento</h4>
           {tab === 'DRE' ? (
@@ -199,7 +255,7 @@ export function Reports({
         ))
       )}
       {tab === 'Balancete' && <p>Saldos acumulados. Débitos positivos e créditos negativos.</p>}
-      {tab === 'DRE' && (
+      {!child && tab === 'DRE' && (
         <>
           {m === g.months.length ? (
             <p>

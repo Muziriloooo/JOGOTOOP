@@ -4,9 +4,21 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
 
-## Versão 0.5.0 • Estratégia e carreira
+## Versão 0.6.0 • Mercado financeiro
 
 Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
+
+Para experimentar a fase 6, abra **Carregar jogo → Importar carreira** e escolha [Grupo-Ipe.json](examples/Grupo-Ipe.json). Entre em **Mercado → Holding**. A Bento Entregas está sob controle há 30 dias. Receba R$ 100 em dividendos e compare o caixa de cada empresa com o grupo em **Ver consolidado**. Exporte uma cópia antes de testar a venda e a incorporação da mesma empresa.
+
+- **Mercado → Bolsa** abre a Business Exchange. Escolha Matriz ou Pessoal e consulte o histórico de 30 dias. Ao comprar ou vender, confira o preço total com corretagem e o limite diário.
+- **Renda fixa** mostra o valor no vencimento e o caixa que sobra para o fechamento. Um resgate antecipado cobra 1% do principal.
+- **Carteira** reúne as posições, o resultado, as distribuições ao titular e a missão Financiar o crescimento. Para investir como pessoa física, reserve até R$ 10 mil ao abrir a empresa ou distribua parte dos lucros após um fechamento. A carteira pessoal fica fora do patrimônio da campanha.
+- **Holding** permite registrar o grupo, auditar um negócio, propor um preço pelo controle, aportar recursos e receber dividendos. A venda e a incorporação ficam disponíveis após 30 dias e pedem confirmação. Consulte também os lotes de liquidação judicial.
+- **Projetos** compara o investimento informado com um cenário de economia mensal 20% menor. Alterar os valores nessa tela preserva o caixa.
+
+Todos os ativos e emissores são fictícios. A simulação usa a semente da carreira e funciona sem cotações externas.
+
+## Estratégia e carreira
 
 - **Nova carreira → Explorar cidade → Primeiro emprego** abre a trajetória de 12 projetos remunerados. Guarde 20% de cada pagamento e consulte as indicações dos seus contatos. Você pode abrir a loja a qualquer momento e encerrar a etapa de emprego.
 - **Academia → Campanha** mostra os objetivos de **Do Zero ao Primeiro Milhão**. Clique em uma tarefa pendente para abrir a tela relacionada. Ao cumprir as metas, selecione **Concluir capítulo**. As ações realizadas antes de abrir a Academia também contam.
@@ -30,11 +42,11 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 ## Primeira partida
 
 1. Em **Nova carreira**, escolha uma aparência, nome, idade e formação. A semente opcional reproduz as condições iniciais.
-2. Compare o aluguel e o movimento dos três bairros. Escolha um ponto, nomeie a loja e defina PEPS ou média móvel. O contrato transfere todo o capital para a empresa.
+2. Compare o aluguel e o movimento dos três bairros. Escolha um ponto, nomeie a loja e defina PEPS ou média móvel. Defina quanto guardar na carteira pessoal. O restante vira capital da empresa.
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 24 conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 29 conquistas.
 
 ## Produção e distribuição
 
@@ -60,7 +72,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.5.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.6.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -105,7 +117,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal nem multijogador. O capítulo Mercado nacional usa os três bairros locais. Holdings, bolsa e operações internacionais estão previstas para fases futuras.
+Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal nem multijogador. O capítulo Mercado nacional usa os três bairros locais. O mercado oferece sete ativos negociáveis, um título a prazo e três empresas para compra integral. Abertura de capital, governança e operações internacionais ficam para etapas futuras.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 

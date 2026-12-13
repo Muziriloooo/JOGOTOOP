@@ -10,6 +10,8 @@ export function guide(g: Game): [string, string] {
     return ['Fábrica', 'Confira o centro de distribuição antes de comprar mais produtos.']
   if (g.expanded && !stock(g) && g.book.balances.cash === 0)
     return ['Rede', 'Visite outra loja para enviar mercadorias ou dinheiro a esta unidade.']
+  if (!stock(g) && (g.book.balances.deposit || g.book.balances.portfolio || g.book.balances.stake))
+    return ['Mercado', 'Confira a liquidez dos investimentos antes de repor o estoque.']
   if (!stock(g) && eligible(g))
     return ['Crédito', 'O caixa está baixo. Confira as parcelas antes de financiar a reposição.']
   if (!stock(g) && g.creditMonth !== null && g.book.balances.cash === 0)
