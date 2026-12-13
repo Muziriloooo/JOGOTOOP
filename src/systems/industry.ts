@@ -1,3 +1,4 @@
+import { impact } from './strategy'
 import type { DeliveryRecord } from './academy'
 import { localQuote } from './commercial'
 import { z } from 'zod'
@@ -125,12 +126,16 @@ export function materialPrice(g: Game, id: number, direct: boolean) {
   const base = wholesale(id, g.hour, g.player.seed, g.player.profile)
   return Math.round(base * (direct ? 0.53 : 0.42)) + (direct ? 0 : 65)
 }
+function baseline(wear: number, limit: number, qty: number) {
+  return Math.floor(qty * (wear / limit >= 0.75 ? 0.06 : 0.02))
+}
 export function estimate(g: Game, id: number, qty: number): Plan {
   const f = g.plant!,
     line = lines[f.model],
     r = recipes[id]
   const stress = f.machine.wear / line.limit
-  const waste = Math.floor(qty * (stress >= 0.75 ? 0.06 : 0.02))
+  const normalWaste = baseline(f.machine.wear, line.limit, qty)
+  const waste = g.strategy.done[3] ? Math.floor(normalWaste / 2) : normalWaste
   const rework = stress >= 0.75 ? Math.ceil(qty * 0.12) : 0
   const good = qty - waste
   const hours = 2 + Math.ceil((qty + rework) / rate(f, id))
@@ -143,7 +148,7 @@ export function estimate(g: Game, id: number, qty: number): Plan {
         )
       : materialPrice(g, id, true) * qty
   const labor = (qty + rework) * r.labor,
-    energy = (qty + rework) * r.energy,
+    energy = Math.round((qty + rework) * r.energy * (g.strategy.done[2] ? 0.75 : 1)),
     pack = qty * r.pack
   const depreciation = Math.min(line.price - f.machine.depreciated, qty * line.dep)
   const cash = labor + energy + pack
@@ -268,6 +273,13 @@ export function industrial(g: Game, a: Command) {
       post(b, h, reason + 'Energia', 'wip', 'cash', plan.energy)
       post(b, h, reason + 'Embalagens', 'wip', 'cash', plan.pack)
       if (plan.depreciation) post(b, h, reason + 'Uso da linha', 'wip', 'loss', plan.depreciation)
+      impact(
+        g,
+        plan.energy,
+        plan.waste,
+        (a.qty + plan.rework) * recipes[a.id].energy,
+        baseline(f.machine.wear, lines[f.model].limit, a.qty),
+      )
       f.machine.depreciated += plan.depreciation
       f.job = { ...plan, serial, start: h, elapsed: 0 }
       break

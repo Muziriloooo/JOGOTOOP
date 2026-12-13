@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.8.0 • 13 de dezembro de 2026
+
+- Gestão com gráfico de procura, estatística descritiva, regressão linear, previsão e comparação das políticas de reposição da loja.
+- Quatro projetos com cronograma, Kanban, reforço, risco e multa. Padaria com otimização de encomendas e software por assinatura com aquisição, renovação e cancelamentos.
+- Energia, perdas, emissões ilustrativas e melhorias no custo da fábrica e da padaria. Oito exercícios históricos com parâmetros fictícios e referências cuja conferência direta ficou pendente.
+- Cinco conquistas novas e exemplo Ipe-Estrategia.json. A versão lê carreiras v1 a v8 e grava v8.
+- Passaram 116 testes de simulação e 25 de interface, com compilação TypeScript e Vite. O Chromium em Linux executou o HTML portátil com requisições externas bloqueadas. A abertura direta no Windows permanece sem teste.
+
 ## 0.7.0 • 13 de dezembro de 2026
 
 - Mapa de seis destinos, cinco moedas com histórico, fornecedores externos, importação e exportação, frete, seguro, tarifa e trava de câmbio. Comparação com a Serra e com o custo industrial.

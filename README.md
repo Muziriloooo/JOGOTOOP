@@ -4,9 +4,19 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
 
-## Versão 0.7.0 • Internacionalização
+## Versão 0.8.0 • Gestão e novos negócios
 
 Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
+
+Para testar a fase 8, abra **Carregar jogo → Importar carreira**, escolha [Ipe-Estrategia.json](examples/Ipe-Estrategia.json) e abra **Gestão** na barra lateral. Role a barra para baixo se necessário. As ações da padaria, do software e dos projetos afetam a matriz, inclusive ao visitar outra loja.
+
+1. Em **Demanda**, escolha Azeite extra, 7 dias e China. Compare as faltas previstas até a entrega. A Serra repõe cinco unidades agora. A cooperativa oferece um custo por unidade menor, mas chega em dois dias.
+2. Em **Padaria**, tente superar R$ 100 de margem sem exceder a capacidade. Confira a solução depois de confirmar a produção. Cada turno consome recursos e gera receita imediata.
+3. Em **Projetos**, confira o retrabalho da primeira etapa de eficiência energética. Avance até o marco e aprove as duas etapas restantes. Compare turnos semelhantes em **Impacto**.
+4. Em **SaaS**, acompanhe os 17 clientes até o vencimento. Se o mês fechar antes, retorne após conferir a DRE. Adquira mais clientes ou mantenha a renovação automática.
+5. Em **História**, administre a Loja Horizonte por três rodadas. Tente preservar 100 fichas e refaça o exercício para avaliar outro preço. As referências e hipóteses estão no [modelo econômico](ECONOMY_MODEL.md#cenários-históricos).
+
+## Internacionalização
 
 Para testar a fase 7, abra **Carregar jogo → Importar carreira** e selecione [Ipe-Global.json](examples/Ipe-Global.json). Em **Exterior → Rotas**, use **Avançar até a chegada** três vezes. Confira a fatura do mel argentino, a entrega de café na filial e o recebimento da exportação para Miami. Compare a variação cambial das duas faturas e consulte **Filiais → Ver balanços**.
 
@@ -56,7 +66,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 35 conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 40 conquistas.
 
 ## Produção e distribuição
 
@@ -82,7 +92,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.7.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.8.0 não leem os novos arquivos.
 
 ## Controles
 

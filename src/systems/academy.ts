@@ -64,7 +64,12 @@ export function skills(root: Game) {
   const shops = stores(root),
     a = root.academy
   const practice = [
-    [root.site >= 0, root.expanded],
+    [
+      root.site >= 0,
+      root.expanded,
+      root.strategy.done.some(Boolean),
+      root.strategy.cases.some((c) => (c.best ?? 0) >= 100),
+    ],
     [root.months.length > 0, shops.some((s) => !!s.academy.sale)],
     [shops.some((s) => s.priced), shops.some((s) => s.campaigns.some((c) => c.end <= root.hour))],
     [
@@ -82,6 +87,7 @@ export function skills(root: Game) {
       !!root.plant?.deliveries,
       root.world.imported > 0,
       root.world.exported > 0,
+      root.strategy.perfect,
     ],
     [shops.some((s) => s.workers.length > 0), shops.some((s) => s.trained.length > 0)],
   ]

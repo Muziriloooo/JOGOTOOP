@@ -64,7 +64,7 @@ it('preserva a holding, a carteira e os saldos da versão 6', () => {
     holding: g.group.name,
     hour: g.hour,
   }).toMatchObject(original)
-  expect(encode(g).version).toBe(7)
+  expect(encode(g).version).toBe(8)
   expect(decode(encode(g))).toEqual(g)
   check(g)
 })

@@ -78,3 +78,11 @@ Depois de um fechamento, o jogador pode instalar filiais e criar o conselho. Cad
 A diretoria apresenta um plano de reposição. Um executivo conservador preserva mais estoque na matriz. Um executivo expansionista envia lotes maiores e pode deixar o varejo brasileiro desabastecido. Os comitês mostram o custo da remessa e a verba livre após compromissos. O jogador pode aprovar, recusar deixando a gestão manual ou revogar. A auditoria exibe as 12 decisões e ocorrências mais recentes.
 
 As seis conquistas acompanham importação liquidada, exportação recebida, proteção cambial, venda por filial, remessa delegada e venda em todos os mercados. Importar e exportar contam como prática de Logística. Travar a taxa conta em Finanças.
+
+## Fase 8 • Decisões de gestão
+
+O painel Gestão pausa o relógio. A aba Demanda usa a loja visitada. Compare produtos e dias antes de comprometer o caixa. Projetos, Padaria, SaaS e Impacto usam a matriz. A aprovação de cada etapa compromete caixa e tempo da equipe. O relógio continua movimentando as lojas, o transporte e as empresas do grupo durante os avanços.
+
+A padaria aceita uma combinação diária de três encomendas. A comparação com a solução ótima fica disponível após a escolha. O lançamento de Agenda na Nuvem permite testar um produto mínimo viável para lojistas, contratar anúncios e rever o preço nas renovações. Os dois projetos ambientais mudam as próximas ordens e turnos. O jogador acompanha as porções recuperadas e a economia de energia em relação ao mesmo volume sem melhorias.
+
+Os oito exercícios históricos duram até três rodadas cada e permitem repetição. A meta é preservar a reserva inicial. Cada cenário pode ser retomado separadamente. O primeiro projeto, uma combinação ótima e a preservação da reserva concedem experiência pela prática. Cinco conquistas registram marcos de gestão, otimização, assinaturas, impacto e história.

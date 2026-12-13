@@ -1,3 +1,5 @@
+import { strategy, strategyActions, strategyCommand, strategyTick } from '../systems/strategy'
+import { observe } from '../systems/analysis'
 import { abroad, arrivals, international, worldActions, worldClose } from '../systems/international'
 import { marketActions, exchange, deal, settleMarket } from '../systems/exchange'
 import { groupActions, group, restructure, operateGroup, groupClose } from '../systems/holding'
@@ -94,6 +96,7 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  ...strategyActions,
   ...worldActions,
   ...marketActions,
   ...groupActions,
@@ -108,6 +111,7 @@ function initial(player: Player) {
     player: profile.parse(player),
     personal: 2000000,
     academy: notebook(),
+    strategy: strategy(),
     world: international(),
     exchange: exchange(),
     group: group(),
@@ -218,6 +222,7 @@ function tick(g: Game) {
       const want = organic + (ad?.id === id ? leads : 0)
       recordDemand(g, id, want)
       const qty = Math.min(limit, count(p.lots), want)
+      observe(g.strategy.observations[id], h, want, qty, p.price)
       g.missed += want - qty
       if (want > 0) g.rep = Math.max(0, Math.min(100, g.rep + (qty === want ? 0.12 : -0.19)))
       if (!qty) continue
@@ -250,6 +255,7 @@ function tick(g: Game) {
     }
   }
   if (!g.isBranch) {
+    strategyTick(g)
     worldClose(g)
     settleMarket(g)
     if (g.group.name && h % 12 === 11) operateGroup(g)
@@ -271,6 +277,13 @@ export function run(root: Game, input: Action) {
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'stage':
+    case 'bake':
+    case 'pilot':
+    case 'scenario':
+    case 'retry':
+      strategyCommand(root, a)
+      break
     case 'import':
     case 'export':
     case 'overseas':

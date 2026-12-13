@@ -117,3 +117,32 @@ Fundar o conselho custa R$ 300. O cargo escolhido muda o indicador de acompanham
 | Ana Braga | R$ 240 | 12 | 30 | 35 |
 | Caio Vidal | R$ 320 | 24 | 50 | 20 |
 | Lara Dias | R$ 410 | 38 | 80 | 5 |
+
+## Demanda, produção e assinaturas
+
+**Demanda.** A amostra usa até 7, 14 ou 30 dias completos entre os últimos 31 dias com atividade. Procura é o total de unidades solicitadas, mesmo sem mercadoria ou capacidade de atendimento. A variância descritiva divide por N. A frequência de dias com vendas inferiores à procura estima o risco de falta. O preço médio é a média das 12 observações horárias em reais. O painel mostra a correlação de Pearson e o coeficiente angular da regressão de procura sobre preço. Sem dispersão no preço, a inclinação é indefinida. Outra regressão, sobre a posição do dia observado, prevê o próximo dia com arredondamento e piso zero. Uma única observação serve diretamente de previsão.
+
+**Reposição.** A procura prevista se distribui igualmente pelas 12 horas. Cada venda usa o estoque anterior à chegada no fim da hora. A política acumula as perdas até o prazo proposto. Depois calcula o maior déficit nas 36 horas seguintes, já considerando remessas pendentes. Cada linha é uma alternativa independente. A Vale usa o prazo normal de 24 h. A compra sugerida respeita espaço e cota. A confirmação verifica recursos financeiros. Para o exterior valem os limites da fase 7.
+
+**Projetos.** A equipe trabalha 6, 12 e 6 h. Há uma folga de 6 h até o prazo. Cada etapa custa um terço do orçamento. A etapa normal tem 20% de risco de custar mais R$ 45 e 6 h. O reforço multiplica o custo por 1,25 e divide a duração por dois, sem retrabalho. A contratação requer caixa para cobrir o pior caso. Atrasos custam R$ 30 por bloco de 12 h iniciado. A semente, o projeto e a etapa fixam o risco.
+
+**Padaria.** Para pães, tortas e biscoitos em lotes inteiros x, y e z, o forno limita 3x + 2y + z a 24 e a equipe limita x + 3y + 2z a 24. A margem é receita menos ingredientes, energia e sobras. O ótimo considera também o caixa antes das vendas e os pedidos disponíveis por item. Um bloco consome 2 kWh ao custo fictício de R$ 1 por kWh. Cada lote perde duas porções de R$ 0,75. A eficiência reduz energia em 25% e o projeto de desperdício divide perdas por dois, arredondando para baixo, com ganho único de quatro pontos de reputação até o teto de 100. O fator ilustrativo de 0,1 kg CO₂e por kWh representa apenas eletricidade.
+
+**SaaS.** Cada campanha alcança de 9 a 15 contatos ou, por R$ 180, de 36 a 42. Preços de R$ 19, R$ 29 e R$ 49 convertem 65%, 46% e 23% dos contatos, arredondando para baixo. Hospedagem de R$ 6 por conta. A cada 30 dias, cancelam 5%, 10% ou 20% da base, arredondando para cima. O jogador pode lançar uma campanha na hora da renovação ou quando a base esvazia. A mensalidade escolhida vale para toda a base no ciclo seguinte.
+
+## Cenários históricos
+
+A Loja Horizonte é fictícia. Todas as quantidades em fichas, preços, juros, limites, períodos e volumes do exercício são hipóteses de jogo. As rodadas não reproduzem séries econômicas ou a duração de medidas legais. O objetivo é fechar a terceira com pelo menos 100 fichas. O saldo de estoque passa para a rodada seguinte sem valor de liquidação. O caixa paga 18 fichas fixas e 10% de juros sobre o crédito usado, arredondados para cima. Cada ficha acima do preço de referência reduz a procura em três unidades, com piso zero. Cada ficha abaixo adiciona três.
+
+| Contexto e referência para consulta | Hipótese da simulação |
+|---|---|
+| Inflação dos anos 1980 • IBGE, IPCA, SIDRA, tabela 1737 | O custo passa de 5 a 8 e 12 fichas |
+| Cruzado • Decreto-Lei 2.284/1986, art. 35 | Teto de 9 fichas com custos crescentes |
+| Collor • Lei 8.024/1990, arts. 5º e 6º | 60 fichas retidas até o final |
+| Real • Leis 8.880/1994 e 9.069/1995 | Custo estável e pedidos em alta |
+| Câmbio flutuante • Banco Central, Comunicado 6.565 de janeiro de 1999 | Custo dobra na segunda rodada |
+| Crise financeira • Banco Central, Relatório de Inflação, dezembro de 2008 | A loja não tem acesso a empréstimos |
+| Recessão • IBGE, Sistema de Contas Nacionais, Brasil 2016 | Procura base de 19, 12 e 8 unidades |
+| Pandemia • Banco Central, Relatório de Inflação, junho de 2020 | A loja não recebe compras na segunda rodada |
+
+A consulta direta às publicações ficou pendente por bloqueio de rede. A versão utiliza descrições qualitativas e não transcreve dados dessas séries.

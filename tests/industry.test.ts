@@ -62,7 +62,7 @@ it('importa a rede v3 com a mesma campanha, equipe e saldos', () => {
   expect(stores(g)).toMatchObject(previous)
   expect(g.plant).toBeNull()
   run(g, { type: 'plant', site: 1, model: 1 })
-  expect(encode(g).version).toBe(7)
+  expect(encode(g).version).toBe(8)
   check(g)
 })
 it.each(['PEPS', 'Média móvel'] as const)(

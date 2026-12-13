@@ -1,0 +1,296 @@
+{
+  "version": 8,
+  "player": {
+    "name": "Marina",
+    "age": 24,
+    "profile": 0,
+    "look": 2,
+    "seed": 42
+  },
+  "history": [
+    {
+      "type": "lease",
+      "reserve": 200000,
+      "site": 0,
+      "name": "Mercado Ipê"
+    },
+    {
+      "type": "place",
+      "kind": "Caixa",
+      "cell": 10
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 5
+    },
+    {
+      "type": "holding",
+      "name": "Grupo Ipê"
+    },
+    {
+      "type": "audit",
+      "id": 0
+    },
+    {
+      "type": "acquire",
+      "id": 0,
+      "bid": 95
+    },
+    {
+      "type": "trade",
+      "owner": "company",
+      "id": 0,
+      "qty": 10,
+      "sell": false
+    },
+    {
+      "type": "trade",
+      "owner": "person",
+      "id": 1,
+      "qty": 12,
+      "sell": false
+    },
+    {
+      "type": "trade",
+      "owner": "company",
+      "id": 3,
+      "qty": 5,
+      "sell": false
+    },
+    {
+      "type": "invest",
+      "owner": "company",
+      "amount": 100000
+    },
+    {
+      "type": "hire",
+      "id": 0
+    },
+    {
+      "type": "mix",
+      "remote": false,
+      "qty": 60
+    },
+    {
+      "type": "price",
+      "id": 0,
+      "price": 3800
+    },
+    {
+      "type": "toggle"
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 41
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 46
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 44
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 25
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 26
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 29
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 24
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 21
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 21
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 17
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 21
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 22
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 22
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 31
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 30
+    },
+    {
+      "type": "advance",
+      "hours": 60
+    },
+    {
+      "type": "invest",
+      "owner": "company",
+      "amount": 50000
+    },
+    {
+      "type": "overseas",
+      "market": 0,
+      "amount": 150000
+    },
+    {
+      "type": "board",
+      "role": 1
+    },
+    {
+      "type": "appoint",
+      "director": 0
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 45
+    },
+    {
+      "type": "delegate",
+      "market": 0,
+      "id": 0,
+      "limit": 60000
+    },
+    {
+      "type": "export",
+      "market": 2,
+      "id": 2,
+      "qty": 25,
+      "lock": true
+    },
+    {
+      "type": "import",
+      "market": 0,
+      "id": 1,
+      "qty": 60,
+      "lock": false
+    },
+    {
+      "type": "advance",
+      "hours": 12
+    },
+    {
+      "type": "stage",
+      "id": 0,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 6
+    },
+    {
+      "type": "stage",
+      "id": 0,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 12
+    },
+    {
+      "type": "stage",
+      "id": 0,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 6
+    },
+    {
+      "type": "stage",
+      "id": 1,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 6
+    },
+    {
+      "type": "stage",
+      "id": 1,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 12
+    },
+    {
+      "type": "stage",
+      "id": 1,
+      "fast": false
+    },
+    {
+      "type": "advance",
+      "hours": 6
+    },
+    {
+      "type": "pilot",
+      "tier": 1,
+      "ads": true
+    },
+    {
+      "type": "stage",
+      "id": 2,
+      "fast": false
+    }
+  ],
+  "date": 1797181378305,
+  "checksum": "d99f903f"
+}

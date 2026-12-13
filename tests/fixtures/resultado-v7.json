@@ -1,0 +1,109 @@
+{
+  "balances": {
+    "cash": 698981,
+    "foreignDue": -65908,
+    "fxResult": 0,
+    "deposit": 50000,
+    "accrual": 13,
+    "portfolio": 64885,
+    "income": -1113,
+    "variation": 5245,
+    "fees": 162291,
+    "stake": 0,
+    "businessAssets": 480000,
+    "businessDebt": -195000,
+    "goodwill": 340644,
+    "equityIncome": 0,
+    "disposal": 0,
+    "services": -431338,
+    "serviceCost": 350572,
+    "distributions": 0,
+    "stock": 294384,
+    "transit": 145716,
+    "fixed": 180000,
+    "equipment": 0,
+    "raw": 0,
+    "inbound": 0,
+    "wip": 0,
+    "finished": 0,
+    "maintenance": 0,
+    "freight": 20203,
+    "loss": -7500,
+    "due": 0,
+    "capital": -1800000,
+    "internalCash": 0,
+    "internalStock": 0,
+    "marketing": 0,
+    "training": 0,
+    "penalties": 0,
+    "suppliers": 0,
+    "sales": -1955090,
+    "cost": 1173979,
+    "rent": 82950,
+    "pay": 160800,
+    "tax": 71296,
+    "wear": 7500,
+    "loan": 0,
+    "interest": 0,
+    "receivable": 143290,
+    "advance": 23200
+  },
+  "board": {
+    "role": 1,
+    "director": 0,
+    "until": 720,
+    "mandate": {
+      "market": 0,
+      "id": 0,
+      "limit": 60000,
+      "spent": 10620,
+      "loads": 1
+    },
+    "loads": 1,
+    "log": [
+      {
+        "hour": 372,
+        "text": "Ana Braga enviou 30 un. de Café especial para Buenos Aires."
+      },
+      {
+        "hour": 360,
+        "text": "Comitê aprovou reposição de Café especial em Buenos Aires."
+      },
+      {
+        "hour": 360,
+        "text": "Mandato de 30 dias • Ana Braga"
+      },
+      {
+        "hour": 360,
+        "text": "Conselho constituído • CFO"
+      }
+    ]
+  },
+  "incoming": {
+    "market": 0,
+    "id": 1,
+    "qty": 60,
+    "lock": false,
+    "start": 360,
+    "due": 396,
+    "foreign": 13234560,
+    "original": 65908,
+    "current": 65908,
+    "cost": 80738,
+    "fee": 0
+  },
+  "outgoing": {
+    "market": 2,
+    "id": 2,
+    "qty": 25,
+    "lock": true,
+    "start": 360,
+    "due": 432,
+    "foreign": 26775,
+    "original": 143290,
+    "current": 143290,
+    "cost": 152873,
+    "fee": 2150
+  },
+  "hour": 372
+}

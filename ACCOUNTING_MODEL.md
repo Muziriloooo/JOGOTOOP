@@ -121,3 +121,11 @@ Na queda da moeda, invertem-se os lançamentos de variação. A reavaliação no
 A filial externa recebe dinheiro e produtos pelo valor de origem. As contrapartidas internas de estoque e caixa se anulam no consolidado. A matriz paga a instalação e o transporte. A filial baixa o estoque pelo método da rede, registra as vendas já convertidas em reais, reconhece a diária de operação e paga as obrigações até o limite do caixa. O saldo local fica em reais. O fluxo de caixa trata a atividade comercial como operacional e separa os repasses de caixa por unidade.
 
 A constituição do conselho é despesa de registro. A remuneração de 30 dias da diretoria sai antecipadamente do caixa e entra em despesas antecipadas. Cada dia completo transfere a diferença acumulada para salários, sem perder centavos.
+
+## Serviços e projetos da matriz
+
+A equipe de projeto é contratada por etapa. O custo, incluindo reforço ou retrabalho, entra em custos dos serviços na aprovação. A multa por atraso é determinada e paga ao contratar a etapa final. Os pagamentos reduzem o caixa da matriz. A simulação trata aluguel do forno, desenvolvimento e ajustes de processo como serviços consumidos, sem capitalizar software ou equipamentos adicionais.
+
+Na padaria, o caixa paga o custo das encomendas e recebe a receita de serviços do turno. As assinaturas geram receita de serviços e despesa de hospedagem a cada 360 horas. O lançamento ocorre no fim do ciclo, antes dos cancelamentos. O modelo simplifica a competência para ciclos completos. Não provisiona frações de assinatura no fechamento. Publicidade é despesa de marketing na campanha. O tributo do varejo incide sobre vendas de mercadorias. O modelo não acrescenta tributação de serviços.
+
+A fábrica leva a energia efetiva para a produção em elaboração. As porções úteis recebem o custo total da ordem. Economia estimada, emissões, indicadores de assinatura e fichas dos exercícios não geram lançamentos adicionais.

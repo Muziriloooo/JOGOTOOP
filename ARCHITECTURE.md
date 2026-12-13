@@ -60,3 +60,10 @@ A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de co
 - Antes do fechamento brasileiro, `worldClose` apropria os honorários por dia completo, apura a operação das filiais ao fim do dia e reavalia faturas no último período do mês. A cotação de fechamento corresponde à virada para o dia seguinte. Após o incremento da hora, `arrivals` recebe os embarques, liquida as faturas e verifica a delegação. Uma carga com chegada na primeira hora do mês aparece em trânsito no fechamento anterior.
 - As filiais têm um livro por país e saldos indexados pelo mês absoluto da partida. `networkBalance` inclui esses livros além das lojas brasileiras e dos ajustes da holding. O diário consolidado identifica os lançamentos pela cidade. O seletor de relatórios separa as unidades brasileiras, estrangeiras e controladas.
 - Os pedidos automáticos decorrem do mandato e do avanço do relógio. Não entram como comandos extras. Na recarga, o histórico reproduz a mesma decisão na mesma hora. O mapa, a seleção de mercado e as abas são transitórios.
+
+## Gestão na fase 8
+
+- `analysis.ts` recebe observações horárias e agrupa até 31 dias por produto e ponto brasileiro, incluindo o dia corrente. A análise só lê dias completos. A série curta de 84 horas usada pela logística permanece independente.
+- `strategy.ts` valida os projetos, calcula o uso de recursos da padaria, enumera combinações viáveis e trata aquisição e renovação de assinantes. A matriz conclui os projetos e fatura assinaturas no último intervalo do ciclo, antes de fechar o mês. O consumo industrial é contabilizado ao iniciar a ordem. Não se recalcula um lote em produção.
+- `history.ts` mantém fichas, preços, estoques e recordes de cada exercício separados dos livros financeiros. As ações usam o mesmo histórico validado da carreira.
+- `Strategy.tsx` apresenta os seis painéis e reutiliza os comandos normais de compra, pedido e importação. Só a seleção de abas, produtos e parâmetros ainda não confirmados é local à interface.

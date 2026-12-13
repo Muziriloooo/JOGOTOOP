@@ -56,7 +56,7 @@ it('mantém o balanço v5, capítulos, remessa e abertura sem reserva', () => {
   const g = decode(old)
   expect({ balances: networkBalance(g), academy: g.academy, hour: g.hour }).toMatchObject(snapshot)
   expect(g.personal).toBe(0)
-  expect(encode(g).version).toBe(7)
+  expect(encode(g).version).toBe(8)
   advance(g, 90)
   expect(g.branches[0].academy.sale).toBeTruthy()
   expect(decode(encode(g))).toEqual(g)

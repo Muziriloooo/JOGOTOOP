@@ -48,5 +48,10 @@ export function milestones(g: Game) {
     ['Presença internacional', g.world.offices.some((o) => o.units > 0)],
     ['Gestão delegada', g.world.board.loads > 0],
     ['Seis destinos', g.world.offices.every((o) => o.units > 0)],
+    ['Projeto entregue', g.strategy.done.some(Boolean)],
+    ['Melhor combinação de encomendas', g.strategy.perfect],
+    ['Receita recorrente', g.strategy.app.revenue > 0],
+    ['Menos energia e resíduos', g.strategy.saved > 0 && g.strategy.recovered > 0],
+    ['Reserva histórica', g.strategy.cases.some((c) => (c.best ?? 0) >= 100)],
   ] as const
 }

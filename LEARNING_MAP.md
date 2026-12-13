@@ -83,3 +83,15 @@ Cada projeto concluído dá acesso a uma indicação de estudo antes da abertura
 | Competência, reconhecer o resultado quando a venda ocorre | A exportação gera Clientes no embarque e Caixa seis dias depois | Seguir os dois lançamentos no diário | Sem inadimplência do comprador externo |
 | Consolidação, eliminar movimentos entre unidades | Enviar 30 cafés reduz o estoque da matriz e aumenta o trânsito da filial pelo mesmo custo | Comparar saldo local e consolidado antes da venda | Livros mantidos em reais |
 | Governança, definir e fiscalizar poderes de decisão | Remessa de R$ 106,20 usa parte de um teto de R$ 600 | Conferir a auditoria e testar uma revogação | Uma autorização ativa por vez |
+
+## Fase 8 • Gestão
+
+| Conceito | Experimento | Leitura do resultado |
+|---|---|---|
+| Dispersão e regressão | Alterar o preço e comparar dias completos | Demanda inclui faltas. Preço e campanhas podem mudar juntos. Correlação não estabelece causa |
+| Reposição | Comparar entrega imediata, Vale e China | Um custo menor pode deixar pedidos sem atendimento antes da chegada |
+| Programação linear inteira | Alocar forno, equipe e caixa na padaria | Comparar margem real e máxima. Verificar quais restrições foram atingidas |
+| Caminho crítico | Pagar reforço ou aceitar risco de retrabalho | Observar folga, estouro de custo e multa por atraso |
+| Produto mínimo viável | Alterar mensalidade e publicidade em ciclos sucessivos | Comparar receita mensal (MRR) e anualizada (ARR), aquisição (CAC), margem esperada por cliente (LTV) e cancelamentos (churn) |
+| Sustentabilidade | Repetir um lote após cada melhoria | Conferir o consumo, o custo por unidade e as porções descartadas |
+| História econômica | Repetir o mesmo cenário com outra política de estoque | Distinguir a referência histórica dos parâmetros fictícios da loja |

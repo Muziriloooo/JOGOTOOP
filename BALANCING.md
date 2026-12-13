@@ -55,3 +55,15 @@ A partida Ipe-Global.json continua Grupo-Ipe.json, com semente 42. A empresa abr
 O arquivo começa em 2 de fevereiro de 2026 às 8h, com três cargas em trânsito. Em 4 de fevereiro entram 60 unidades de mel por R$ 807,38 de custo histórico. A variação da fatura gera perda cambial de R$ 0,53. Em 5 de fevereiro chegam os cafés à filial. Em 7 de fevereiro o comprador de Miami paga R$ 1.432,90 pelos 25 azeites. O grupo tem R$ 24.618,47 em ativos e a filial vendeu dez unidades.
 
 Os testes cobrem as seis rotas, o euro comum, pagamento com insuficiência de caixa, reservas concorrentes, PEPS e média móvel, virada de mês, encerramento do mandato, transferência entre unidades e 36 meses de consolidação. As taxas são parâmetros para experimentar escolhas com custos e riscos diferentes. A dificuldade das estratégias de expansão ainda depende de testes com jogadores.
+
+## Roteiro reproduzível da fase 8
+
+Ipe-Estrategia.json parte de Ipe-Global.json e conclui seis etapas normais em 48 horas. Em 6 de fevereiro de 2026, a matriz tem R$ 1.889,04 após os anúncios e o início do projeto energético. O primeiro marco exige 12 h e R$ 245 com retrabalho. Reforçar as duas etapas seguintes custa R$ 500 e consome mais 9 h.
+
+Na padaria, há pedidos para 8 lotes de pães, 6 de tortas e 4 de biscoitos. Produzir dois de cada rende R$ 100 de margem. Quatro de cada esgotam os 24 blocos de cada recurso e rendem R$ 200. Com eficiência ativa, dois de cada poupam R$ 6 em energia.
+
+O primeiro ciclo de Agenda na Nuvem gera R$ 493 de receita e R$ 102 de hospedagem. Descontados R$ 180 da campanha, sobram R$ 211 antes do desenvolvimento. Duas contas cancelam. Sem nova captação, a receita mensal prevista cai para R$ 435.
+
+### Ensaio de doze ciclos
+
+Uma verificação adicional percorreu as sementes 0 a 29, alternando PEPS e média móvel, na Vila das Flores com o varejo fechado. Cada carreira concluiu os quatro projetos, usou reforço em uma etapa de cada projeto e rodou 12 ciclos de assinatura. Os planos se alternaram entre os três preços, com anúncios a cada dois ciclos. A padaria executou a combinação ótima diariamente. Foram 10.800 turnos. Os saldos de caixa ao fim ficaram entre R$ 96.451,50 e R$ 102.352,25. A equação patrimonial e o fluxo de caixa fecharam em cada ciclo. O estado de cada carreira foi idêntico após exportar e importar. O resultado reflete decisões ótimas repetidas. O equilíbrio com jogadores iniciantes permanece para a fase 9.

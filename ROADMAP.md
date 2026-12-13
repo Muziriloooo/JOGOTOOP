@@ -8,15 +8,17 @@
 - [x] 5 • Primeira versão da trajetória profissional, Academia, mentoria, habilidades, oito cenários e campanha até o primeiro milhão.
 - [x] 6 • Carteiras separadas, Business Exchange, renda fixa, avaliação de projetos e empresas, aquisições integrais, fusão por incorporação, holding e demonstrações consolidadas.
 - [x] 7 • Seis mercados externos, cinco moedas, comércio com risco cambial, filiais, conselho, diretoria e delegação de reposições.
-- [ ] 8 • Cenários históricos, estatística avançada, pesquisa operacional, projetos, sustentabilidade e novos segmentos.
+- [x] 8 • Cenários históricos, estatística avançada, pesquisa operacional, projetos, sustentabilidade e novos segmentos.
 - [ ] 9 • Refinamento de animação, áudio, acessibilidade, desempenho e equilíbrio.
 - [ ] 10 • Sincronização, mods e multijogador após validação do jogo local.
 
 ## Próximo ciclo
 
-A fase 8 começa pela análise de demanda e de faltas. Usar a série de procura para comparar políticas de reposição, medir dispersão e estudar o efeito dos prazos internacionais. Preservar a partida Ipe-Global.json com os três embarques e o mandato em andamento. Os cenários históricos devem identificar as hipóteses econômicas e suas fontes.
+A fase 9 refina animações, áudio, acessibilidade, desempenho e balanceamento. Verificar o uso do teclado e o contraste dos gráficos, o tempo de retomada de carreiras longas e a dificuldade de recuperar caixa após investir na matriz. Preservar as etapas, clientes e cargas de Ipe-Estrategia.json.
 
 ## Limites desta entrega
+
+A fase 8 trabalha com uma equipe de projeto, quatro projetos e dois negócios agregados na matriz. A otimização resolve um turno da padaria. A gestão de filas e a otimização de rotas com várias paradas ficam para ampliação. Os oito exercícios históricos usam parâmetros fictícios. A revisão das fontes originais continua pendente.
 
 As filiais internacionais têm estoque, caixa e resultados próprios, com vendas diárias simuladas sem salão navegável. Cada uma recebe uma remessa por vez. A matriz mantém uma importação e uma exportação simultâneas. Os contratos liquidam na chegada. Os cargos alteram o indicador em destaque no conselho. A única rotina delegável é a reposição de um produto em uma filial. O jogador pode suspender a delegação.
 

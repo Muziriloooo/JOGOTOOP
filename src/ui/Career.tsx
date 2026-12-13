@@ -1,5 +1,6 @@
 import { International } from './International'
-import { Globe2 } from 'lucide-react'
+import { Strategy } from './Strategy'
+import { Globe2, ChartSpline } from 'lucide-react'
 import { Exchange } from './Exchange'
 import { ChartCandlestick } from 'lucide-react'
 import { Academy } from './Academy'
@@ -89,6 +90,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   const [paused, pause] = useState(true)
   const insolvent =
     !root.plant &&
+    !root.strategy.app.due &&
+    !root.strategy.done[1] &&
     !root.world.incoming &&
     !root.world.outgoing &&
     !root.world.offices.some((o) => o.opened >= 0) &&
@@ -174,7 +177,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     if (g.hour % 360 === 0) {
       pause(true)
       set('Fechamento mensal')
-    } else if (modal === 'Fábrica' || modal === 'Exterior') {
+    } else if (modal === 'Fábrica' || modal === 'Exterior' || modal === 'Gestão') {
       pause(true)
     } else if (stocked.some((u) => u !== g && !stock(u))) {
       pause(true)
@@ -280,6 +283,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     { name: 'Finanças', icon: ChartNoAxesCombined },
     { name: 'Mercado', icon: ChartCandlestick },
     { name: 'Exterior', icon: Globe2 },
+    { name: 'Gestão', icon: ChartSpline },
     { name: 'Jornal', icon: Newspaper },
     { name: 'Conquistas', icon: Trophy },
     { name: 'Academia', icon: GraduationCap },
@@ -592,6 +596,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           close={close}
           wide={[
             'Exterior',
+            'Gestão',
             'Mercado',
             'Academia',
             'Empregos',
@@ -632,6 +637,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               start={modal === 'Empregos' ? 'Empregos' : 'Campanha'}
             />
           )}
+          {modal === 'Gestão' && <Strategy root={root} act={act} advance={advance} go={go} />}
           {modal === 'Exterior' && <International g={root} act={act} go={go} advance={advance} />}
           {modal === 'Mercado' && <Exchange root={root} act={act} go={go} />}
           {modal === 'Ponto comercial' && (
