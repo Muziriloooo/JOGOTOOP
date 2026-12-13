@@ -6,17 +6,18 @@ Jogo de estratégia em português para navegador desktop. A primeira carreira co
 
 ## Versão 0.4.0
 
-O arquivo portátil é gerado por `npm run portable` em `dist/Business-Empire.html`. Para continuar uma carreira anterior, exporte o JSON no jogo antigo e importe uma cópia no novo.
+[**Baixar Business Empire 0.4.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.4.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.4.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.4.0)
 
-Para experimentar a fase 4, abra **Carregar jogo → Importar carreira** e selecione [Fabrica-Ipe.json](examples/Fabrica-Ipe.json). Abra **Fábrica** e avance até a entrega de café, a volta do veículo e a conclusão do mel. Entre em **Distribuição** para enviar outro lote.
+Salve o HTML no computador e abra o arquivo no navegador. Exporte sua carreira antes de trocar de versão.
 
-Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Importar carreira** e selecione [Mercado-Ipe.json](examples/Mercado-Ipe.json). A partida abre na Vila das Flores com uma campanha de café em curso. Visite o Centro pela tela Rede para consultar a negociação da matriz.
+Para experimentar a fase 4, abra **Carregar jogo → Importar carreira** e selecione [Fabrica-Ipe.json](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/examples/Fabrica-Ipe.json). Abra **Fábrica** e avance até a entrega de café, a volta do veículo e a conclusão do mel. Entre em **Distribuição** para enviar outro lote.
 
-## Versão anterior no GitHub
+Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Importar carreira** e selecione [Mercado-Ipe.json](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/examples/Mercado-Ipe.json). A partida abre na Vila das Flores com uma campanha de café em curso. Visite o Centro pela tela Rede para consultar a negociação da matriz.
 
-[**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip)
+## Versões anteriores
 
-Salve o HTML no computador e abra o arquivo no navegador. Se já tiver uma carreira, exporte uma cópia antes de trocar de versão.
+- [**Baixar Business Empire 0.3.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.3.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.3.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.3.0)
+- [**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.2.0)
 
 ## Primeira partida
 
