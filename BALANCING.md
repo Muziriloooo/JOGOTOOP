@@ -33,3 +33,9 @@ Os testes exercitam os três bairros, os dois métodos de estoque, a cobrança i
 O custo por unidade no painel de produção contempla a perda normal e o uso da máquina. A comparação de distribuição considera os lotes selecionados, a viagem e a depreciação do utilitário. Para decidir se compensa instalar a linha, compare também a economia mensal com o aluguel do galpão, as revisões e o dinheiro imobilizado.
 
 A partida Fábrica Ipê combina duas lojas, um lote de café pronto, uma carga parcial e uma ordem de mel em elaboração. A bateria de testes verifica compras com atraso, lotes que atravessam o fechamento, PEPS em cargas com duas ordens, média móvel, revisão durante a produção, interrupção por desgaste, reserva concorrente da Vale e do CD, rota de volta e venda na loja. O equilíbrio de longo prazo entre rotas e modelos de máquina continua sujeito a testes com jogadores.
+
+## Primeiro milhão
+
+A trajetória completa soma R$ 10.040 de economias e permite abrir com R$ 30.040. A abertura direta continua com R$ 20.000. A partida Academia-Ipe.json usa a segunda opção, semente 42, duas lojas, cinco capítulos concluídos e 1.050 XP.
+
+O teste em tests/academy.test.ts abre a terceira unidade com R$ 12.500 quando a matriz supera R$ 23.000. A cada 84 horas comerciais, repõe até 140 unidades por produto com meta de 165 itens, descontando a carga industrial e reservando R$ 500 para outras despesas em cada unidade. Na versão 0.5.0, o patrimônio alcançou R$ 1.004.167,51 após 48 meses fechados. A partida foi recarregada com os oito capítulos concluídos. O resultado demonstra que há um caminho possível com essa semente. A duração típica e o efeito da poupança na dificuldade ainda dependem de partidas de outros jogadores.

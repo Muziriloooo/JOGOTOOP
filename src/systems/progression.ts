@@ -30,5 +30,9 @@ export function milestones(g: Game) {
     ['Da fábrica à loja', !!g.plant?.deliveries],
     ['Mil itens fabricados', (g.plant?.produced ?? 0) >= 1000],
     ['Frota própria', !!g.plant?.km],
+    ['Primeiro salário', g.academy.jobs > 0],
+    ['Primeiro curso', g.academy.studied.length > 0],
+    ['Laboratório completo', g.academy.solved.length === 8],
+    ['Primeiro milhão', g.academy.chapters.length === 8],
   ] as const
 }

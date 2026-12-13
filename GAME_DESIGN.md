@@ -37,3 +37,22 @@ O jogador compara o custo e o prazo de fabricar com a compra de um produto pront
 O desafio é produzir antes da falta, preservar caixa para o aluguel e escolher quando interromper a máquina para uma revisão. A interface permite avançar ao evento mais próximo e consultar a composição dos custos. Cinco conquistas acompanham instalação, primeiro lote, primeira entrega, mil unidades produzidas e uso da frota própria.
 
 A partida de exemplo começa com café a caminho da filial e mel em elaboração. Ao concluir as duas etapas, conferir 30 cafés e 98 méis no CD. O próximo despacho pode reunir os dois produtos. A van comporta 120 das 128 unidades.
+
+## Quinta entrega • Do Zero ao Primeiro Milhão
+
+O Instituto Aurora fica no mapa da cidade. O jogador pode começar como jovem aprendiz no Mercado Aurora e avançar até CEO contratado. Cada projeto aprovado permite guardar parte do pagamento, consultar um contato e assumir a função seguinte. Abrir a empresa encerra essa etapa. Quem preferir investir os R$ 20 mil imediatamente também pode concluir a campanha.
+
+A Academia acompanha oito capítulos. O jogador confirma cada passagem quando os critérios ficam completos. A ordem de confirmação é fixa, mas as decisões anteriores continuam válidas. A cidade e a loja permanecem acessíveis mesmo sem concluir um curso ou capítulo.
+
+| Capítulo | Condição de conclusão |
+|---|---|
+| Primeiro emprego | Entregar um projeto ou abrir a empresa |
+| Primeiro negócio | Alugar, abastecer, aplicar um preço e vender |
+| Contabilidade na prática | Encerrar um mês e ter lucro mensal consolidado ou, após o fechamento, resolver o caso de patrimônio negativo |
+| Expansão | Contratar, assinar com a Serra e abrir uma filial |
+| Crise financeira | Resolver o caso de liquidez, ter pelo menos R$ 2.000 na rede e zerar contas vencidas |
+| Industrialização | Fabricar, entregar e vender uma unidade de produção própria |
+| Mercado nacional | Vender nos três bairros, treinar e cumprir um contrato |
+| Primeiro milhão | Atingir R$ 1 milhão de patrimônio líquido consolidado |
+
+O jogo reconhece a primeira remuneração, o primeiro curso concluído, os oito casos resolvidos e o fim da campanha com quatro conquistas. O jogador pode experimentar os cenários e os cursos pelo menu inicial sem criar uma carreira. Na empresa, as dicas são opcionais e os sete mentores só fazem recomendações.

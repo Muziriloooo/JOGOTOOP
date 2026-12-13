@@ -1,7 +1,12 @@
+import { Academy } from './Academy'
+import { specialists } from '../systems/advisors'
+import { campaign, experience } from '../systems/academy'
 import { Industry } from './Industry'
 import { nextIndustrial, serviceInfo } from '../systems/industry'
 import { useState, useEffect, useReducer, useRef } from 'react'
 import {
+  GraduationCap,
+  BriefcaseBusiness,
   Factory,
   Map,
   Building2,
@@ -94,6 +99,19 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     a = g.book.balances,
     ev = eventAt(g.hour)
   const empty = shops.find((u) => u !== g && u.open && !stock(u))
+  const [expert, chooseExpert] = useState(0)
+  const context: Record<string, number> = {
+    Finanças: 0,
+    Jornal: 1,
+    Crédito: 2,
+    Estoque: 3,
+    Marketing: 4,
+    Equipe: 5,
+    Rede: 6,
+    Fábrica: 0,
+  }
+  const growth = experience(root)
+  const chapter = campaign(root)[root.academy.chapters.length]
   const goals = milestones(root),
     [task, tip] = guide(g)
   const arrival = nextArrival(g)
@@ -251,6 +269,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     { name: 'Finanças', icon: ChartNoAxesCombined },
     { name: 'Jornal', icon: Newspaper },
     { name: 'Conquistas', icon: Trophy },
+    { name: 'Academia', icon: GraduationCap },
   ]
   const ticker = statement(a, g.months.at(-1))
   return (
@@ -268,7 +287,11 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           <Portrait look={g.player.look} />
           <div>
             <b>{g.player.name}</b>
-            <small>Pessoal • {money(g.personal)}</small>
+            <small>
+              {g.site < 0
+                ? 'Pessoal • ' + money(root.personal)
+                : growth.title + ' • ' + growth.xp + ' XP'}
+            </small>
           </div>
         </div>
         {g.site >= 0 && (
@@ -315,6 +338,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
         )}
         <World
           root={root}
+          academy={() => go('Academia')}
           factory={() => go('Fábrica')}
           interact={set}
           key={String(city) + g.site}
@@ -337,6 +361,15 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                 São Paulo • Brasil
               </h4>
               <h2>Sua primeira loja</h2>
+              <button className="full" onClick={() => set('Empregos')}>
+                <BriefcaseBusiness />
+                {root.academy.jobs ? 'Trajetória profissional' : 'Primeiro emprego'}
+              </button>
+              <button className="full" onClick={() => set('Academia')}>
+                <GraduationCap />
+                Academia
+              </button>
+              <small>O emprego é opcional. Você pode investir {money(root.personal)} agora.</small>
               <p>Escolha um ponto comercial. Compare o aluguel com o movimento de cada bairro.</p>
               {districts.map((d, i) => (
                 <button key={i} className="full between district" onClick={() => inspect(i)}>
@@ -451,6 +484,26 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                   </button>
                 </div>
               )}
+              {tips && chapter && (
+                <button className="full between questLink" onClick={() => set('Academia')}>
+                  <GraduationCap />
+                  <div>
+                    {chapter.title}
+                    <small>
+                      {chapter.goals.every((v) => v[1])
+                        ? 'Concluir capítulo • +100 XP'
+                        : 'Capítulo ' +
+                          (root.academy.chapters.length + 1) +
+                          ' • ' +
+                          chapter.goals.filter((v) => v[1]).length +
+                          '/' +
+                          chapter.goals.length +
+                          ' objetivos'}
+                    </small>
+                  </div>
+                  <ChevronRight />
+                </button>
+              )}
               <button className="news" onClick={() => set('Jornal')}>
                 <Newspaper />
                 {ev[0]}
@@ -522,9 +575,12 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
       {modal && modal !== 'Configurações' && (
         <Panel
           key={modal}
-          title={modal}
+          title={modal === 'Empregos' || modal === 'Mentoria' ? 'Academia' : modal}
           close={close}
           wide={[
+            'Academia',
+            'Empregos',
+            'Mentoria',
             'Fábrica',
             'Rede',
             'Marketing',
@@ -537,6 +593,30 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
             'Fechamento mensal',
           ].includes(modal)}
         >
+          {tips && context[modal] !== undefined && (
+            <button
+              className="mentorLink"
+              onClick={() => {
+                chooseExpert(context[modal])
+                set('Mentoria')
+              }}
+            >
+              <GraduationCap />
+              {specialists[context[modal]][0]} • {specialists[context[modal]][2]}
+              <ChevronRight />
+            </button>
+          )}
+          {modal === 'Mentoria' && (
+            <Academy root={root} act={act} go={go} start="Mentoria" mentor={expert} />
+          )}
+          {(modal === 'Academia' || modal === 'Empregos') && (
+            <Academy
+              root={root}
+              act={act}
+              go={go}
+              start={modal === 'Empregos' ? 'Empregos' : 'Campanha'}
+            />
+          )}
           {modal === 'Ponto comercial' && (
             <>
               <h3>{district.name}</h3>
@@ -580,7 +660,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                     </p>
                   )}
                   <p>
-                    Seus R$ 20.000 serão transferidos para a empresa. O aluguel vence no fim de cada mês.
+                    Seus {money(root.personal)} serão transferidos para a empresa. O aluguel vence no fim
+                    de cada mês.
                   </p>
                   <button className="primary full">
                     Alugar e abrir empresa <ChevronRight />

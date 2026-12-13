@@ -1,3 +1,4 @@
+import { academyActions, notebook, learn } from '../systems/academy'
 import {
   industrialActions,
   industrial,
@@ -89,6 +90,7 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  ...academyActions,
   ...industrialActions,
   z.object({ type: z.literal('advance'), hours: z.int().min(1).max(360) }),
 ])
@@ -98,6 +100,7 @@ function initial(player: Player) {
   return {
     player: profile.parse(player),
     personal: 2000000,
+    academy: notebook(),
     plant: null as Plant | null,
     cargo: null as Cargo | null,
     isBranch: false,
@@ -212,7 +215,17 @@ function tick(g: Game) {
         name = catalog[id].name + ' × ' + qty
       post(g.book, h, 'Venda • ' + name, 'cash', 'sales', total)
       g.peakCash = Math.max(g.peakCash, g.book.balances.cash)
+      // PEPS e média móvel respeitam a mesma sequência física de saída.
+      let remaining = qty
+      const origin = g.academy.sale
+        ? undefined
+        : p.lots.find((l) => {
+            if (remaining <= 0) return false
+            remaining -= l.qty
+            return !!l.delivery
+          })?.delivery
       const cost = withdraw(p.lots, qty, g.method)
+      if (origin) g.academy.sale = { hour: h, id, qty, total, cost, delivery: origin }
       post(g.book, h, g.method + ' • ' + name, 'cost', 'stock', cost)
       if (ad?.id === id && qty > organic) {
         const converted = qty - organic
@@ -235,11 +248,18 @@ function tick(g: Game) {
 export function run(root: Game, input: Action) {
   const g = activeStore(root)
   const a = action.parse(input)
-  if (g.site < 0 && a.type !== 'lease') throw Error('Escolha um ponto')
+  if (g.site < 0 && a.type !== 'lease' && !academyActions.some((s) => s.shape.type.value === a.type))
+    throw Error('Escolha um ponto')
   if (root.history.length >= historyLimit)
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'work':
+    case 'study':
+    case 'solve':
+    case 'chapter':
+      learn(root, a)
+      break
     case 'expand': {
       if (!g.months.length) throw Error('Conclua o primeiro mês antes de expandir.')
       if (stores(root).some((s) => s.site === a.site)) throw Error('Já existe uma unidade neste bairro.')

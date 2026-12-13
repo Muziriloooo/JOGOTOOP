@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.5.0 • 13 de dezembro de 2026
+
+- Trajetória opcional de jovem aprendiz a CEO contratado, com 12 projetos, promoções, contatos e economia pessoal antes de abrir a empresa.
+- Instituto Aurora no mapa e no menu. A Academia oferece 19 minicursos, oito cenários, sete mentores e seis áreas de habilidades com dois níveis de análise cada.
+- Campanha Do Zero ao Primeiro Milhão com oito capítulos, quatro conquistas novas e comparação entre produção própria e compra na Serra até a venda na loja. A partida Academia-Ipe.json inicia no capítulo 6.
+- Leitura v1 a v5 e gravação v5. A migração preserva a ordem e a carga da rede v4. O teste da campanha completa verificou o patrimônio ao recarregar o jogo depois de 48 meses fechados.
+- Passaram 66 testes da simulação, a compilação TypeScript e Vite e 14 testes no Chromium em Linux. O HTML portátil foi testado com requisições externas bloqueadas. A política do navegador do ambiente impede a navegação direta por arquivo local. A abertura no Windows também segue sem teste.
+
 ## 0.4.0 • 13 de dezembro de 2026
 
 - Fábrica com linha compacta ou dupla, cenário animado, galpão em três bairros e processamento de café, mel e azeite. Compras de insumos com dois fornecedores, perdas, retrabalho e manutenção.

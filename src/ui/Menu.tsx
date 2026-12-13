@@ -1,4 +1,6 @@
+import { Academy } from './Academy'
 import {
+  GraduationCap,
   Play,
   FolderOpen,
   Settings,
@@ -50,6 +52,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
     ...(list.length ? [{ icon: Play, label: 'Continuar', click: () => load(list) }] : []),
     { icon: list.length ? Plus : Play, label: 'Nova carreira', click: () => set('Nova carreira') },
     { icon: FolderOpen, label: 'Carregar jogo', click: () => set('Carregar jogo') },
+    { icon: GraduationCap, label: 'Academia empresarial', click: () => set('Academia empresarial') },
     { icon: Settings, label: 'Configurações', click: () => set('Configurações') },
     { icon: Users, label: 'Créditos', click: () => set('Créditos') },
   ]
@@ -120,10 +123,15 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
           ))}
         </nav>
       </div>
-      <small className="version">v0.4.0</small>
+      <small className="version">v0.5.0</small>
       <button className="speaker" aria-label={sound ? 'Desativar som' : 'Ativar som'} onClick={toggle}>
         {sound ? <Volume2 /> : <VolumeX />}
       </button>
+      {modal === 'Academia empresarial' && (
+        <Panel title={modal} wide close={() => set('')}>
+          <Academy />
+        </Panel>
+      )}
       {modal === 'Nova carreira' && (
         <Panel title="Nova carreira" close={() => set('')}>
           <form

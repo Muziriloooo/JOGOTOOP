@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Factory, Store, Plus, Minus, LocateFixed } from 'lucide-react'
+import { GraduationCap, Factory, Store, Plus, Minus, LocateFixed } from 'lucide-react'
 import { running } from '../systems/commercial'
 import { catalog, districts } from '../systems/economy'
 import { fixture, point, delivery } from './fixtures'
@@ -71,6 +71,7 @@ function car(c: C, x: number, y: number, color: string) {
 }
 type Props = {
   root: Game
+  academy: () => void
   factory: () => void
   interact: (kind: 'Finanças' | 'Estoque') => void
   reduce: boolean
@@ -86,6 +87,7 @@ type Props = {
 }
 export function World({
   root,
+  academy,
   factory,
   owned,
   interact,
@@ -363,6 +365,16 @@ export function World({
         }}
       >
         <canvas ref={ref} width={720} height={480} />
+        {city && (
+          <button
+            className="pin campusPin"
+            style={{ left: root.plant?.site === 0 ? '49.5%' : '15%' }}
+            onClick={academy}
+          >
+            <GraduationCap />
+            Instituto Aurora
+          </button>
+        )}
         {city && root.plant && (
           <button
             className="pin plantPin"

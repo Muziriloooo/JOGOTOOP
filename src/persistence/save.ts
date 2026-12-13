@@ -1,8 +1,9 @@
+import { academyActions } from '../systems/academy'
 import { industrialActions } from '../systems/industry'
 import { z } from 'zod'
 import { profile, action, historyLimit, create, run, type Game } from '../game/engine'
 const format = z.object({
-  version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
   player: profile,
   history: z.array(action).max(historyLimit),
   date: z.int().nonnegative(),
@@ -15,7 +16,7 @@ function checksum(data: string) {
   return (n >>> 0).toString(16)
 }
 export function encode(g: Game, date = Date.now()): Save {
-  const data = { version: 4 as const, player: g.player, history: structuredClone(g.history), date }
+  const data = { version: 5 as const, player: g.player, history: structuredClone(g.history), date }
   return { ...data, checksum: checksum(JSON.stringify(data)) }
 }
 export function decode(input: unknown) {
@@ -45,6 +46,8 @@ export function decode(input: unknown) {
       throw Error('Comando incompatível com versão anterior')
     if (data.version < 4 && industrialActions.some((s) => s.shape.type.value === a.type))
       throw Error('Comando industrial incompatível com versão anterior')
+    if (data.version < 5 && academyActions.some((s) => s.shape.type.value === a.type))
+      throw Error('Comando educacional incompatível com versão anterior')
     run(g, a)
   }
   return g

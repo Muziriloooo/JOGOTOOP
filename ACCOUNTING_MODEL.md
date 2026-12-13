@@ -65,3 +65,11 @@ Aporte de R$ 20.000, 100 unidades a R$ 40 e 100 a R$ 50, venda de 120 por R$ 80 
 O valor total da ordem inclui os custos das perdas normais e do retrabalho. Dividir esse valor pela produção aprovada e atribuir os centavos residuais às primeiras unidades. Com PEPS, cada remessa preserva o custo de cada sublote. A ordem reserva a utilização da máquina e paga os serviços ao iniciar. A depreciação por uso é limitada ao custo de aquisição. O utilitário deprecia R$ 0,08 por km de ida e volta. As estantes extras depreciam em 24 meses.
 
 No balanço, acrescentar ao ativo os equipamentos, insumos em trânsito, matéria-prima, produtos em elaboração e acabados. O investimento inclui máquinas e veículos. A DRE deduz distribuição e manutenção. O aluguel do galpão, a depreciação do veículo, as revisões e o frete de saída são despesas do período na matriz. A mão de obra industrial é contratada por ordem, separada da folha das lojas.
+
+## Carreira e análise da venda
+
+Antes da abertura, o jogador guarda 20% de cada remuneração. A empresa recebe o saldo pessoal no ato da integralização. Por exemplo, o primeiro projeto paga R$ 1.000 e aumenta o aporte de R$ 20.000 para R$ 20.200. A abertura debita Caixa e credita Capital em R$ 20.200. O resultado continua zerado. Cursos, casos e pontos de experiência ficam fora do diário.
+
+A mentoria compara o custo da carga mais a distribuição com a cotação da Serra no destino no momento do despacho. Essa diferença serve apenas para análise. Na venda, o CMV mostrado corresponde ao total do produto vendido naquela hora, inclusive se houver unidades de várias origens. O PEPS e a média móvel conservam a sequência física e podem gerar custos distintos.
+
+A meta de R$ 1 milhão considera ativos menos passivos da rede. Tomar crédito aumenta o caixa e a dívida pelo mesmo valor. Repasses internos se anulam na consolidação.

@@ -41,3 +41,20 @@
 | Gargalo | A compacta leva 12 horas para processar 120 porções de mel sem retrabalho, a dupla leva 7 | Compare a economia de horas com o investimento adicional | Uma linha por rede |
 | Carga consolidada | 30 cafés e 98 méis excedem a capacidade da van em 8 itens | Compare duas viagens com uma transportadora | Uma loja por viagem |
 | Manutenção preventiva | R$ 160 e seis horas contra R$ 480 e 24 horas após falha | Verifique a oficina antes de cada ordem | Desgaste por volume |
+
+## Academia e prática profissional
+
+Cada projeto concluído dá acesso a uma indicação de estudo antes da abertura ou à análise de um especialista depois dela. As habilidades ampliam as informações disponíveis para decidir. Por exemplo, em Contabilidade, o primeiro ponto mostra a margem por item e o segundo calcula quantas unidades cobrem os custos fixos.
+
+| Conceito e definição | Mecânica e exemplo | Missão prática | Limite |
+|---|---|---|---|
+| Poupança, renda que sobra após as despesas | R$ 1.000 × 20% = R$ 200 | Concluir o primeiro projeto e conferir o aporte | Despesas pessoais fixas em 80% |
+| Liquidez, capacidade de pagar no vencimento | R$ 400 + R$ 1.200 × 95% − R$ 1.500 = R$ 40 | Antecipar recebíveis preservando margem | Tarifa fixa de 5% no caso |
+| Giro, conversão de estoques em recursos | Vender 300 itens libera R$ 6.000 | Recuperar caixa mantendo a reserva | Preço único de liquidação |
+| Custo total da compra, soma dos canais | 40 × R$ 12 + 60 × R$ 8 = R$ 960 | Atender pedidos urgentes dentro do teto | Atraso conhecido |
+| Rendimento, proporção de produção aprovada | Três horas de revisão reduzem a perda a 4% | Entregar 165 itens bons | Efeito linear da revisão |
+| SAC, amortização constante do principal | R$ 12.000 em 10 meses a 2% dá R$ 1.440 na primeira parcela | Conciliar parcela e juros acumulados | Valores do laboratório arredondados em reais |
+| Margem de contribuição, venda menos custo variável | A R$ 30, 68 itens deixam R$ 816 antes dos fixos | Cobrir R$ 450 e obter lucro de R$ 350 ou mais | Procura linear sem imposto |
+| Patrimônio líquido, ativos menos dívidas | R$ 8.000 + R$ 2.500 − R$ 10.000 = R$ 500 | Recompor patrimônio preservando caixa pessoal | Sem renegociação |
+| Gargalo, etapa que limita a entrega | Seis pessoas no atendimento e quatro na reposição permitem 90 vendas | Reter clientes diante do concorrente | Equipe homogênea |
+| Decisão de fabricar ou comprar | No exemplo, R$ 1.569,44 − R$ 1.067,30 − R$ 27 = R$ 475,14 | Seguir a entrega até o CMV no capítulo 6 | Comparação sem aluguel e manutenção |

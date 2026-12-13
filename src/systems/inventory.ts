@@ -1,4 +1,12 @@
-export type Lot = { qty: number; unit: number; hour?: number; purchase?: number; supplier?: string }
+import type { DeliveryRecord } from './academy'
+export type Lot = {
+  delivery?: DeliveryRecord
+  qty: number
+  unit: number
+  hour?: number
+  purchase?: number
+  supplier?: string
+}
 export const count = (lots: Lot[]) => lots.reduce((s, l) => s + l.qty, 0)
 export const value = (lots: Lot[]) => lots.reduce((s, l) => s + l.qty * l.unit, 0)
 export const average = (lots: Lot[]) => (count(lots) ? value(lots) / count(lots) : 0)
@@ -46,6 +54,16 @@ export function takeLots(
   hour: number,
   supplier: string,
 ) {
+  const physical: Lot[] = []
+  let unallocated = qty
+  if (method === 'Média móvel' && lots.some((l) => l.delivery)) {
+    for (const lot of lots) {
+      const n = Math.min(unallocated, lot.qty)
+      physical.push({ ...lot, qty: n })
+      unallocated -= n
+      if (!unallocated) break
+    }
+  }
   const moved: Lot[] = []
   if (method === 'PEPS') {
     let left = qty
@@ -62,6 +80,23 @@ export function takeLots(
       extra = total % qty
     if (extra) moved.push({ qty: extra, unit: unit + 1, purchase: unit + 1, hour: hour, supplier })
     moved.push({ qty: qty - extra, unit, purchase: unit, hour: hour, supplier })
+  }
+  // Na média, a origem física acompanha as unidades mesmo após o rateio do valor.
+  if (physical.some((l) => l.delivery)) {
+    const traced: Lot[] = []
+    let i = 0
+    for (const lot of moved) {
+      let left = lot.qty
+      while (left) {
+        const source = physical[i],
+          n = Math.min(left, source.qty)
+        traced.push({ ...lot, qty: n, delivery: source.delivery })
+        left -= n
+        source.qty -= n
+        if (!source.qty) i++
+      }
+    }
+    return { total, moved: traced }
   }
   return { total, moved }
 }

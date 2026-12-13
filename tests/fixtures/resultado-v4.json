@@ -1,0 +1,209 @@
+{
+  "hour": 401,
+  "activeSite": 0,
+  "book": {
+    "balances": {
+      "cash": 129775,
+      "stock": 674637,
+      "transit": 0,
+      "fixed": 240000,
+      "equipment": 540000,
+      "raw": 62010,
+      "inbound": 0,
+      "wip": 117700,
+      "finished": 47070,
+      "maintenance": 0,
+      "freight": 2412,
+      "loss": -16288,
+      "due": 0,
+      "capital": -2000000,
+      "internalCash": 950000,
+      "internalStock": 106730,
+      "marketing": 0,
+      "training": 0,
+      "penalties": 0,
+      "suppliers": -350000,
+      "sales": -2227950,
+      "cost": 1321928,
+      "rent": 148500,
+      "pay": 160000,
+      "tax": 83188,
+      "wear": 10288,
+      "loan": 0,
+      "interest": 0,
+      "receivable": 0,
+      "advance": 0
+    }
+  },
+  "plant": {
+    "site": 1,
+    "model": 0,
+    "machine": {
+      "wear": 118,
+      "ready": 0,
+      "depreciated": 6000,
+      "services": 0
+    },
+    "van": {
+      "wear": 36,
+      "ready": 407,
+      "depreciated": 288,
+      "services": 0
+    },
+    "expandedAt": -1,
+    "capacity": 600,
+    "raw": [
+      [
+        {
+          "qty": 30,
+          "unit": 1177,
+          "purchase": 1177,
+          "hour": 384,
+          "supplier": "Central"
+        }
+      ],
+      [
+        {
+          "qty": 30,
+          "unit": 890,
+          "purchase": 890,
+          "hour": 384,
+          "supplier": "Central"
+        }
+      ],
+      []
+    ],
+    "goods": [
+      [
+        {
+          "qty": 30,
+          "unit": 1569,
+          "purchase": 1569,
+          "hour": 399,
+          "supplier": "OP 1"
+        }
+      ],
+      [],
+      []
+    ],
+    "pending": [],
+    "job": {
+      "id": 1,
+      "qty": 100,
+      "waste": 2,
+      "good": 98,
+      "rework": 0,
+      "hours": 11,
+      "raw": 89000,
+      "labor": 11500,
+      "energy": 3400,
+      "pack": 10800,
+      "depreciation": 3000,
+      "cash": 25700,
+      "total": 117700,
+      "serial": 2,
+      "start": 399,
+      "elapsed": 2
+    },
+    "last": {
+      "id": 0,
+      "qty": 100,
+      "waste": 2,
+      "good": 98,
+      "rework": 0,
+      "hours": 15,
+      "raw": 117700,
+      "labor": 17000,
+      "energy": 7600,
+      "pack": 8500,
+      "depreciation": 3000,
+      "cash": 33100,
+      "total": 153800,
+      "serial": 1,
+      "start": 384,
+      "elapsed": 15
+    },
+    "produced": 98,
+    "scrap": 2,
+    "deliveries": 0,
+    "km": 36
+  },
+  "branches": [
+    {
+      "hour": 401,
+      "site": 0,
+      "book": {
+        "balances": {
+          "cash": 293775,
+          "stock": 429801,
+          "transit": 106730,
+          "fixed": 240000,
+          "equipment": 0,
+          "raw": 0,
+          "inbound": 0,
+          "wip": 0,
+          "finished": 0,
+          "maintenance": 0,
+          "freight": 0,
+          "loss": 0,
+          "due": 0,
+          "capital": 0,
+          "internalCash": -950000,
+          "internalStock": -106730,
+          "marketing": 8200,
+          "training": 45000,
+          "penalties": 0,
+          "suppliers": 0,
+          "sales": -193600,
+          "cost": 118224,
+          "rent": 0,
+          "pay": 0,
+          "tax": 0,
+          "wear": 0,
+          "loan": 0,
+          "interest": 0,
+          "receivable": 0,
+          "advance": 8600
+        }
+      },
+      "cargo": {
+        "from": 1,
+        "start": 399,
+        "due": 403,
+        "own": true,
+        "load": [
+          68,
+          0,
+          0
+        ],
+        "lots": [
+          [
+            {
+              "qty": 38,
+              "unit": 1570,
+              "purchase": 1570,
+              "hour": 403,
+              "supplier": "Fábrica • Centro"
+            },
+            {
+              "qty": 30,
+              "unit": 1569,
+              "purchase": 1569,
+              "hour": 403,
+              "supplier": "Fábrica • Centro"
+            }
+          ],
+          [],
+          []
+        ],
+        "costs": [
+          106730,
+          0,
+          0
+        ],
+        "km": 18,
+        "delayed": false
+      }
+    }
+  ]
+}

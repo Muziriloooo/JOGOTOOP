@@ -1,3 +1,5 @@
+import type { DeliveryRecord } from './academy'
+import { localQuote } from './commercial'
 import { z } from 'zod'
 import type { Game } from '../game/engine'
 import { post } from './accounting'
@@ -83,6 +85,7 @@ type Plan = {
 }
 type Job = Plan & { start: number; elapsed: number; serial: number }
 export type Cargo = {
+  receipt: DeliveryRecord
   start: number
   due: number
   from: number
@@ -297,15 +300,27 @@ export function industrial(g: Game, a: Command) {
         post(b, h, 'Remessa • ' + districts[a.site].name, 'internalStock', 'finished', cost)
         post(target.book, h, 'Remessa da fábrica', 'transit', 'internalStock', cost)
       }
+      let expense = trip.cash
       if (a.own && van) {
         const dep = Math.min(vanPrice - van.depreciated, 2 * trip.km * 8)
         if (dep) post(b, h, 'Uso do utilitário', 'wear', 'loss', dep)
+        expense += dep
         van.depreciated += dep
         van.ready = due + trip.hours
         van.wear += 2 * trip.km
         f.km += 2 * trip.km
       }
       target.cargo = {
+        receipt: {
+          from: f.site,
+          to: a.site,
+          start: h,
+          due,
+          qty: total,
+          cost,
+          expense,
+          alternative: a.load.reduce((sum, n, i) => sum + n * localQuote(target, i), 0),
+        },
         from: f.site,
         start: h,
         due,
@@ -358,8 +373,9 @@ export function receiveCargo(root: Game, g: Game) {
   for (const [i, n] of c.load.entries()) {
     if (!n) continue
     post(g.book, g.hour, 'Entrega do CD • ' + catalog[i].name, 'stock', 'transit', c.costs[i])
-    g.products[i].lots.push(...c.lots[i])
+    g.products[i].lots.push(...c.lots[i].map((l) => ({ ...l, delivery: c.receipt })))
   }
+  g.academy.delivery = c.receipt
   root.plant!.deliveries++
   g.cargo = null
   g.lastDelivery = g.hour

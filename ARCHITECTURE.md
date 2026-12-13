@@ -38,3 +38,10 @@ A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de co
 - inventory.takeLots mantém a sequência PEPS ou rateia a média móvel em centavos. logistics.reserved considera pedidos da Vale e do CD. A participação da Vale trata só das compras externas da loja. O CD não aumenta a cota do fornecedor nem o volume contratado.
 - FactoryFloor usa Canvas para representar os estoques, a linha e a equipe. World interpola a posição dos veículos. Desligar animações preserva os mesmos resultados econômicos. A janela Fábrica pausa o calendário entre avanços explícitos.
 - A primeira versão usa prestação de serviço por lote, uma doca por loja e uma máquina instalada por carreira. Cada pedido do fornecedor mais barato tem risco de atraso definido por semente e hora. A capacidade do galpão limita o estoque e os pedidos em aberto.
+
+## Estratégia e carreira na fase 5
+
+- `systems/curriculum.ts` define os minicursos e gera os projetos a partir da semente. `systems/cases.ts` calcula os indicadores de cada cenário a partir da decisão, sem acessar a empresa.
+- `systems/academy.ts` valida atividades e etapas. A matriz registra os projetos, os cursos, as soluções e as horas de conclusão. Cada loja guarda a última entrega industrial e a primeira venda com produção própria. Experiência, ferramentas disponíveis e objetivos são derivados desses dados e da operação.
+- `systems/industry.ts` fixa a cotação alternativa no despacho. A origem segue com o lote em `inventory.ts`, inclusive em transferências entre lojas. O motor identifica a primeira venda que consome esse lote antes da baixa e registra o custo apurado na própria baixa. O rastreamento permanece independente do método de avaliação.
+- `systems/advisors.ts` lê o estado da unidade atual e da rede. As projeções são funções sem efeitos nos saldos. `ui/Academy.tsx` recebe os comandos na carreira e funciona sem eles na prática livre. O acesso pela cidade e pelos painéis usa a mesma janela com o relógio suspenso.

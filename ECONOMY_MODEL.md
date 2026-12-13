@@ -64,3 +64,11 @@ O desgaste avança com as porções processadas e retrabalhadas. A compacta para
 O aluguel mensal do galpão é R$ 360 na Vila, R$ 480 no Centro e R$ 630 no Jardim. A viagem tem 6 km dentro do bairro, 18 entre Vila e Centro, 16 entre Centro e Jardim ou 36 entre Vila e Jardim. Acima de 20 km há um pedágio de R$ 9,50. A duração é a distância dividida por 8, arredondada para cima, mais uma hora de operação própria ou quatro horas com terceiros. A probabilidade de três horas adicionais por trânsito é distância / 200.
 
 A transportadora aceita 300 itens e cobra R$ 39 mais R$ 1,20 por km de ida, R$ 0,45 por unidade e pedágio. O utilitário custa R$ 2.400 e leva até 120 unidades. Combustível de R$ 0,67 e depreciação de R$ 0,08 por km percorrido incluem a volta. O veículo volta vazio e fica indisponível até retornar. O prazo e o limite da doca afetam só remessas da fábrica. Repasses diretos entre lojas conservam as regras da fase 3.
+
+## Trabalho e experiência
+
+Os 12 projetos precedem o relógio da empresa. A remuneração por projeto varia de R$ 1.000 a R$ 10.000. O modelo reserva 80% para o custo de vida e soma 20% ao dinheiro pessoal. Cada cargo paga uma vez. O emprego termina na abertura da empresa.
+
+A formação inicial, cada projeto entregue, curso concluído, caso registrado e marco prático de habilidade valem 50 XP cada. Os capítulos somam 100 XP por conclusão. A cada 300 XP, o título avança de Aprendiz até Executivo, alcançado com 1.500 XP. Cada área libera um indicador com o primeiro ponto e um segundo com dois pontos. Os estudos preservam os preços, a demanda e os custos da operação.
+
+Os mentores usam regras locais. A previsão de compromissos reúne aluguéis, folha, contas pendentes, fornecedores, parcelas, juros aplicáveis e 4% da receita do mês. É uma estimativa conservadora que inclui obrigações com fornecedores mesmo antes do vencimento. As simulações de desconto, margem, reposição e treinamento dependem das hipóteses exibidas em cada ferramenta.

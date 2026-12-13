@@ -1,0 +1,250 @@
+.panel:has(.academy) {
+  width: min(816px, 100%);
+}
+.academy .campusHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, #11324e 33%, #547f9c 70%, #e59b70);
+  border: 1px solid #476b83;
+  border-radius: 14px;
+  padding: 16px 22px;
+  min-height: 122px;
+}
+.campus {
+  width: auto;
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  height: 100%;
+  top: 0;
+}
+.campusHero:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #112b49 5%, #112b49ef 40%, transparent 72%);
+}
+.campusHero h4,
+.academy .campusHero h3 {
+  margin: 0 0 6px;
+}
+.campusHero h3 {
+  font-size: 1.28rem;
+}
+.campusHero progress {
+  width: 42%;
+  margin: 9px 0;
+  height: 7px;
+}
+.campusHero small {
+  color: #c4e1fa;
+}
+.academy [aria-pressed='true'] {
+  border-color: var(--green);
+  color: var(--green);
+  background: #123940;
+}
+.academy .tabs button {
+  font-size: 0.86rem;
+  padding: 10px 6px;
+  gap: 5px;
+}
+.academy .tabs svg {
+  width: 16px;
+}
+.academy .tabs {
+  margin-bottom: 20px;
+}
+.academy .objective {
+  background: #142b43;
+  font-size: 0.94rem;
+  text-align: left;
+  margin: 6px 0;
+}
+.academy .objective:disabled {
+  opacity: 1;
+  color: #9bddcd;
+  background: #103233;
+  border-color: #20504b;
+}
+.chapters,
+.experts,
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+.chapters button {
+  padding: 10px;
+}
+.academy .experts {
+  grid-template-columns: repeat(7, 1fr);
+}
+.academy .experts button {
+  flex-direction: column;
+  padding: 8px 3px;
+  font-size: 0.76rem;
+  line-height: 1.15;
+  gap: 6px;
+}
+.experts canvas {
+  image-rendering: pixelated;
+}
+.skillGrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.skillGrid button {
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.skillGrid span {
+  color: var(--gold);
+}
+.skillPath {
+  margin: 14px 0;
+  color: var(--dim);
+}
+.skillPath div {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.skillPath svg,
+.positive svg,
+.questLink svg:first-child {
+  color: var(--green);
+}
+.challenge {
+  padding: 16px;
+  border-radius: 12px;
+  background: #0a182a;
+  border: 1px solid var(--line);
+  line-height: 1.6;
+}
+.challenge .row {
+  align-items: baseline;
+  margin-top: 8px;
+}
+.challenge button {
+  flex-shrink: 0;
+}
+.challenge p,
+.academy .card p {
+  margin: 10px 0 0;
+}
+.academy input[type='range'] {
+  accent-color: var(--green);
+  padding: 8px 0;
+  background: transparent;
+  cursor: pointer;
+}
+.academy .metrics {
+  margin: 10px 0;
+}
+.academy .row h4 {
+  margin: 0 0 4px;
+}
+.questLink {
+  font-size: 0.91rem;
+  text-align: left;
+}
+.questLink small {
+  margin: 3px 0;
+}
+.pin.campusPin {
+  top: 72%;
+  border-color: #80e8f9;
+}
+.campusPin svg,
+.rail button:nth-child(14) svg {
+  color: #80e8f9;
+}
+@media (max-height: 860px) {
+  .cover .menu {
+    gap: 20px;
+    width: clamp(275px, min(30vw, 46vh), 440px);
+    padding: 22px 0 30px;
+  }
+  .cover .choices button {
+    height: clamp(44px, 7vh, 62px);
+  }
+  .cover .choices {
+    gap: 10px;
+  }
+}
+@media (max-width: 660px) {
+  .academy .experts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .campus {
+    right: -65px;
+  }
+  .campusHero:after {
+    background: linear-gradient(90deg, #112b49 10%, #112b49ea 56%, transparent);
+  }
+  .academy .campusHero {
+    padding: 13px;
+    min-height: 110px;
+  }
+  .campusHero small {
+    max-width: 65%;
+  }
+  .campusHero h3 {
+    font-size: 1.05rem;
+  }
+  .chapters {
+    gap: 4px;
+  }
+  .chapters button {
+    padding: 7px 1px;
+  }
+  .skillGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .skillGrid button {
+    font-size: 0.78rem;
+    padding: 10px 6px;
+  }
+  .challenge .row {
+    display: grid;
+    gap: 8px;
+  }
+  .campusPin {
+    font-size: 8px;
+  }
+}
+.cover .choices button {
+  font-size: clamp(15px, min(1.38vw, 2.35vh), 25px);
+  gap: 4%;
+}
+.academy .positive {
+  color: var(--green);
+}
+.academy .challenge input {
+  flex: 1;
+  min-width: 0;
+}
+.academy .lab label strong {
+  float: right;
+}
+button.questLink:not(:disabled) {
+  line-height: 1.5;
+}
+.mentorLink {
+  width: 100%;
+  text-align: left;
+  margin: 0 0 12px;
+  color: #9ed9f5;
+  font-size: 0.84rem;
+  gap: 7px;
+  justify-content: flex-start;
+  background: #112943;
+  padding: 7px 11px;
+}
+.mentorLink svg:last-child {
+  margin-left: auto;
+}

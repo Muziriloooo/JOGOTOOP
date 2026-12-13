@@ -2,13 +2,20 @@
 
 Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
-Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Sua meta é manter uma loja aberta por um ano, fechar um mês com lucro e formar uma reserva. É possível continuar depois de dezembro.
+Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Construa sua rede e tente chegar a R$ 1 milhão de patrimônio líquido consolidado. A empresa pode continuar depois dessa meta.
 
-## Versão 0.4.0
+## Versão 0.5.0 • Estratégia e carreira
 
-[**Baixar Business Empire 0.4.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.4.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.4.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.4.0)
+Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
 
-Salve o HTML no computador e abra o arquivo no navegador. Exporte sua carreira antes de trocar de versão.
+- **Nova carreira → Explorar cidade → Primeiro emprego** abre a trajetória de 12 projetos remunerados. Guarde 20% de cada pagamento e consulte as indicações dos seus contatos. Você pode abrir a loja a qualquer momento e encerrar a etapa de emprego.
+- **Academia → Campanha** mostra os objetivos de **Do Zero ao Primeiro Milhão**. Clique em uma tarefa pendente para abrir a tela relacionada. Ao cumprir as metas, selecione **Concluir capítulo**. As ações realizadas antes de abrir a Academia também contam.
+- **Cursos** oferece 19 aulas curtas com exercícios. **Cenários** permite testar oito decisões sem arriscar o dinheiro da loja. Para experimentar sem salvar, escolha **Academia empresarial** no menu inicial.
+- **Mentoria** reúne sete especialistas. Visite uma filial para consultar seus indicadores. Em **Habilidades**, a formação, as decisões e os estudos liberam projeções em seis áreas.
+
+Para começar no capítulo 6, importe [Academia-Ipe.json](examples/Academia-Ipe.json) em **Carregar jogo → Importar carreira**. Abra **Academia** e compare o custo dos 68 cafés em trânsito com a cotação da Serra. Volte ao jogo, escolha **Avançar → Fechar mês**, feche o relatório e retorne à Academia para conferir o custo da venda e concluir o capítulo.
+
+## Outras partidas de exemplo
 
 Para experimentar a fase 4, abra **Carregar jogo → Importar carreira** e selecione [Fabrica-Ipe.json](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/examples/Fabrica-Ipe.json). Abra **Fábrica** e avance até a entrega de café, a volta do veículo e a conclusão do mel. Entre em **Distribuição** para enviar outro lote.
 
@@ -16,6 +23,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 
 ## Versões anteriores
 
+- [**Baixar Business Empire 0.4.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.4.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.4.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.4.0)
 - [**Baixar Business Empire 0.3.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.3.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.3.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.3.0)
 - [**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.2.0)
 
@@ -26,7 +34,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as vinte conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as 24 conquistas.
 
 ## Produção e distribuição
 
@@ -52,7 +60,7 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões 0.1.0, 0.2.0 e 0.3.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões anteriores à 0.5.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -97,7 +105,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, academia ou multijogador.
+Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal nem multijogador. O capítulo Mercado nacional usa os três bairros locais. Holdings, bolsa e operações internacionais estão previstas para fases futuras.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 
