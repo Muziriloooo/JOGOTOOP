@@ -1,3 +1,5 @@
+import type { Game } from '../game/engine'
+import { random } from './economy'
 export const events = [
   ['Verão na cidade', 1.08, 1],
   ['Feriados de carnaval', 0.83, 1.02],
@@ -14,3 +16,16 @@ export const events = [
 ] as const
 export const eventAt = (h: number) => events[Math.floor(h / 360) % 12]
 export const pct = (n: number) => (n > 1 ? '+' : '') + Math.round((n - 1) * 100) + '%'
+
+const localEvents = [
+  ['Festival gastronômico', 1.22],
+  ['Reforma da estação', 0.81],
+  ['Feira de produtores', 1.12],
+  ['Comércio estável', 1],
+] as const
+export function localMarket(g: Game) {
+  if (!g.expanded) return localEvents[3]
+  return localEvents[
+    Math.floor(random(g.player.seed, Math.floor(g.hour / 360), 90 + g.site) * localEvents.length)
+  ]
+}

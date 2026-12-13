@@ -6,6 +6,8 @@ import { statement } from './accounting'
 export function guide(g: Game): [string, string] {
   if (!stock(g) && g.shipments.length)
     return ['Entregas', 'Você já pagou por mercadorias. Avance até a chegada para abastecer a loja.']
+  if (g.expanded && !stock(g) && g.book.balances.cash === 0)
+    return ['Rede', 'Visite outra loja para enviar mercadorias ou dinheiro a esta unidade.']
   if (!stock(g) && eligible(g))
     return ['Crédito', 'O caixa está baixo. Confira as parcelas antes de financiar a reposição.']
   if (!stock(g) && g.creditMonth !== null && g.book.balances.cash === 0)
@@ -17,8 +19,10 @@ export function guide(g: Game): [string, string] {
     return ['Construção', 'Posicione um caixa para atender clientes.']
   if (!space(g)) return ['Construção', 'Instale uma prateleira para guardar 300 unidades.']
   if (!stock(g)) return ['Estoque', 'Compre produtos no atacado. Diversifique para perder menos vendas.']
-  if (!g.history.some((a) => a.type === 'price') && !g.units)
+  if (!g.priced && !g.units)
     return ['Estoque', 'Compare o preço com o rival. Aplique o valor que deseja testar e abra a loja.']
+  if (g.isBranch && !g.workers.length)
+    return ['Equipe', 'Contrate ou transfira um atendente para a filial.']
   if (!g.open) return ['Abrir loja', 'Tudo pronto! Abra as portas e inicie o relógio.']
   if (!g.workers.length)
     return ['Equipe', 'Contrate um atendente para vender mais de uma unidade por hora.']
@@ -30,6 +34,8 @@ export function guide(g: Game): [string, string] {
   if (stock(g) < 60)
     return ['Estoque', 'Poucos itens nas prateleiras. Reponha antes de perder clientes.']
   if (!g.months.length) return ['Tempo', 'Avance uma semana para testar a sua margem.']
+  if (!g.expanded)
+    return ['Rede', 'Confira o caixa e escolha outro bairro para abrir sua primeira filial.']
   return ['Finanças', 'Confira o resultado e reserve caixa para as despesas.']
 }
 export function lesson(s: ReturnType<typeof statement>) {

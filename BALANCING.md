@@ -21,3 +21,9 @@ Os testes com sementes 42 e 912 começam com 100 itens de cada tipo no Centro, u
 ## Recuperação
 
 O banco externo empresta uma única vez por carreira. Em dia, são seis pagamentos de R$ 1.120, R$ 1.100, R$ 1.080, R$ 1.060, R$ 1.040 e R$ 1.020. O custo total é R$ 420. O objetivo é preservar o incentivo a manter reservas. Não há garantia de recuperação de um negócio com custos maiores que a margem.
+
+## Expansão
+
+A filial começa sem móveis ou equipe. Com R$ 4.000, caixa e prateleira consomem R$ 1.800 e sobram R$ 2.200. Contrate antes de abastecer para cumprir a exigência de um salário em caixa ou transfira uma pessoa. Reservar mais capital permite montar um estoque maior e cobrir o aluguel integral.
+
+Os testes exercitam os três bairros, os dois métodos de estoque, a cobrança integral das parcelas, as multas e a veiculação com portas fechadas. A contratação de uma única linha por unidade limita o endividamento bancário. O alcance e as taxas dos canais são parâmetros de jogo. A diversão e a dificuldade da expansão ainda precisam de avaliação com jogadores.

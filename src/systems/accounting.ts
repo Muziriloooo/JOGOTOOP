@@ -6,6 +6,12 @@ export const accounts = {
   loss: 'Depreciação acumulada',
   due: 'Contas a pagar',
   capital: 'Capital social',
+  internalCash: 'Repasses de caixa',
+  internalStock: 'Repasses de mercadorias',
+  marketing: 'Marketing',
+  training: 'Treinamento',
+  penalties: 'Multas de contrato',
+  suppliers: 'Fornecedores a prazo',
   sales: 'Vendas',
   cost: 'CMV',
   rent: 'Aluguel',
@@ -56,15 +62,29 @@ export function statement(a: Balance, start = blank()) {
     tax = a.tax - start.tax,
     wear = a.wear - start.wear,
     interest = a.interest - start.interest
-  const net = gross - rent - pay - tax - wear - interest
+  const marketing = a.marketing - start.marketing,
+    training = a.training - start.training,
+    penalties = a.penalties - start.penalties
+  const net = gross - rent - pay - tax - wear - interest - marketing - training - penalties
   const assets = a.cash + a.stock + a.transit + a.fixed + a.loss + a.receivable + a.advance,
-    liabilities = 0 - a.due - a.loan
-  const retained = -a.sales - a.cost - a.rent - a.pay - a.tax - a.wear - a.interest,
-    equity = retained - a.capital
+    liabilities = 0 - a.due - a.loan - a.suppliers
+  const retained =
+      -a.sales -
+      a.cost -
+      a.rent -
+      a.pay -
+      a.tax -
+      a.wear -
+      a.interest -
+      a.marketing -
+      a.training -
+      a.penalties,
+    equity = retained - a.capital - a.internalCash - a.internalStock
   const investing = start.fixed - a.fixed,
     financing = start.capital - a.capital + start.loan - a.loan
+  const transfers = start.internalCash - a.internalCash
   const change = a.cash - start.cash,
-    operating = change - financing - investing
+    operating = change - financing - investing - transfers
   return {
     revenue,
     cmv,
@@ -74,6 +94,10 @@ export function statement(a: Balance, start = blank()) {
     tax,
     wear,
     interest,
+    marketing,
+    training,
+    penalties,
+    transfers,
     net,
     assets,
     liabilities,

@@ -22,3 +22,12 @@ O agendamento real usa 2 segundos por hora em 1×. Os avanços discretos e o rel
 - logistics.ts controla a cota diária, o frete, as viagens e a cobertura de estoque. Uma entrega vence quando a hora é incrementada, depois de qualquer fechamento daquela hora e antes da próxima venda. Uma viagem na virada do mês entra no balanço anterior em trânsito e passa a estoque no início do novo mês.
 - credit.ts separa o principal do empréstimo dos juros. O valor amortizado é derivado do saldo da conta. O limite vencido cresce uma vez por mês. O pagamento de principal depende do caixa que sobrou após as despesas.
 - Ao restaurar a carreira, as ações reconstituem as viagens, a janela de procura, as parcelas e as conquistas. O caminhão é apenas uma indicação visual de recebimento.
+
+## Rede de lojas na fase 3
+
+A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de comandos da carreira. Ações locais resolvem a unidade por activeStore. Ações de transferência validam o destino e o recurso antes de lançar nas duas pontas. As filiais usam a mesma política de estoque e uma semente derivada da semente original e do bairro. O comando advance executa a mesma hora em todas as lojas. Fechamentos anteriores à existência de uma filial têm saldo zero para alinhar os períodos.
+
+- network.ts seleciona lojas, move caixa e lotes e soma contas para o consolidado. A tela de diário mantém as duas pontas dos repasses para auditoria.
+- commercial.ts calcula propostas, compras com prazo, multas e procura adicional. O motor apropria mídia antes das vendas e verifica o vencimento após as vendas, antes de fechar o mês.
+- credit.ts fixa o cronograma na contratação. A cobrança usa o principal ainda em aberto e a meta de saldo do período. employees.ts deriva a capacidade do local e da equipe treinada.
+- O salvamento e a exportação usam sempre a matriz. Os formulários de proposta e a seleção de relatório são locais à janela. Só a assinatura de contrato altera a carreira.

@@ -1,5 +1,6 @@
 import type { Game } from '../game/engine'
 import { statement } from './accounting'
+import { stores } from './network'
 export function milestones(g: Game) {
   return [
     ['Primeira empresa', g.site >= 0],
@@ -12,5 +13,17 @@ export function milestones(g: Game) {
     ['Caixa de seis dígitos', g.peakCash >= 10000000],
     ['Primeira entrega da cooperativa', g.received > 0],
     ['Crédito quitado', g.creditMonth !== null && g.book.balances.loan === 0],
+    ['Primeira filial', g.expanded],
+    ['Três bairros', stores(g).length === 3],
+    ['Equipe treinada', stores(g).some((u) => u.trained.length > 0)],
+    ['Palavra cumprida', stores(g).some((u) => u.fulfilled > 0)],
+    [
+      'Campanha rentável',
+      stores(g).some((u) =>
+        u.campaigns.some(
+          (c) => c.end <= g.hour && c.revenue - c.cost - c.spent - Math.round(c.revenue * 0.04) > 0,
+        ),
+      ),
+    ],
   ] as const
 }

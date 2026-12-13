@@ -4,7 +4,13 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Sua meta é manter uma loja aberta por um ano, fechar um mês com lucro e formar uma reserva. É possível continuar depois de dezembro.
 
-## Baixar o jogo
+## Versão 0.3.0
+
+O arquivo portátil é gerado por `npm run portable` em `dist/Business-Empire.html`. Para continuar uma carreira anterior, exporte o JSON no jogo antigo e importe uma cópia no novo.
+
+Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Importar carreira** e selecione [Mercado-Ipe.json](examples/Mercado-Ipe.json). A partida abre na Vila das Flores com uma campanha de café em curso. Visite o Centro pela tela Rede para consultar a negociação da matriz.
+
+## Versão anterior no GitHub
 
 [**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip)
 
@@ -17,17 +23,25 @@ Salve o HTML no computador e abra o arquivo no navegador. Se já tiver uma carre
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as dez conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as quinze conquistas.
 
-## Novidades da versão 0.2.0
+## Expansão empresarial
+
+1. Feche o primeiro mês. Abra **Rede → Escolher ponto para filial** e clique em outro bairro. Transfira ao menos R$ 4.000 da unidade atual. Reserve dinheiro para pagar os custos das duas lojas.
+2. Monte o novo salão. Contrate alguém em **Equipe** ou visite a loja de origem e realoque uma pessoa. Só a matriz pode funcionar sem atendente. O treinamento acompanha a pessoa.
+3. Em **Rede**, envie dinheiro ou produtos da unidade atual para outra. As três lojas usam o mesmo relógio. Em **Finanças**, compare cada loja com a rede consolidada. Confira o movimento dos bairros no **Jornal**.
+4. Em **Negociar**, proponha um volume de compras, desconto e forma de pagamento ao Atacado Serra. Confira a multa por unidade faltante antes de assinar. Compras na Vale e transferências não contam para a meta.
+5. Em **Marketing**, escolha um produto e um canal. Compare a previsão com o retorno após sete dias. Em **Crédito**, confira os vencimentos e juros antes de escolher entre as propostas disponíveis.
+
+## Abastecimento e recuperação
 
 - **Estoque** compara os custos por produto. O Atacado Serra entrega na hora. A Cooperativa Vale exige pagamento e reserva de espaço agora, com chegada em dois ou três dias. O frete já está incluído.
 - **Entregas** mostra as viagens, previsões e atrasos. Avance até a próxima chegada para ver o caminhão descarregar na loja. Se o mês terminar antes, examine o fechamento e retome a viagem.
 - **Previsão de falta** usa a demanda observada em até sete dias de funcionamento. Começa após doze horas abertas. Reponha com antecedência ou use o atacadista local para cobrir uma falta imediata.
-- **Crédito** oferece uma única linha de R$ 6.000 se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
+- **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois a versão 0.1.0 não lê os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões 0.1.0 e 0.2.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -72,7 +86,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Um estabelecimento, três mercadorias, dois atendentes possíveis, dois fornecedores e um concorrente simulado. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, filiais, produção, academia ou multijogador.
+Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores e um concorrente simulado. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, produção, academia ou multijogador.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 

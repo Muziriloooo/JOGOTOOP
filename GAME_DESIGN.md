@@ -21,3 +21,11 @@ O jogador escolhe entre liquidez, preço e disponibilidade. Na abertura, é poss
 A assistência educacional acompanha o primeiro encerramento do mês com uma leitura de resultado, balanço e fluxo baseada nos lançamentos dessa loja. Uma linha de crédito pode reativar empresas com pouco caixa. Quando a loja já usou a linha e fica sem dinheiro, mercadorias e entregas pendentes, o resumo Fim da operação ajuda a avaliar os resultados e salvar o histórico. O jogador pode iniciar uma carreira independente. Não há liquidação judicial ou transferência automática de saldo entre carreiras.
 
 Objetivos adicionais incluem receber uma entrega e quitar o crédito. O empréstimo é opcional. A conquista registra a quitação sem dar vantagem financeira.
+
+## Terceira entrega • Da matriz à rede
+
+Após o primeiro fechamento, escolha entre reforçar a matriz ou comprometer ao menos R$ 4.000 em outra loja. Placas no mapa indicam os pontos da empresa. O letreiro interno identifica a unidade ou destaca o produto anunciado. O tempo avança em todas as lojas, inclusive quando a loja visitada está fechada.
+
+Acompanhe o resultado por bairro e envie recursos de onde há sobra. Contrate, treine ou realoque uma pessoa para atender na filial. Compare o custo de financiar a expansão com a margem disponível. Negocie volume, prazo e desconto com Helena, avalie uma campanha e veja se os clientes adicionais geraram margem. As novas conquistas acompanham a primeira filial, os três bairros, o treinamento, o cumprimento de contrato e o retorno positivo de uma campanha.
+
+Teste de aceitação da rede • abrir outra loja, realocar um funcionário treinado, enviar mercadorias, vender, conferir o balanço consolidado e retomar a carreira na mesma unidade.

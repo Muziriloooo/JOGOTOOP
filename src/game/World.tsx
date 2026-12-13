@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Store, Plus, Minus, LocateFixed } from 'lucide-react'
-import { districts } from '../systems/economy'
+import { running } from '../systems/commercial'
+import { catalog, districts } from '../systems/economy'
 import { fixture, point, delivery } from './fixtures'
 import { type Game, stock } from './engine'
 import { money } from '../ui/common'
@@ -72,6 +73,7 @@ type Props = {
   interact: (kind: 'Finanças' | 'Estoque') => void
   reduce: boolean
   g: Game
+  owned: number[]
   city: boolean
   build: string
   select: (id: number) => void
@@ -80,7 +82,19 @@ type Props = {
   speed: number
   modal: string
 }
-export function World({ interact, reduce, g, city, build, select, place, paused, speed, modal }: Props) {
+export function World({
+  owned,
+  interact,
+  reduce,
+  g,
+  city,
+  build,
+  select,
+  place,
+  paused,
+  speed,
+  modal,
+}: Props) {
   const ref = useRef<HTMLCanvasElement>(null),
     frame = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(1)
@@ -161,6 +175,24 @@ export function World({ interact, reduce, g, city, build, select, place, paused,
           tick = g.hour
         }
         if (!latest.current.paused) phase = Math.min(1, phase + (dt * latest.current.speed) / 2000)
+        const ad = running(g)
+        if (ad || g.expanded) {
+          const text = ad
+            ? catalog[ad.id].name + ' • ' + money(g.products[ad.id].price)
+            : (g.isBranch ? 'Filial' : 'Matriz') + ' • ' + districts[g.site].name
+          const trim = ad ? '#ffd471' : '#75eac4'
+          c.save()
+          c.font = 'bold 13px Manrope'
+          c.textAlign = 'center'
+          const w = Math.ceil(c.measureText(text).width / 2) + 14
+          for (const x of [368 - w, 352 + w]) rect(c, x, 8, 3, 56, '#714429')
+          rect(c, 357 - w, 51, 2 * w + 6, 31, '#673c28')
+          rect(c, 359 - w, 53, 2 * w + 2, 27, trim)
+          rect(c, 361 - w, 55, 2 * w - 2, 23, '#102e39')
+          c.fillStyle = trim
+          c.fillText(text, 360, 71)
+          c.restore()
+        }
         const cashier = g.furniture.find((f) => f.kind === 'Caixa')
         const shelves = g.furniture.filter((f) => f.kind === 'Prateleira')
         const target = cashier ? point(cashier.cell) : { x: 360, y: 248 }
@@ -308,9 +340,16 @@ export function World({ interact, reduce, g, city, build, select, place, paused,
         <canvas ref={ref} width={720} height={480} />
         {city
           ? districts.map((d, i) => (
-              <button key={i} className="pin" style={{ left: d.x + '%' }} onClick={() => select(i)}>
+              <button
+                key={i}
+                aria-label={d.name}
+                className={owned.includes(i) ? 'pin owned' : 'pin'}
+                style={{ left: d.x + '%' }}
+                onClick={() => select(i)}
+              >
                 <Store />
                 {d.name}
+                {owned.includes(i) && (i === g.site ? ' • Aqui' : ' • Visitar')}
               </button>
             ))
           : build &&

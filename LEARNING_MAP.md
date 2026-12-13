@@ -21,4 +21,14 @@
 |Prazo de entrega, intervalo até o recebimento|24 horas comerciais mais 12 em caso de atraso|Antecipe a compra de um item com duas jornadas de cobertura|Viagens agrupadas por hora|
 |Cobertura, tempo até consumir o saldo|30 unidades / 10 por dia = 3 dias|Evite a primeira ruptura com reposição mista|Média recente sem ajuste sazonal futuro|
 |Dependência, fração das compras concentrada em um fornecedor|150 unidades de 300 = 50%|Compare risco e custo de abastecer apenas com a cooperativa|Mede volume, sem ponderar valor|
-|Amortização constante, devolução de parcelas iguais de principal|R$ 6.000 / 6 = R$ 1.000, com R$ 120 de juros no primeiro vencimento|Reative uma loja sem capital e quite o crédito|Uma linha por carreira e taxa fixa|
+|Amortização constante, devolução de parcelas iguais de principal|R$ 6.000 / 6 = R$ 1.000, com R$ 120 de juros no primeiro vencimento|Reative uma loja sem capital e quite o crédito|Uma linha por unidade e taxa fixa|
+
+## Expansão empresarial
+
+| Conceito | Exemplo | Experimento | Limite |
+|---|---|---|---|
+| Consolidação | Repassar R$ 6.000 diminui um caixa e aumenta outro | Compare os saldos antes e depois da abertura | Uma empresa |
+| Contrato de volume | Faltar 50 unidades gera R$ 100 de multa | Compare a multa com a economia no atacado | Só a Serra negocia |
+| Margem de campanha | R$ 300 após mercadoria e imposto menos R$ 168 de mídia deixam R$ 132 | Repita o teste nos dois canais | Vendas atribuídas por unidade |
+| Capacidade | Treinar Ana aumenta sua capacidade de duas para três unidades por hora | Realocar após o curso e verificar as duas lojas | Sem escalas |
+| Price | R$ 10 mil em 12 meses a 1,9% geram R$ 1.277,58 de juros em dia | Compare com os R$ 880 do Paulista | Prazo e taxa também diferem |

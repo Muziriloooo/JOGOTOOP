@@ -9,8 +9,8 @@ O livro registra cada fato em centavos inteiros seguros. Cada linha tem hora, hi
 | Compra local | Estoques | Caixa | Quantidade × atacado |
 | Pedido Vale | Mercadorias em trânsito | Caixa | Quantidade × custo com frete |
 | Recebimento Vale | Estoques | Mercadorias em trânsito | Valor registrado no pedido |
-| Contratação de crédito | Caixa | Financiamentos | R$ 6.000 |
-| Juros | Juros | Contas a pagar | 2% do principal em aberto |
+| Contratação de crédito | Caixa | Financiamentos | R$ 6.000 ou R$ 10.000 |
+| Juros | Juros | Contas a pagar | Taxa do plano × saldo em aberto |
 | Amortização | Financiamentos | Caixa | Principal vencido até o limite disponível |
 | Venda | Caixa | Vendas | Quantidade × preço |
 | Baixa | CMV | Estoques | Política escolhida no contrato |
@@ -26,12 +26,18 @@ O estoque físico sai por ordem de entrada. PEPS usa o custo original de cada lo
 
 Na última hora comercial do mês, reconhecer aluguel integral, salários integrais, imposto de 4% da receita mensal e depreciação. Liquidar obrigações até o limite do caixa. Em falta de dinheiro, o passivo continua aberto e novas vendas ajudam a pagá-lo. Guardar os saldos acumulados após a liquidação. O índice da hora avança uma vez, inclusive em saltos de calendário.
 
-- DRE mensal por diferença dos saldos. Lucro bruto = vendas − CMV. Resultado = lucro bruto − folha − aluguel − tributos − depreciação − juros. No mês aberto, despesas mensais ainda não apropriadas aparecem como estimativa.
-- Balanço acumulado. Ativo = caixa + estoque + mercadorias em trânsito + móveis − depreciação acumulada. PL = capital + resultados acumulados. Ativo = contas a pagar + financiamentos + PL.
-- Fluxo de caixa. Investimento = negativo das aquisições de móveis. Financiamento = aportes e variação do principal de empréstimos. Operacional = variação do caixa − investimento − financiamento.
+- DRE mensal por diferença dos saldos. Lucro bruto = vendas − CMV. Resultado = lucro bruto − folha − aluguel − tributos − depreciação − juros − marketing − treinamento − multas. No mês aberto, despesas mensais ainda não apropriadas aparecem como estimativa.
+- Balanço acumulado. Ativo = caixa + estoque + mercadorias em trânsito + móveis − depreciação acumulada + mídia antecipada. PL = capital + resultados acumulados + repasses líquidos recebidos. Ativo = contas a pagar + fornecedores + financiamentos + PL.
+- Fluxo de caixa. Investimento = negativo das aquisições de móveis. Financiamento = aportes e variação do principal de empréstimos. Operacional = variação do caixa − investimento − financiamento − repasses líquidos de caixa.
 - Balancete e diário permitem conferir os sinais e filtrar uma conta por período.
 
-A loja pode contratar crédito uma vez, com caixa abaixo de R$ 2.000. O mês da contratação tem carência. A partir do fechamento do mês seguinte, vencem seis amortizações de R$ 1.000 e juros de 2% sobre o saldo antes de amortizar. Os juros vão para despesas e contas a pagar. As obrigações são pagas antes do principal. Amortizações atrasadas permanecem em financiamentos, e os juros continuam até a quitação. O crédito não compõe vendas. Compras e vendas são à vista. Antecipações e recebíveis existem apenas nos testes. Sem multas, rescisões, valor residual, apuração fiscal real ou regras de recuperação judicial.
+Cada unidade pode contratar uma linha uma única vez. A emergencial exige caixa abaixo de R$ 2.000. O mês da contratação tem carência. A partir do fechamento do mês seguinte, a linha emergencial vence em seis amortizações de R$ 1.000 e juros de 2% sobre o saldo antes de amortizar. Os juros vão para despesas e contas a pagar. As obrigações são pagas antes do principal. Amortizações atrasadas permanecem em financiamentos, e os juros continuam até a quitação. O crédito não compõe vendas. As linhas de expansão exigem lucro no mês anterior, PL de ao menos R$ 10 mil, caixa a partir de R$ 2 mil e passivo zero. O Paulista empresta R$ 10 mil em dez parcelas SAC a 1,6% a.m. O Aurora oferece o mesmo valor em doze parcelas Price a 1,9% a.m. A prestação Price é P × i / (1 − (1 + i)⁻ⁿ), com principal P, taxa mensal i e n parcelas. Ajustar os centavos no último vencimento. Todas as linhas têm carência no mês da contratação.
+
+## Operações da rede
+
+- A origem debita repasses e credita caixa ou estoque. O destino lança o inverso pelo mesmo valor. Os saldos internos se anulam na soma das unidades. O capital integralizado permanece na matriz. O repasse de mercadorias preserva o valor pelo PEPS ou pela média móvel.
+- Compra da Serra a prazo debita estoque pelo preço líquido. Credita fornecedores até R$ 3.500 por contrato e caixa pelo excedente. No vencimento, debita fornecedores e credita contas a pagar. Se faltar volume, debita multa e credita contas a pagar. A liquidação segue a ordem normal.
+- A contratação da campanha debita despesas antecipadas e credita caixa. Cada hora debita marketing e credita o adiantamento. O treinamento debita despesa e credita caixa na hora. Cada salário é reconhecido uma só vez pela unidade empregadora no fechamento.
 
 ## Caso de referência sem impostos
 

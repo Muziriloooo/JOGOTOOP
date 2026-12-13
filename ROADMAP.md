@@ -3,7 +3,7 @@
 - [x] 0 • Design, arquitetura modular, modelos econômico e contábil, direção visual, mapa de aprendizagem e critérios de aceitação.
 - [x] 1 • Menu, personagem, cidade, câmera, loja, construção, relógio, inventário, compras, vendas, partidas dobradas e persistência. A carreira de teste completou doze fechamentos no navegador.
 - [x] 2 • Primeira loja com dois fornecedores, pedidos em trânsito, previsão de falta, contratação, preços, concorrência, eventos, PEPS, média móvel, demonstrações, tutorial opcional e recuperação por crédito.
-- [ ] 3 • Filiais, contratos, bancos, marketing e negociações.
+- [x] 3 • Expansão inicial em três bairros, gestão e treinamento da equipe, negociação de contratos com a Serra, dois canais de marketing, três bancos, empréstimos SAC e Price, eventos locais e consolidação da rede.
 - [ ] 4 • Produção industrial, galpões, transporte e entregas.
 - [ ] 5 • Carreira, mentores, academia e campanhas.
 - [ ] 6 • Investimentos, aquisições e demonstrações consolidadas.
@@ -14,6 +14,8 @@
 
 ## Próximo ciclo
 
-A fase 3 começa com a expansão para um segundo ponto na cidade. Separar estoque, compras, equipe e caixa por filial. Registrar transferências internas sem duplicar receita e criar um teste de consolidação antes de permitir várias lojas. Preservar as carreiras v1 e v2 como empresas de uma unidade. A linha emergencial atual cobre uma parte do sistema bancário. Negociações, outras linhas, prazos comerciais e marketing continuam pendentes.
+A fase 4 começa com uma pequena fábrica, uma máquina e uma ordem de produção. Antes de liberar a venda do primeiro lote, conferir o consumo de matéria-prima, mão de obra, depreciação e valor do estoque acabado. Preservar o histórico das redes v3. Em seguida, ampliar para centros de distribuição, veículos e manutenção.
+
+A expansão atual cobre uma empresa de varejo. Demissões, benefícios, mais fornecedores negociáveis, renegociação bancária, contas de investimento, campanhas institucionais e consolidação de grupos de empresas continuam fora desta entrega.
 
 O balanceamento atual foi verificado por simulações e testes de interface. A avaliação de dificuldade e diversão por jogadores continua em aberto.

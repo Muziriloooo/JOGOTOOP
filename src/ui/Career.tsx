@@ -1,6 +1,9 @@
 import { useState, useEffect, useReducer, useRef } from 'react'
 import {
   Map,
+  Building2,
+  Handshake,
+  Megaphone,
   Store,
   Truck,
   Landmark,
@@ -29,8 +32,12 @@ import {
 import { World, Portrait } from '../game/World'
 import { run, rent, space, stock, furniture, type Game, type Action } from '../game/engine'
 import { districts, catalog, profiles } from '../systems/economy'
-import { capacity, staff, payroll } from '../systems/employees'
-import { eventAt, pct } from '../systems/events'
+import { staff, payroll } from '../systems/employees'
+import { Network, Team } from './Network'
+import { Marketing, Negotiation } from './Commercial'
+import { activeStore, stores } from '../systems/network'
+import { running, contracted } from '../systems/commercial'
+import { eventAt, pct, localMarket } from '../systems/events'
 import { milestones } from '../systems/progression'
 import { guide } from '../systems/education'
 import { statement } from '../systems/accounting'
@@ -56,7 +63,10 @@ type Props = {
 }
 type Tool = keyof typeof furniture | 'Mover' | ''
 const tools: Tool[] = ['Caixa', 'Prateleira', 'Mover']
-export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, failure }: Props) {
+export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, leave, failure }: Props) {
+  const g = activeStore(root),
+    shops = stores(root),
+    local = localMarket(g)
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [site, select] = useState(0)
   const [city, visit] = useState(g.site < 0)
@@ -64,21 +74,28 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
   const [from, pick] = useState(-1)
   const [speed, rate] = useState(1)
   const [paused, pause] = useState(true)
-  const insolvent =
-    g.creditMonth !== null && g.book.balances.cash === 0 && !stock(g) && !g.shipments.length
+  const insolvent = shops.every(
+    (u) =>
+      u.creditMonth !== null &&
+      u.book.balances.cash === 0 &&
+      !stock(u) &&
+      !u.shipments.length &&
+      !contracted(u)?.deferred,
+  )
   const suspended = paused || !!modal || !!build
   const [expanded, expand] = useState(false)
   const district = districts[site],
     a = g.book.balances,
     ev = eventAt(g.hour)
-  const goals = milestones(g),
+  const empty = shops.find((u) => u !== g && u.open && !stock(u))
+  const goals = milestones(root),
     [task, tip] = guide(g)
   const arrival = nextArrival(g)
   const risk = g.products.findIndex((_, id) => (forecast(g, id)?.shortage ?? 0) > 0)
   const close = () => set('')
   function act(input: Action) {
     try {
-      run(g, input)
+      run(root, input)
     } catch (e) {
       notify(e instanceof Error ? e.message : 'Operação inválida')
       return false
@@ -88,14 +105,20 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     if (input.type === 'hire') notify(staff[input.id].name + ' entrou na equipe!')
     if (input.type === 'order' || (input.type === 'mix' && input.remote))
       notify('Pedido confirmado • ' + reserved(g) + ' unidades em trânsito.')
-    if (input.type === 'borrow') notify('Crédito recebido. Confira os próximos vencimentos.')
+    if (input.type === 'contract') notify('Contrato assinado. Confira o desconto em Estoque.')
+    if (input.type === 'transfer' || input.type === 'ship') notify('Transferência concluída.')
+    if (input.type === 'relocate')
+      notify(staff[input.id].name + ' agora trabalha em ' + districts[input.site].name + '.')
+    if (input.type === 'borrow' || input.type === 'finance')
+      notify('Crédito recebido. Confira os próximos vencimentos.')
     if (input.type === 'buy' || (input.type === 'mix' && !input.remote))
       notify('Mercadorias recebidas • ' + stock(g) + ' unidades na loja')
-    save(id, g).catch(failure)
+    save(id, root).catch(failure)
     return true
   }
   function advance(hours: number) {
     const n = Math.min(hours, 360 - (g.hour % 360))
+    const stocked = shops.filter((u) => u.open && stock(u))
     const before = stock(g),
       received = g.received,
       delayed = g.delayedUnits,
@@ -110,6 +133,9 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     if (g.hour % 360 === 0) {
       pause(true)
       set('Fechamento mensal')
+    } else if (stocked.some((u) => u !== g && !stock(u))) {
+      pause(true)
+      set('Rede')
     } else if (before && !stock(g)) {
       pause(true)
       notify('Estoque esgotado! Compre mais para continuar vendendo.')
@@ -139,7 +165,14 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     return () => window.removeEventListener('keydown', keys)
   }, [modal, build, g.site])
   function inspect(i: number) {
-    if (g.site === i) return visit(false)
+    if (shops.some((u) => u.site === i)) {
+      if (i !== g.site && !act({ type: 'visit', site: i })) return
+      pause(true)
+      close()
+      visit(false)
+      tool('')
+      return
+    }
     select(i)
     set('Ponto comercial')
   }
@@ -173,6 +206,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     }
     if (label === 'Abrir loja') return open()
     if (label === 'Cidade' || label === 'Loja') {
+      close()
       visit(label === 'Cidade')
       tool('')
       return
@@ -182,7 +216,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
   }
   async function manual(exit = false) {
     try {
-      await save(id, g)
+      await save(id, root)
       if (exit) leave()
       else notify('Carreira salva.')
     } catch {
@@ -191,10 +225,13 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
   }
   const actions = [
     { name: city ? 'Loja' : 'Cidade', icon: city ? Store : Map },
+    { name: 'Rede', icon: Building2 },
     { name: 'Construção', icon: Hammer },
     { name: 'Estoque', icon: Boxes },
     { name: 'Entregas', icon: Truck },
     { name: 'Equipe', icon: Users },
+    { name: 'Marketing', icon: Megaphone },
+    { name: 'Negociar', icon: Handshake },
     { name: 'Crédito', icon: Landmark },
     { name: 'Finanças', icon: ChartNoAxesCombined },
     { name: 'Jornal', icon: Newspaper },
@@ -222,7 +259,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
         {g.site >= 0 && (
           <>
             <div>
-              <small>Caixa da empresa</small>
+              <small>{g.expanded ? districts[g.site].name : 'Caixa da empresa'}</small>
               <strong>{money(a.cash)}</strong>
             </div>
             <div>
@@ -263,7 +300,8 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
         )}
         <World
           interact={set}
-          key={String(city)}
+          key={String(city) + g.site}
+          owned={shops.map((u) => u.site)}
           g={g}
           city={city}
           build={build}
@@ -303,6 +341,30 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                 {districts[g.site].name}
               </h4>
               <h2>{g.name}</h2>
+              {city && <p>Selecione uma placa no mapa para visitar sua loja ou montar uma filial.</p>}
+              {g.expanded && (
+                <button className="full" onClick={() => go('Rede')}>
+                  <Building2 />
+                  {g.isBranch ? 'Filial' : 'Matriz'} • {shops.length} lojas
+                </button>
+              )}
+              {empty && (
+                <button className="full risk" onClick={() => go('Rede')}>
+                  Sem estoque • {districts[empty.site].name}
+                </button>
+              )}
+              {running(g) && (
+                <button className="full" onClick={() => go('Marketing')}>
+                  <Megaphone />
+                  Campanha • {running(g)!.end - g.hour}h
+                </button>
+              )}
+              {contracted(g) && (
+                <button className="full" onClick={() => go('Negociar')}>
+                  <Handshake />
+                  Serra • {g.contract!.volume}/{g.contract!.minimum} un.
+                </button>
+              )}
               <button className={'full ' + (g.open ? 'active' : 'primary')} onClick={open}>
                 <Store />
                 {g.open ? 'Fechar loja' : 'Abrir loja'}
@@ -365,6 +427,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
               <button className="news" onClick={() => set('Jornal')}>
                 <Newspaper />
                 {ev[0]}
+                {g.expanded && ' • ' + local[0] + ' ' + pct(local[1])}
               </button>
               <h4>
                 <ShoppingBag />
@@ -434,7 +497,17 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
           key={modal}
           title={modal}
           close={close}
-          wide={['Estoque', 'Finanças', 'Fechamento mensal'].includes(modal)}
+          wide={[
+            'Rede',
+            'Marketing',
+            'Negociar',
+            'Equipe',
+            'Consolidado',
+            'Crédito',
+            'Estoque',
+            'Finanças',
+            'Fechamento mensal',
+          ].includes(modal)}
         >
           {modal === 'Ponto comercial' && (
             <>
@@ -485,11 +558,42 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                     Alugar e abrir empresa <ChevronRight />
                   </button>
                 </form>
+              ) : !g.months.length ? (
+                <p>Conclua o primeiro mês para abrir uma filial.</p>
               ) : (
-                <p>
-                  Você já tem uma loja em {districts[g.site].name}. Esta carreira permite um
-                  estabelecimento.
-                </p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const amount = Math.round(Number(new FormData(e.currentTarget).get('amount')) * 100)
+                    if (act({ type: 'expand', site, amount })) {
+                      visit(false)
+                      tool('')
+                      pause(true)
+                      set('Construção')
+                    }
+                  }}
+                >
+                  <p>
+                    Transfira o capital inicial de {districts[g.site].name}. Você tem {money(a.cash)}. A
+                    filial precisa de móveis, estoque e um atendente. O aluguel do mês será integral.
+                  </p>
+                  <label>
+                    Capital da filial (R$)
+                    <input
+                      type="number"
+                      name="amount"
+                      min={4000}
+                      max={Math.min(1000000, a.cash / 100)}
+                      step=".01"
+                      required
+                      defaultValue={Math.min(6000, a.cash / 100)}
+                    />
+                  </label>
+                  <small>Repasse mínimo de R$ 4.000. O patrimônio da rede permanece igual.</small>
+                  <button className="full primary" disabled={a.cash < 400000}>
+                    Abrir filial
+                  </button>
+                </form>
               )}
             </>
           )}
@@ -529,44 +633,24 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
           {modal === 'Estoque' && <Trade g={g} act={act} tips={tips} />}
           {modal === 'Entregas' && <Deliveries g={g} go={go} />}
           {modal === 'Crédito' && <Credit g={g} act={act} />}
-          {modal === 'Equipe' && (
-            <>
-              <p>
-                Limite de atendimento • {capacity(g.workers)} un./hora
-                <br />
-                Folha mensal • {money(payroll(g.workers))}
-              </p>
-              {staff.map((s, i) => (
-                <div className="card" key={i}>
-                  <div className="row">
-                    <Portrait look={i + 1} />
-                    <div>
-                      <h3>{s.name}</h3>
-                      <small>
-                        +{2 + i} un./hora • {money(s.salary)} / mês
-                      </small>
-                    </div>
-                  </div>
-                  <button
-                    className="full"
-                    disabled={g.workers.includes(i)}
-                    onClick={() => act({ type: 'hire', id: i })}
-                  >
-                    {g.workers.includes(i) ? 'Na equipe' : 'Contratar ' + s.name}
-                  </button>
-                </div>
-              ))}
-              <p>Contrato permanente. O mês é cobrado por inteiro, inclusive na contratação.</p>
-            </>
-          )}
+          {modal === 'Equipe' && <Team root={root} act={act} />}
+          {modal === 'Rede' && <Network root={root} act={act} go={go} inspect={inspect} />}
+          {modal === 'Marketing' && <Marketing g={g} act={act} />}
+          {modal === 'Negociar' && <Negotiation g={g} act={act} />}
           {modal === 'Tempo' && (
             <>
+              {root.expanded &&
+                shops.map((u) => (
+                  <div key={u.site} className="line">
+                    {districts[u.site].name} • {u.open ? 'Aberta' : 'Fechada'} <b>{stock(u)} un.</b>
+                  </div>
+                ))}
               <p>
                 {date(g.hour)} • {g.open ? 'Loja aberta' : 'Loja fechada'}
               </p>
               <p>
-                O avanço para no fim do mês. Sem estoque, você perde vendas e reputação. As despesas
-                vencem mesmo se a loja estiver fechada.
+                O tempo avança em todas as unidades e para no fim do mês. Sem estoque, você perde vendas
+                e reputação. As despesas vencem mesmo se a loja estiver fechada.
               </p>
               {[
                 ...(Number.isFinite(arrival) ? [['Próxima entrega', arrival - g.hour]] : []),
@@ -594,8 +678,14 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
               Novo mês • {ev[0]} • Demanda {pct(ev[1])} • Custos {pct(ev[2])}
             </p>
           )}
-          {['Finanças', 'Fechamento mensal'].includes(modal) && (
-            <Reports g={g} tips={tips} closed={modal === 'Fechamento mensal'} />
+          {['Finanças', 'Consolidado', 'Fechamento mensal'].includes(modal) && (
+            <Reports
+              root={root}
+              consolidated={modal === 'Consolidado' || (modal === 'Fechamento mensal' && root.expanded)}
+              g={g}
+              tips={tips}
+              closed={modal === 'Fechamento mensal'}
+            />
           )}
           {modal === 'Jornal' && (
             <>
@@ -606,6 +696,13 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                 <br />
                 Impacto no atacado • {pct(ev[2])}
               </p>
+              {g.expanded &&
+                shops.map((u) => (
+                  <div key={u.site} className="line">
+                    {districts[u.site].name} • {localMarket(u)[0]}
+                    <b>{pct(localMarket(u)[1])}</b>
+                  </div>
+                ))}
               <h3>Mercado Sol</h3>
               <p>
                 O concorrente revê preços a cada manhã.{' '}
@@ -622,7 +719,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
           {modal === 'Conquistas' && (
             <>
               <p>
-                Minha primeira loja • {goals.filter((x) => x[1]).length} / {goals.length}
+                Minha empresa • {goals.filter((x) => x[1]).length} / {goals.length}
               </p>
               {goals.map(([label, yes]) => (
                 <div key={label} className="line">
@@ -675,7 +772,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                 {g.player.name} • {g.player.age + Math.floor(g.months.length / 12)} anos
               </h4>
               <p>
-                {profiles[g.player.profile]} • Semente {g.player.seed}
+                {profiles[g.player.profile]} • Semente {root.player.seed}
               </p>
               <p>Salvamento automático local a cada ação.</p>
               <div className="row">
@@ -683,7 +780,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                   <Save />
                   Salvar
                 </button>
-                <Export game={g} />
+                <Export game={root} />
               </div>
               <button className="full" onClick={() => set('Configurações')}>
                 <Settings />

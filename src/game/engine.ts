@@ -7,12 +7,28 @@ import {
   deliveredCost,
   type Shipment,
 } from '../systems/logistics'
-import { borrow, repay, accrueInterest } from '../systems/credit'
+import { activeStore, destination, moveFunds, moveGoods, stores } from '../systems/network'
+import { localMarket } from '../systems/events'
+import {
+  supplierLimit,
+  canBuy,
+  contracted,
+  sign,
+  settleContract,
+  recordPurchase,
+  localQuote,
+  running,
+  launch,
+  impressions,
+  type Campaign,
+  type Contract,
+} from '../systems/commercial'
+import { borrow, repay, accrueInterest, type Plan, type schedule } from '../systems/credit'
 import { z } from 'zod'
-import { ledger, post, statement, type Balance } from '../systems/accounting'
+import { blank, ledger, post, statement, type Balance } from '../systems/accounting'
 import { catalog, districts } from '../systems/economy'
 import { count, withdraw, type Lot } from '../systems/inventory'
-import { capacity, payroll, staff } from '../systems/employees'
+import { trainingCost, capacity, payroll, staff } from '../systems/employees'
 import { wholesale, demand } from '../systems/market'
 import { rival } from '../systems/competitors'
 export const profile = z.object({
@@ -25,6 +41,10 @@ export const profile = z.object({
 export const historyLimit = 100000
 export const furniture = { Caixa: 120000, Prateleira: 60000 }
 const item = z.int().min(0).max(2)
+const employee = z
+  .int()
+  .min(0)
+  .max(staff.length - 1)
 export const action = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('lease'),
@@ -43,16 +63,42 @@ export const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('borrow') }),
   z.object({ type: z.literal('mix'), remote: z.boolean(), qty: z.int().min(1).max(300) }),
   z.object({ type: z.literal('price'), id: item, price: z.int().min(1).max(99999) }),
-  z.object({ type: z.literal('hire'), id: z.int().min(0).max(1) }),
+  z.object({ type: z.literal('hire'), id: employee }),
+  z.object({ type: z.literal('visit'), site: item }),
+  z.object({ type: z.literal('expand'), site: item, amount: z.int().min(400000).max(100000000) }),
+  z.object({ type: z.literal('transfer'), site: item, amount: z.int().min(1).max(100000000) }),
+  z.object({ type: z.literal('ship'), site: item, id: item, qty: z.int().min(1).max(5100) }),
+  z.object({ type: z.literal('relocate'), site: item, id: employee }),
+  z.object({ type: z.literal('train'), id: employee }),
+  z.object({ type: z.literal('campaign'), channel: z.int().min(0).max(1), id: item }),
+  z.object({
+    type: z.literal('contract'),
+    minimum: z.int().min(150).max(600),
+    discount: z.int().min(1).max(20),
+    deferred: z.boolean(),
+  }),
+  z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
   z.object({ type: z.literal('advance'), hours: z.int().min(1).max(360) }),
 ])
 export type Action = z.infer<typeof action>
 export type Player = z.infer<typeof profile>
-export function create(player: Player) {
+function initial(player: Player) {
   return {
     player: profile.parse(player),
     personal: 2000000,
+    isBranch: false,
+    expanded: false,
+    activeSite: -1,
+    opened: 0,
+    priced: false,
+    trained: [] as number[],
+    serraUnits: 0,
+    plan: 'emergency' as Plan,
+    amortization: [] as ReturnType<typeof schedule>,
+    contract: null as Contract | null,
+    fulfilled: 0,
+    campaigns: [] as Campaign[],
     site: -1,
     method: 'PEPS' as 'PEPS' | 'Média móvel',
     name: '',
@@ -85,10 +131,11 @@ export function create(player: Player) {
     last: [] as { id: number; qty: number; total: number }[],
   }
 }
-export type Game = ReturnType<typeof create>
+export type Game = ReturnType<typeof initial> & { branches: Game[] }
+export const create = (player: Player): Game => ({ ...initial(player), branches: [] })
 export const stock = (g: Game) => g.products.reduce((s, p) => s + count(p.lots), 0)
 export const space = (g: Game) => g.furniture.filter((f) => f.kind === 'Prateleira').length * 300
-export const quote = (g: Game, id: number) => wholesale(id, g.hour, g.player.seed, g.player.profile)
+export const quote = localQuote
 export const rent = (g: Game, site = g.site) =>
   Math.round(districts[site].rent * (g.player.profile === 0 ? 0.9 : 1))
 export const tax = (revenue: number) => Math.round(revenue * 0.04)
@@ -119,23 +166,26 @@ function tick(g: Game) {
   g.last = []
   if (h % 12 === 0)
     g.products.forEach((p, i) => {
-      p.rival = rival(i, h, seed, p.price, quote(g, i))
+      p.rival = rival(i, h, seed, p.price, wholesale(i, h, seed, g.player.profile))
     })
+  const ad = running(g),
+    leads = impressions(g)
   if (g.open) {
-    let limit = capacity(g.workers)
+    let limit = capacity(g)
     for (let j = 0; j < 3; j++) {
       const id = (j + h) % 3,
         p = g.products[id]
-      const want = demand(
+      const organic = demand(
         seed,
         h,
         id,
-        districts[g.site].traffic,
+        districts[g.site].traffic * localMarket(g)[1],
         g.rep,
         g.player.profile,
         p.price,
         p.rival,
       )
+      const want = organic + (ad?.id === id ? leads : 0)
       recordDemand(g, id, want)
       const qty = Math.min(limit, count(p.lots), want)
       g.missed += want - qty
@@ -146,28 +196,96 @@ function tick(g: Game) {
         name = catalog[id].name + ' × ' + qty
       post(g.book, h, 'Venda • ' + name, 'cash', 'sales', total)
       g.peakCash = Math.max(g.peakCash, g.book.balances.cash)
-      post(g.book, h, g.method + ' • ' + name, 'cost', 'stock', withdraw(p.lots, qty, g.method))
+      const cost = withdraw(p.lots, qty, g.method)
+      post(g.book, h, g.method + ' • ' + name, 'cost', 'stock', cost)
+      if (ad?.id === id && qty > organic) {
+        const converted = qty - organic
+        ad.sold += converted
+        ad.revenue += converted * p.price
+        ad.cost += Math.round((cost * converted) / qty)
+      }
       g.units += qty
       p.sold += qty
       g.last.push({ id, qty, total })
     }
-    pay(g)
   }
+  const expires = g.contract?.end === h + 1
+  settleContract(g)
+  if (g.open || expires) pay(g)
   if (h % 360 === 359) close(g)
   g.hour++
   receive(g)
 }
-export function run(g: Game, input: Action) {
+export function run(root: Game, input: Action) {
+  const g = activeStore(root)
   const a = action.parse(input)
   if (g.site < 0 && a.type !== 'lease') throw Error('Escolha um ponto')
-  if (g.history.length >= historyLimit)
+  if (root.history.length >= historyLimit)
     throw Error('Limite de ações da carreira atingido. Exporte seu histórico.')
   const b = g.book
   switch (a.type) {
+    case 'expand': {
+      if (!g.months.length) throw Error('Conclua o primeiro mês antes de expandir.')
+      if (stores(root).some((s) => s.site === a.site)) throw Error('Já existe uma unidade neste bairro.')
+      const unit = create({ ...root.player, seed: (root.player.seed + 10007 * (a.site + 1)) % 1000000 })
+      unit.site = a.site
+      unit.name = root.name
+      unit.personal = 0
+      unit.method = root.method
+      unit.hour = g.hour
+      unit.opened = g.hour
+      unit.isBranch = true
+      unit.months = Array.from({ length: g.months.length }, () => blank())
+      moveFunds(g, unit, a.amount)
+      root.branches.push(unit)
+      root.activeSite = a.site
+      for (const shop of stores(root)) shop.expanded = true
+      break
+    }
+    case 'visit':
+      destination(root, a.site)
+      root.activeSite = a.site
+      break
+    case 'transfer':
+      moveFunds(g, destination(root, a.site), a.amount)
+      break
+    case 'ship':
+      moveGoods(g, destination(root, a.site), a.id, a.qty)
+      break
+    case 'campaign':
+      launch(g, a.channel, a.id)
+      break
+    case 'contract':
+      sign(g, { discount: a.discount, minimum: a.minimum, deferred: a.deferred })
+      break
+    case 'finance':
+      borrow(g, a.plan)
+      break
+    case 'train': {
+      if (!g.workers.includes(a.id) || g.trained.includes(a.id)) throw Error('Treinamento indisponível.')
+      post(b, g.hour, 'Treinamento • ' + staff[a.id].name, 'training', 'cash', trainingCost)
+      g.trained.push(a.id)
+      break
+    }
+    case 'relocate': {
+      const target = destination(root, a.site)
+      if (!g.workers.includes(a.id) || target.workers.length >= 2)
+        throw Error('Verifique a equipe e as vagas da unidade.')
+      if (g.isBranch && g.open && g.workers.length === 1)
+        throw Error('Feche a filial antes de retirar o último atendente.')
+      g.workers = g.workers.filter((id) => id !== a.id)
+      target.workers.push(a.id)
+      if (g.trained.includes(a.id)) {
+        g.trained = g.trained.filter((id) => id !== a.id)
+        target.trained.push(a.id)
+      }
+      break
+    }
     case 'lease':
       if (g.site >= 0) throw Error('Já existe uma empresa')
       post(b, 0, 'Integralização', 'cash', 'capital', g.personal)
       g.site = a.site
+      root.activeSite = a.site
       g.method = a.method ?? 'PEPS'
       g.name = a.name
       g.personal = 0
@@ -200,14 +318,22 @@ export function run(g: Game, input: Action) {
         throw Error('Sem espaço. As entregas já têm espaço reservado.')
       if (remote && volume > quota(g)) throw Error('Cota diária da cooperativa insuficiente.')
       const total = ids.reduce((sum, id) => sum + (remote ? deliveredCost : quote)(g, id) * a.qty, 0)
-      if (total > b.balances.cash) throw Error('Caixa insuficiente')
+      const deferred = !remote && contracted(g)?.deferred
+      if (!canBuy(g, total, remote))
+        throw Error(
+          deferred ? 'O caixa não cobre a parte acima do limite da Serra.' : 'Caixa insuficiente',
+        )
       for (const id of ids) {
         if (remote) {
           order(g, id, a.qty)
           continue
         }
         const unit = quote(g, id)
-        post(b, g.hour, 'Compra • ' + catalog[id].name + ' × ' + a.qty, 'stock', 'cash', unit * a.qty)
+        const due = deferred ? Math.min(unit * a.qty, supplierLimit + b.balances.suppliers) : 0
+        const reason = 'Compra • ' + catalog[id].name + ' × ' + a.qty
+        if (due) post(b, g.hour, reason, 'stock', 'suppliers', due)
+        if (unit * a.qty > due) post(b, g.hour, reason, 'stock', 'cash', unit * a.qty - due)
+        recordPurchase(g, id, a.qty, unit)
         g.products[id].lots.push({
           qty: a.qty,
           unit,
@@ -219,25 +345,29 @@ export function run(g: Game, input: Action) {
       break
     }
     case 'hire':
-      if (g.workers.includes(a.id)) throw Error('Já contratado')
+      if (stores(root).some((u) => u.workers.includes(a.id))) throw Error('Já contratado')
+      if (g.workers.length >= 2) throw Error('Sem vagas nesta unidade.')
       if (b.balances.cash < staff[a.id].salary) throw Error('Reserve ao menos um salário em caixa')
       g.workers.push(a.id)
       break
     case 'price':
+      g.priced = true
       g.products[a.id].price = a.price
       break
     case 'toggle':
+      if (!g.open && !capacity(g)) throw Error('A filial precisa de um atendente.')
       if (!g.open && (!g.furniture.some((f) => f.kind === 'Caixa') || !stock(g)))
         throw Error('Instale um caixa e abasteça a loja')
       g.open = !g.open
       break
     case 'advance':
       if (g.hour + a.hours > 432000) throw Error('Fim da simulação de 100 anos')
-      for (let i = 0; i < a.hours; i++) tick(g)
+      const units = stores(root)
+      for (let i = 0; i < a.hours; i++) for (const unit of units) tick(unit)
       break
   }
-  const prev = g.history.at(-1)
+  const prev = root.history.at(-1)
   if (a.type === 'advance' && prev?.type === 'advance' && prev.hours + a.hours <= 360)
     prev.hours += a.hours
-  else g.history.push(a)
+  else root.history.push(a)
 }

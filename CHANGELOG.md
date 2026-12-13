@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.3.0 • 13 de dezembro de 2026
+
+- Até três unidades em São Paulo, relógio comum, eventos por bairro, transferências de caixa e estoque, quatro candidatos, treinamento e realocação.
+- Contratos à vista ou a prazo com a Serra, contrapropostas e multas. Panfletos e redes sociais com previsão e resultado por produto.
+- Comparação bancária, empréstimos SAC e Price, relatórios locais e consolidados, cinco conquistas novas e salvamento v3 compatível com históricos v1 e v2.
+- Passaram 37 testes da simulação e 9 testes no Chromium em Linux, além da compilação TypeScript e Vite. A validação inclui o HTML isolado da rede, a visita à filial após recarga e a importação de carreiras. A abertura direta no Windows continua sem teste.
+
 ## 0.2.0 • 13 de dezembro de 2026
 
 - Segundo fornecedor com preço, frete, cota, viagens, reservas, atrasos e animação de recebimento. Um comando de mix valida todos os itens antes de debitar o caixa.

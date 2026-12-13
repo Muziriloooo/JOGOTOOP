@@ -13,6 +13,7 @@ import {
   supplier,
   lead,
 } from '../systems/logistics'
+import { canBuy, contracted, supplierLimit } from '../systems/commercial'
 import { money, date } from './common'
 
 type Props = { g: Game; act: (a: Action) => boolean; tips: boolean }
@@ -22,6 +23,10 @@ function Product({ g, act, id, remote }: Props & { id: number; remote: boolean }
     vale = deliveredCost(g, id)
   const unit = remote ? vale : local
   const [qty, set] = useState(100)
+  const cashPart =
+    !remote && contracted(g)?.deferred
+      ? Math.max(0, qty * unit - supplierLimit - g.book.balances.suppliers)
+      : 0
   const estimate = forecast(g, id)
   const pending = reserved(g, id)
   return (
@@ -96,6 +101,7 @@ function Product({ g, act, id, remote }: Props & { id: number; remote: boolean }
           <button>Aplicar preço</button>
         </form>
       </div>
+      {cashPart > 0 && <small className="risk">Saída imediata • {money(cashPart)}</small>}
       <small>
         Preço atual {money(p.price)} • Custo médio {money(Math.round(average(p.lots)))} • Margem na
         compra {money(p.price - unit)}
@@ -118,6 +124,7 @@ function Product({ g, act, id, remote }: Props & { id: number; remote: boolean }
 export function Trade(props: Props) {
   const { g, act, tips } = props
   const [remote, select] = useState(false)
+  const deal = contracted(g)
   const free = space(g) - stock(g) - reserved(g)
   const amount = Math.min(Math.floor(Math.min(free, remote ? quota(g) : Infinity) / catalog.length), 300)
   const total = catalog.reduce((s, _, i) => s + (remote ? deliveredCost : quote)(g, i) * amount, 0)
@@ -141,10 +148,22 @@ export function Trade(props: Props) {
           <Truck />
           <div>
             {supplier}
-            <small>2 a 3 dias • menor custo</small>
+            <small>2 a 3 dias • com frete</small>
           </div>
         </button>
       </div>
+      {!remote && deal && (
+        <p>
+          Serra • {deal.discount}% de desconto aplicado • {deal.volume}/{deal.minimum} un.{' '}
+          {deal.deferred
+            ? ' • Limite restante ' +
+              money(supplierLimit + g.book.balances.suppliers) +
+              ' até ' +
+              date(deal.end) +
+              '. A diferença é paga à vista.'
+            : ' • À vista'}
+        </p>
+      )}
       {remote && (
         <p>
           Pagamento à vista • Frete de {money(freight)}/un. incluído • Cota de hoje disponível para{' '}
@@ -163,7 +182,7 @@ export function Trade(props: Props) {
           onClick={() => {
             act({ type: 'mix', remote, qty: amount })
           }}
-          disabled={g.book.balances.cash < total}
+          disabled={!canBuy(g, total, remote)}
         >
           {remote ? 'Pedir mix' : 'Comprar mix'} • {amount} de cada por {money(total)}
         </button>
@@ -174,9 +193,15 @@ export function Trade(props: Props) {
             : 'Cota de entrega insuficiente para o mix.'}
         </p>
       )}
+      {!remote && deal?.deferred && total > supplierLimit + g.book.balances.suppliers && (
+        <small className="risk">
+          Mix • {money(total - supplierLimit - g.book.balances.suppliers)} à vista
+        </small>
+      )}
       {remote && amount > 0 && (
         <small>
-          Economia no mix • <strong>{money(savings)}</strong> em relação à entrega imediata.
+          {savings < 0 ? 'Custo adicional' : 'Economia'} no mix •{' '}
+          <strong>{money(Math.abs(savings))}</strong> em relação à entrega imediata.
         </small>
       )}
       {g.shipments.length > 0 && (
@@ -198,7 +223,7 @@ export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) 
     if (!groups.has(r.ordered)) groups.set(r.ordered, [])
     groups.get(r.ordered)!.push(r)
   }
-  const all = stock(g) + g.units + reserved(g)
+  const all = booked + g.serraUnits
   return (
     <>
       <h4>

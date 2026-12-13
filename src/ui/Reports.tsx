@@ -5,13 +5,31 @@ import { scheduled, interestOn } from '../systems/credit'
 import { lesson } from '../systems/education'
 import { payroll } from '../systems/employees'
 import { money, month, date } from './common'
-export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: boolean }) {
+import { networkBalance, stores } from '../systems/network'
+import { districts } from '../systems/economy'
+export function Reports({
+  root,
+  g: current,
+  consolidated,
+  tips,
+  closed,
+}: {
+  root: Game
+  consolidated: boolean
+  g: Game
+  tips: boolean
+  closed: boolean
+}) {
+  const [site, select] = useState(consolidated ? -1 : current.site)
+  const shops = stores(root),
+    all = site === -1,
+    g = shops.find((u) => u.site === site) ?? root
   const [m, period] = useState(g.months.length - (closed ? 1 : 0))
   const [tab, set] = useState('DRE')
   const [account, filter] = useState('')
   const [limit, more] = useState(30)
-  const a = g.months[m] ?? g.book.balances,
-    start = g.months[m - 1] ?? blank(),
+  const a = all ? networkBalance(root, m) : (g.months[m] ?? g.book.balances),
+    start = all ? networkBalance(root, m - 1) : (g.months[m - 1] ?? blank()),
     s = statement(a, start)
   const rows: Record<string, [string, number][]> = {
     DRE: [
@@ -23,18 +41,25 @@ export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: b
       ['Tributos', -s.tax],
       ['Depreciação', -s.wear],
       ['Juros', -s.interest],
+      ['Marketing', -s.marketing],
+      ['Treinamento', -s.training],
+      ['Multas de contrato', -s.penalties],
       ['Resultado líquido', s.net],
     ],
     Balanço: [
       ['Caixa', a.cash],
       ['Estoque', a.stock],
       ['Mercadorias em trânsito', a.transit],
+      ['Campanhas antecipadas', a.advance],
       ['Móveis', a.fixed],
       ['Depreciação acumulada', a.loss],
       ['Ativo total', s.assets],
-      ['Obrigações pendentes', s.liabilities],
+      ['Contas a pagar', -a.due],
+      ['Fornecedores', -a.suppliers],
       ['Financiamentos', -a.loan],
+      ['Passivo total', s.liabilities],
       ['Capital social', -a.capital],
+      ['Repasses internos líquidos', -a.internalCash - a.internalStock],
       ['Lucros acumulados', s.retained],
       ['Patrimônio líquido', s.equity],
       ['Passivo + PL', s.equity + s.liabilities],
@@ -44,6 +69,7 @@ export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: b
       ['Operacional', s.operating],
       ['Investimentos', s.investing],
       ['Financiamento e aportes', s.financing],
+      ['Transferências internas', s.transfers],
       ['Variação', s.change],
       ['Saldo final', a.cash],
     ],
@@ -51,7 +77,14 @@ export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: b
   }
   const entries =
     tab === 'Diário'
-      ? g.book.journal
+      ? (all
+          ? shops
+              .flatMap((u) =>
+                u.book.journal.map((e) => ({ ...e, reason: districts[u.site].name + ' • ' + e.reason })),
+              )
+              .sort((a, b) => a.hour - b.hour)
+          : g.book.journal
+        )
           .filter(
             (e) =>
               Math.floor(e.hour / 360) === m &&
@@ -61,9 +94,30 @@ export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: b
       : []
   return (
     <>
+      {root.expanded && (
+        <label>
+          Visão financeira
+          <select
+            value={site}
+            onChange={(e) => {
+              const n = +e.target.value
+              select(n)
+              const u = shops.find((u) => u.site === n)
+              if (u) period(Math.max(m, Math.floor(u.opened / 360)))
+            }}
+          >
+            <option value={-1}>Rede consolidada</option>
+            {shops.map((u) => (
+              <option key={u.site} value={u.site}>
+                {districts[u.site].name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <select aria-label="Período" value={m} onChange={(e) => period(+e.target.value)}>
         {[...g.months, a].map((_, i) => (
-          <option key={i} value={i}>
+          <option key={i} value={i} disabled={!all && i < Math.floor(g.opened / 360)}>
             {month(i)} • {i === g.months.length ? 'em curso' : 'encerrado'}
           </option>
         ))}
@@ -142,12 +196,21 @@ export function Reports({ g, tips, closed }: { g: Game; tips: boolean; closed: b
           {m === g.months.length ? (
             <p>
               Estimativa para o fechamento do mês •{' '}
-              {money(rent(g) + payroll(g.workers) + tax(s.revenue))} em folha, aluguel e imposto. A
-              depreciação também entra no resultado ao fechar.
-              {g.creditMonth !== null && m > g.creditMonth && a.loan < 0 && (
+              {money(
+                (all ? shops : [g]).reduce(
+                  (sum, u) =>
+                    sum +
+                    rent(u) +
+                    payroll(u.workers) +
+                    tax(statement(u.book.balances, u.months.at(-1)).revenue),
+                  0,
+                ),
+              )}{' '}
+              em folha, aluguel e imposto. A depreciação também entra no resultado ao fechar.
+              {!all && g.creditMonth !== null && m > g.creditMonth && a.loan < 0 && (
                 <>
                   {' '}
-                  Somam-se juros estimados de {money(interestOn(-a.loan))} e amortização de{' '}
+                  Somam-se juros estimados de {money(interestOn(-a.loan, g.plan))} e amortização de{' '}
                   {money(scheduled(g))}. Só os juros reduzem o lucro.
                 </>
               )}
