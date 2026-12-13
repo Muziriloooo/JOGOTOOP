@@ -120,7 +120,7 @@ export function Menu({ list, enter, modal, set, sound, toggle, error }: Props) {
           ))}
         </nav>
       </div>
-      <small className="version">v0.3.0</small>
+      <small className="version">v0.4.0</small>
       <button className="speaker" aria-label={sound ? 'Desativar som' : 'Ativar som'} onClick={toggle}>
         {sound ? <Volume2 /> : <VolumeX />}
       </button>

@@ -1,10 +1,10 @@
-# Formato de carreira v3
+# Formato de carreira v4
 
 IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
 
 | Campo JSON | Conteúdo |
 |---|---|
-| version | 3 na gravação, 1, 2 ou 3 na leitura |
+| version | 4 na gravação, 1, 2, 3 ou 4 na leitura |
 | player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
 | history | Comandos válidos em ordem de execução |
 | date | Milissegundos desde a época Unix |
@@ -16,7 +16,7 @@ O histórico agrupa avanços consecutivos até 360 horas. A carreira suporta 100
 
 ## Compatibilidade
 
-O contrato inicial sem campo method é interpretado como PEPS. Os arquivos v1 passam pela verificação original antes da reprodução. O motor recria as contas novas com saldo inicial zero e acumula a série de procura. Os comandos order, mix e borrow valem a partir da v2. A v3 acrescenta expand, visit, transfer, ship, train, relocate, campaign, contract e finance, além de mais dois candidatos. A matriz guarda o histórico único. O comando visit define de onde saem os repasses e qual salão volta a aparecer ao carregar. Uma carreira anterior entra com uma única loja e mantém o mercado original até a primeira expansão. A próxima gravação usa a v3. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v3. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+O contrato inicial sem campo method é interpretado como PEPS. Os arquivos v1 passam pela verificação original antes da reprodução. O motor recria as contas novas com saldo inicial zero e acumula a série de procura. Os comandos order, mix e borrow valem a partir da v2. A v3 acrescenta expand, visit, transfer, ship, train, relocate, campaign, contract e finance, além de mais dois candidatos. A matriz guarda o histórico único. O comando visit define de onde saem os repasses e qual salão volta a aparecer ao carregar. Uma carreira v1 ou v2 entra com uma única loja e mantém o mercado original até a primeira expansão. A v4 aceita plant, supply, produce, warehouse, van, service e dispatch. Arquivos v1 a v3 começam sem instalação industrial e preservam as lojas existentes. Os testes comparam os saldos da matriz e da filial de Mercado-Ipe.json com os observados na versão 0.3.0. A reprodução de Fabrica-Ipe.json reconstrói uma ordem e uma entrega simultâneas. A próxima gravação usa a v4. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. Os jogos antigos não leem a v4. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
 
 ## Backup
 

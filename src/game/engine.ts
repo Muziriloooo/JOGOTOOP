@@ -1,4 +1,14 @@
 import {
+  industrialActions,
+  industrial,
+  industrialRent,
+  processPlant,
+  receiveCargo,
+  expansionCost,
+  type Cargo,
+  type Plant,
+} from '../systems/industry'
+import {
   order,
   receive,
   recordDemand,
@@ -79,6 +89,7 @@ export const action = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('finance'), plan: z.enum(['sac', 'price']) }),
   z.object({ type: z.literal('toggle') }),
+  ...industrialActions,
   z.object({ type: z.literal('advance'), hours: z.int().min(1).max(360) }),
 ])
 export type Action = z.infer<typeof action>
@@ -87,6 +98,8 @@ function initial(player: Player) {
   return {
     player: profile.parse(player),
     personal: 2000000,
+    plant: null as Plant | null,
+    cargo: null as Cargo | null,
     isBranch: false,
     expanded: false,
     activeSite: -1,
@@ -152,6 +165,9 @@ function close(g: Game) {
     if (v) post(b, g.hour, name, account, 'due', v)
   }
   expense('rent', 'Aluguel do mês', rent(g))
+  expense('rent', 'Galpão industrial', industrialRent(g))
+  if (g.plant && g.plant.expandedAt >= 0 && m - g.plant.expandedAt < 24)
+    post(b, g.hour, 'Uso das estantes do CD', 'wear', 'loss', expansionCost / 24)
   expense('pay', 'Folha do mês', payroll(g.workers))
   expense('tax', 'Imposto simulado', tax(statement(b.balances, g.months[m - 1]).revenue))
   const wear = g.furniture.reduce((sum, f) => sum + (m - f.month < 24 ? furniture[f.kind] / 24 : 0), 0)
@@ -363,8 +379,16 @@ export function run(root: Game, input: Action) {
     case 'advance':
       if (g.hour + a.hours > 432000) throw Error('Fim da simulação de 100 anos')
       const units = stores(root)
-      for (let i = 0; i < a.hours; i++) for (const unit of units) tick(unit)
+      for (let i = 0; i < a.hours; i++) {
+        for (const unit of units) tick(unit)
+        if (root.plant) {
+          processPlant(root)
+          for (const unit of units) receiveCargo(root, unit)
+        }
+      }
       break
+    default:
+      industrial(root, a)
   }
   const prev = root.history.at(-1)
   if (a.type === 'advance' && prev?.type === 'advance' && prev.hours + a.hours <= 360)

@@ -4,9 +4,11 @@ Construa empresas. Domine mercados. Transforme conhecimento em poder econômico.
 
 Jogo de estratégia em português para navegador desktop. A primeira carreira começa em São Paulo com R$ 20 mil. Sua meta é manter uma loja aberta por um ano, fechar um mês com lucro e formar uma reserva. É possível continuar depois de dezembro.
 
-## Versão 0.3.0
+## Versão 0.4.0
 
 O arquivo portátil é gerado por `npm run portable` em `dist/Business-Empire.html`. Para continuar uma carreira anterior, exporte o JSON no jogo antigo e importe uma cópia no novo.
+
+Para experimentar a fase 4, abra **Carregar jogo → Importar carreira** e selecione [Fabrica-Ipe.json](examples/Fabrica-Ipe.json). Abra **Fábrica** e avance até a entrega de café, a volta do veículo e a conclusão do mel. Entre em **Distribuição** para enviar outro lote.
 
 Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Importar carreira** e selecione [Mercado-Ipe.json](examples/Mercado-Ipe.json). A partida abre na Vila das Flores com uma campanha de café em curso. Visite o Centro pela tela Rede para consultar a negociação da matriz.
 
@@ -23,7 +25,15 @@ Salve o HTML no computador e abra o arquivo no navegador. Se já tiver uma carre
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as quinze conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as vinte conquistas.
+
+## Produção e distribuição
+
+1. Em **Fábrica**, escolha o bairro do galpão e instale uma linha compacta ou dupla. A matriz paga máquina, aluguel, insumos e transporte, mesmo quando você está visitando uma filial.
+2. Em **Compras**, selecione o produto e compare a Central, com entrega imediata, e a Origem, com prazo e risco de atraso. Cada porção serve para uma unidade antes das perdas.
+3. Em **Produção**, confira o custo previsto e inicie a ordem. Avance pelo próximo evento ou feche a janela e retome o relógio. As vendas continuam nas lojas abertas. Ao concluir, o lote fica no centro de distribuição (CD).
+4. Em **Distribuição**, combine mercadorias em uma carga e escolha a loja. Compare o custo com o da Serra. Uma transportadora atende sem investimento inicial. Para usar frota própria, compre o utilitário em **Oficina**. Acompanhe o trajeto no mapa e a chegada em **Entregas**.
+5. Em **Oficina**, acompanhe o desgaste e programe a manutenção. Uma falha interrompe o lote até o conserto. Confira no balanço os valores em insumos, produção em elaboração, estoque acabado e mercadorias em trânsito.
 
 ## Expansão empresarial
 
@@ -41,7 +51,7 @@ Salve o HTML no computador e abra o arquivo no navegador. Se já tiver uma carre
 - **Crédito** oferece uma linha emergencial de R$ 6.000 por unidade sem empréstimo anterior se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
 - **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
 
-Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões 0.1.0 e 0.2.0 não leem os novos arquivos.
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois as versões 0.1.0, 0.2.0 e 0.3.0 não leem os novos arquivos.
 
 ## Controles
 
@@ -86,7 +96,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores e um concorrente simulado. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, produção, academia ou multijogador.
+Até três lojas, três mercadorias, quatro atendentes possíveis, dois fornecedores de varejo, dois de insumos e um concorrente simulado. A rede tem uma fábrica com uma linha, um CD no mesmo galpão e até um utilitário. A fábrica processa uma ordem por vez. A negociação comercial se limita à Serra e há dois canais de divulgação. Cada unidade pode contratar apenas um empréstimo na carreira. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, academia ou multijogador.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 

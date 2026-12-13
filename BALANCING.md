@@ -27,3 +27,9 @@ O banco externo empresta uma única vez por carreira. Em dia, são seis pagament
 A filial começa sem móveis ou equipe. Com R$ 4.000, caixa e prateleira consomem R$ 1.800 e sobram R$ 2.200. Contrate antes de abastecer para cumprir a exigência de um salário em caixa ou transfira uma pessoa. Reservar mais capital permite montar um estoque maior e cobrir o aluguel integral.
 
 Os testes exercitam os três bairros, os dois métodos de estoque, a cobrança integral das parcelas, as multas e a veiculação com portas fechadas. A contratação de uma única linha por unidade limita o endividamento bancário. O alcance e as taxas dos canais são parâmetros de jogo. A diversão e a dificuldade da expansão ainda precisam de avaliação com jogadores.
+
+## Produção e distribuição
+
+O custo por unidade no painel de produção contempla a perda normal e o uso da máquina. A comparação de distribuição considera os lotes selecionados, a viagem e a depreciação do utilitário. Para decidir se compensa instalar a linha, compare também a economia mensal com o aluguel do galpão, as revisões e o dinheiro imobilizado.
+
+A partida Fábrica Ipê combina duas lojas, um lote de café pronto, uma carga parcial e uma ordem de mel em elaboração. A bateria de testes verifica compras com atraso, lotes que atravessam o fechamento, PEPS em cargas com duas ordens, média móvel, revisão durante a produção, interrupção por desgaste, reserva concorrente da Vale e do CD, rota de volta e venda na loja. O equilíbrio de longo prazo entre rotas e modelos de máquina continua sujeito a testes com jogadores.

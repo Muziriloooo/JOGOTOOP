@@ -1,0 +1,95 @@
+[
+  {
+    "site": 1,
+    "hour": 384,
+    "units": 543,
+    "book": {
+      "balances": {
+        "cash": 932997,
+        "stock": 712475,
+        "transit": 0,
+        "fixed": 240000,
+        "loss": -10000,
+        "due": 0,
+        "capital": -2000000,
+        "internalCash": 950000,
+        "internalStock": 0,
+        "marketing": 0,
+        "training": 0,
+        "penalties": 0,
+        "suppliers": -350000,
+        "sales": -2161250,
+        "cost": 1284090,
+        "rent": 148500,
+        "pay": 160000,
+        "tax": 83188,
+        "wear": 10000,
+        "loan": 0,
+        "interest": 0,
+        "receivable": 0,
+        "advance": 0
+      }
+    },
+    "campaigns": [],
+    "contract": {
+      "discount": 5,
+      "minimum": 300,
+      "deferred": true,
+      "end": 720,
+      "volume": 330,
+      "saved": 39710,
+      "penalty": 0
+    },
+    "workers": [
+      0
+    ]
+  },
+  {
+    "site": 0,
+    "hour": 384,
+    "units": 33,
+    "book": {
+      "balances": {
+        "cash": 216225,
+        "stock": 477784,
+        "transit": 0,
+        "fixed": 240000,
+        "loss": 0,
+        "due": 0,
+        "capital": 0,
+        "internalCash": -950000,
+        "internalStock": 0,
+        "marketing": 4800,
+        "training": 45000,
+        "penalties": 0,
+        "suppliers": 0,
+        "sales": -116050,
+        "cost": 70241,
+        "rent": 0,
+        "pay": 0,
+        "tax": 0,
+        "wear": 0,
+        "loan": 0,
+        "interest": 0,
+        "receivable": 0,
+        "advance": 12000
+      }
+    },
+    "campaigns": [
+      {
+        "channel": 0,
+        "id": 0,
+        "end": 444,
+        "revenue": 43800,
+        "cost": 26124,
+        "sold": 12,
+        "leads": 12,
+        "spent": 4800
+      }
+    ],
+    "contract": null,
+    "workers": [
+      2
+    ]
+  }
+]

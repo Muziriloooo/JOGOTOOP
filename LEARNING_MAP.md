@@ -32,3 +32,12 @@
 | Margem de campanha | R$ 300 após mercadoria e imposto menos R$ 168 de mídia deixam R$ 132 | Repita o teste nos dois canais | Vendas atribuídas por unidade |
 | Capacidade | Treinar Ana aumenta sua capacidade de duas para três unidades por hora | Realocar após o curso e verificar as duas lojas | Sem escalas |
 | Price | R$ 10 mil em 12 meses a 1,9% geram R$ 1.277,58 de juros em dia | Compare com os R$ 880 do Paulista | Prazo e taxa também diferem |
+
+## Produção e logística
+
+| Conceito | Exemplo | Experimento | Limite |
+|---|---|---|---|
+| Custeio por ordem | R$ 1.177 divididos por 98 frascos de mel resultam em cerca de R$ 12,01 por unidade | Confira a segunda ordem da Fábrica Ipê e depois o CD | Aluguel é despesa do mês |
+| Gargalo | A compacta leva 12 horas para processar 120 porções de mel sem retrabalho, a dupla leva 7 | Compare a economia de horas com o investimento adicional | Uma linha por rede |
+| Carga consolidada | 30 cafés e 98 méis excedem a capacidade da van em 8 itens | Compare duas viagens com uma transportadora | Uma loja por viagem |
+| Manutenção preventiva | R$ 160 e seis horas contra R$ 480 e 24 horas após falha | Verifique a oficina antes de cada ordem | Desgaste por volume |

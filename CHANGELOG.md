@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.4.0 • 13 de dezembro de 2026
+
+- Fábrica com linha compacta ou dupla, cenário animado, galpão em três bairros e processamento de café, mel e azeite. Compras de insumos com dois fornecedores, perdas, retrabalho e manutenção.
+- CD ampliável, viagens com carga mista, escolha entre transportadora e utilitário, frete, retorno, ocupação de doca e reserva de espaço nas lojas.
+- Custos por ordem, estoques industriais, entregas e despesas nos relatórios. Cinco novas conquistas e partida Fabrica-Ipe.json. Leitura v1 a v4 e gravação v4.
+- Passaram 49 testes de simulação, compilação TypeScript e Vite e 11 testes no Chromium em Linux. A partida industrial foi importada no HTML portátil com acesso externo bloqueado. A abertura direta no Windows não foi testada.
+
 ## 0.3.0 • 13 de dezembro de 2026
 
 - Até três unidades em São Paulo, relógio comum, eventos por bairro, transferências de caixa e estoque, quatro candidatos, treinamento e realocação.

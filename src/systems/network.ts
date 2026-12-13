@@ -1,7 +1,7 @@
 import type { Game } from '../game/engine'
 import { blank, post, type Account } from './accounting'
 import { districts, catalog } from './economy'
-import { count, withdraw, type Lot } from './inventory'
+import { count, takeLots } from './inventory'
 import { reserved } from './logistics'
 
 export const stores = (root: Game) => [root, ...root.branches]
@@ -33,24 +33,13 @@ export function moveGoods(from: Game, to: Game, id: number, qty: number) {
   if (qty > available(to)) throw Error('Espaço insuficiente no destino.')
   const lots = from.products[id].lots
   if (count(lots) < qty) throw Error('Estoque insuficiente na origem.')
-  const moved: Lot[] = []
-  const supplier = 'Transferência • ' + districts[from.site].name
-  if (from.method === 'PEPS') {
-    let left = qty
-    for (const lot of lots) {
-      const n = Math.min(lot.qty, left)
-      moved.push({ ...lot, supplier, hour: from.hour, qty: n })
-      left -= n
-      if (!left) break
-    }
-  }
-  const total = withdraw(lots, qty, from.method)
-  if (from.method === 'Média móvel') {
-    const unit = Math.floor(total / qty),
-      extra = total % qty
-    if (extra) moved.push({ qty: extra, unit: unit + 1, purchase: unit + 1, hour: from.hour, supplier })
-    moved.push({ qty: qty - extra, unit, purchase: unit, hour: from.hour, supplier })
-  }
+  const { total, moved } = takeLots(
+    lots,
+    qty,
+    from.method,
+    from.hour,
+    'Transferência • ' + districts[from.site].name,
+  )
   to.products[id].lots.push(...moved)
   const label =
     catalog[id].name + ' × ' + qty + ' • ' + districts[from.site].name + ' → ' + districts[to.site].name

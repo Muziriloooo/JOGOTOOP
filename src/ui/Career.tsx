@@ -1,5 +1,8 @@
+import { Industry } from './Industry'
+import { nextIndustrial, serviceInfo } from '../systems/industry'
 import { useState, useEffect, useReducer, useRef } from 'react'
 import {
+  Factory,
   Map,
   Building2,
   Handshake,
@@ -74,14 +77,17 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   const [from, pick] = useState(-1)
   const [speed, rate] = useState(1)
   const [paused, pause] = useState(true)
-  const insolvent = shops.every(
-    (u) =>
-      u.creditMonth !== null &&
-      u.book.balances.cash === 0 &&
-      !stock(u) &&
-      !u.shipments.length &&
-      !contracted(u)?.deferred,
-  )
+  const insolvent =
+    !root.plant &&
+    shops.every(
+      (u) =>
+        u.creditMonth !== null &&
+        u.book.balances.cash === 0 &&
+        !stock(u) &&
+        !u.shipments.length &&
+        !u.cargo &&
+        !contracted(u)?.deferred,
+    )
   const suspended = paused || !!modal || !!build
   const [expanded, expand] = useState(false)
   const district = districts[site],
@@ -119,6 +125,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
   function advance(hours: number) {
     const n = Math.min(hours, 360 - (g.hour % 360))
     const stocked = shops.filter((u) => u.open && stock(u))
+    const previousLot = root.plant?.last,
+      previousCargo = g.cargo
     const before = stock(g),
       received = g.received,
       delayed = g.delayedUnits,
@@ -128,11 +136,17 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
       return
     }
     if (sound && sold < g.units) tone(850)
-    if (g.received > received) notify('Entrega recebida • ' + (g.received - received) + ' unidades.')
+    if (previousCargo && !g.cargo && modal !== 'Fábrica') notify('Entrega da fábrica recebida.')
+    else if (modal !== 'Fábrica' && root.plant?.last !== previousLot)
+      notify('Lote concluído. Abra Fábrica para despachar.')
+    else if (g.received > received)
+      notify('Entrega recebida • ' + (g.received - received) + ' unidades.')
     else if (g.delayedUnits > delayed) notify('A cooperativa atrasou um dia. Confira Entregas.')
     if (g.hour % 360 === 0) {
       pause(true)
       set('Fechamento mensal')
+    } else if (modal === 'Fábrica') {
+      pause(true)
     } else if (stocked.some((u) => u !== g && !stock(u))) {
       pause(true)
       set('Rede')
@@ -229,6 +243,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
     { name: 'Construção', icon: Hammer },
     { name: 'Estoque', icon: Boxes },
     { name: 'Entregas', icon: Truck },
+    { name: 'Fábrica', icon: Factory },
     { name: 'Equipe', icon: Users },
     { name: 'Marketing', icon: Megaphone },
     { name: 'Negociar', icon: Handshake },
@@ -299,6 +314,8 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           </nav>
         )}
         <World
+          root={root}
+          factory={() => go('Fábrica')}
           interact={set}
           key={String(city) + g.site}
           owned={shops.map((u) => u.site)}
@@ -376,7 +393,17 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
                   {stock(g)} / {space(g)}
                 </b>
               </button>
-              {g.shipments.length > 0 && (
+              {root.plant && (
+                <button className="full" onClick={() => go('Fábrica')}>
+                  <Factory />
+                  {serviceInfo(root.plant, false).broken
+                    ? 'Linha parada • Revisar'
+                    : root.plant.job
+                      ? 'Produção • ' + root.plant.job.elapsed + '/' + root.plant.job.hours + 'h'
+                      : 'Centro de distribuição'}
+                </button>
+              )}
+              {reserved(g) > 0 && (
                 <button className="full" onClick={() => go('Entregas')}>
                   <Truck />
                   {reserved(g)} em trânsito • {arrival - g.hour}h até a próxima
@@ -498,6 +525,7 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
           title={modal}
           close={close}
           wide={[
+            'Fábrica',
             'Rede',
             'Marketing',
             'Negociar',
@@ -629,6 +657,17 @@ export function Career({ g: root, id, modal, set, sound, tips, reduce, notify, l
               {tips && <small>Móveis são ativos. A depreciação distribui o custo por 24 meses.</small>}
               <p>Caixa disponível • {money(a.cash)}</p>
             </>
+          )}
+          {modal === 'Fábrica' && (
+            <Industry
+              root={root}
+              act={act}
+              reduce={reduce}
+              step={() => {
+                pause(true)
+                advance(nextIndustrial(root) - root.hour)
+              }}
+            />
           )}
           {modal === 'Estoque' && <Trade g={g} act={act} tips={tips} />}
           {modal === 'Entregas' && <Deliveries g={g} go={go} />}

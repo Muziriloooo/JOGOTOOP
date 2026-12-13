@@ -1,3 +1,4 @@
+import { industrialRent } from '../systems/industry'
 import { useState } from 'react'
 import { type Game, rent, tax } from '../game/engine'
 import { blank, accounts, statement, type Account } from '../systems/accounting'
@@ -44,6 +45,8 @@ export function Reports({
       ['Marketing', -s.marketing],
       ['Treinamento', -s.training],
       ['Multas de contrato', -s.penalties],
+      ['Manutenção', -s.maintenance],
+      ['Distribuição', -s.freight],
       ['Resultado líquido', s.net],
     ],
     Balanço: [
@@ -51,7 +54,12 @@ export function Reports({
       ['Estoque', a.stock],
       ['Mercadorias em trânsito', a.transit],
       ['Campanhas antecipadas', a.advance],
-      ['Móveis', a.fixed],
+      ['Matéria-prima', a.raw],
+      ['Insumos em trânsito', a.inbound],
+      ['Produção em elaboração', a.wip],
+      ['Produtos acabados no CD', a.finished],
+      ['Máquinas e veículos', a.equipment],
+      ['Móveis e estantes', a.fixed],
       ['Depreciação acumulada', a.loss],
       ['Ativo total', s.assets],
       ['Contas a pagar', -a.due],
@@ -201,6 +209,7 @@ export function Reports({
                   (sum, u) =>
                     sum +
                     rent(u) +
+                    industrialRent(u) +
                     payroll(u.workers) +
                     tax(statement(u.book.balances, u.months.at(-1)).revenue),
                   0,

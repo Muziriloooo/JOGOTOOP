@@ -25,5 +25,10 @@ export function milestones(g: Game) {
         ),
       ),
     ],
+    ['Primeira fábrica', !!g.plant],
+    ['Primeiro lote', !!g.plant?.produced],
+    ['Da fábrica à loja', !!g.plant?.deliveries],
+    ['Mil itens fabricados', (g.plant?.produced ?? 0) >= 1000],
+    ['Frota própria', !!g.plant?.km],
   ] as const
 }

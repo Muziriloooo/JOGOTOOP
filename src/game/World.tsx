@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Store, Plus, Minus, LocateFixed } from 'lucide-react'
+import { Factory, Store, Plus, Minus, LocateFixed } from 'lucide-react'
 import { running } from '../systems/commercial'
 import { catalog, districts } from '../systems/economy'
 import { fixture, point, delivery } from './fixtures'
@@ -11,7 +11,7 @@ function rect(c: C, x: number, y: number, w: number, h: number, color: string) {
   c.fillRect(Math.round(x), Math.round(y), w, h)
 }
 const shirts = ['#fdfcf0', '#0cba99', '#ffb62f', '#629fed', '#f16b5c', '#9b77d4']
-function person(c: C, x: number, y: number, look: number, step = 0, scale = 2) {
+export function person(c: C, x: number, y: number, look: number, step = 0, scale = 2) {
   const skin = ['#edaa72', '#9f5b40', '#ffcc99', '#c67a4c'][look % 4],
     hair = ['#432923', '#291d2b', '#a35027', '#271f35'][look % 4]
   c.save()
@@ -70,6 +70,8 @@ function car(c: C, x: number, y: number, color: string) {
   for (const offset of [-11, 9]) rect(c, x + offset, y + 5, 6, 4, '#17202c')
 }
 type Props = {
+  root: Game
+  factory: () => void
   interact: (kind: 'Finanças' | 'Estoque') => void
   reduce: boolean
   g: Game
@@ -83,6 +85,8 @@ type Props = {
   modal: string
 }
 export function World({
+  root,
+  factory,
   owned,
   interact,
   reduce,
@@ -135,10 +139,36 @@ export function World({
       if (!reduce && !latest.current.modal) clock += dt
       const c = ref.current!.getContext('2d')!
       c.clearRect(0, 0, 720, 480)
+      if (tick !== g.hour) {
+        phase = 0
+        tick = g.hour
+      }
+      if (!latest.current.paused) phase = Math.min(1, phase + (dt * latest.current.speed) / 2000)
       if (city) {
         for (let i = 0; i < 4; i++) {
           const x = ((clock * 0.035 + 210 * i) % 850) - 60
           car(c, i % 2 ? 720 - x : x, i % 2 ? 227 : 244, ['#eaac22', '#db4737', '#3c84ba', '#dddedd'][i])
+        }
+        for (const u of [root, ...root.branches]) {
+          const trip = u.cargo
+          if (!trip) continue
+          const start = districts[trip.from].x * 7.2,
+            end = districts[u.site].x * 7.2
+          const p = (g.hour - trip.start + (reduce ? 0 : phase)) / (trip.due - trip.start)
+          const x = start + (end - start) * p + (start === end ? Math.sin(p * Math.PI) * 72 : 0)
+          c.save()
+          c.translate(Math.round(x), start > end ? 223 : 245)
+          c.scale(start > end ? -1 : 1, 1)
+          rect(c, -21, -14, 43, 19, '#17263c')
+          rect(c, -20, -13, 27, 15, trip.own ? '#3dd4a4' : '#ffb836')
+          rect(c, -19, -12, 25, 3, '#fcf3bb')
+          rect(c, 9, -11, 9, 8, '#9de5f0')
+          rect(c, 9, -2, 13, 5, '#ef6835')
+          for (const n of [-13, 13]) {
+            rect(c, n - 4, 1, 8, 7, '#1c2034')
+            rect(c, n - 2, 3, 4, 3, '#9fb4cf')
+          }
+          c.restore()
         }
         for (let i = 0; i < 10; i++)
           person(
@@ -170,11 +200,6 @@ export function World({
         person(c, a.x, a.y, g.player.look, prev === a.x + a.y ? 0 : Math.sin(clock / 100), 1.5)
         marker(c, a.x, a.y)
       } else {
-        if (tick !== g.hour) {
-          phase = 0
-          tick = g.hour
-        }
-        if (!latest.current.paused) phase = Math.min(1, phase + (dt * latest.current.speed) / 2000)
         const ad = running(g)
         if (ad || g.expanded) {
           const text = ad
@@ -338,6 +363,16 @@ export function World({
         }}
       >
         <canvas ref={ref} width={720} height={480} />
+        {city && root.plant && (
+          <button
+            className="pin plantPin"
+            style={{ left: districts[root.plant.site].x + '%' }}
+            onClick={factory}
+          >
+            <Factory />
+            Fábrica e CD
+          </button>
+        )}
         {city
           ? districts.map((d, i) => (
               <button

@@ -38,3 +38,30 @@ export function withdraw(lots: Lot[], qty: number, method: 'PEPS' | 'Média móv
   }
   return cost
 }
+
+export function takeLots(
+  lots: Lot[],
+  qty: number,
+  method: 'PEPS' | 'Média móvel',
+  hour: number,
+  supplier: string,
+) {
+  const moved: Lot[] = []
+  if (method === 'PEPS') {
+    let left = qty
+    for (const lot of lots) {
+      const n = Math.min(lot.qty, left)
+      moved.push({ ...lot, supplier, hour: hour, qty: n })
+      left -= n
+      if (!left) break
+    }
+  }
+  const total = withdraw(lots, qty, method)
+  if (method === 'Média móvel') {
+    const unit = Math.floor(total / qty),
+      extra = total % qty
+    if (extra) moved.push({ qty: extra, unit: unit + 1, purchase: unit + 1, hour: hour, supplier })
+    moved.push({ qty: qty - extra, unit, purchase: unit, hour: hour, supplier })
+  }
+  return { total, moved }
+}

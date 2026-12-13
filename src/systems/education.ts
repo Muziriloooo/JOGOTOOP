@@ -4,8 +4,10 @@ import { catalog } from './economy'
 import { count } from './inventory'
 import { statement } from './accounting'
 export function guide(g: Game): [string, string] {
-  if (!stock(g) && g.shipments.length)
+  if (!stock(g) && (g.shipments.length || g.cargo))
     return ['Entregas', 'Você já pagou por mercadorias. Avance até a chegada para abastecer a loja.']
+  if (g.plant && !stock(g))
+    return ['Fábrica', 'Confira o centro de distribuição antes de comprar mais produtos.']
   if (g.expanded && !stock(g) && g.book.balances.cash === 0)
     return ['Rede', 'Visite outra loja para enviar mercadorias ou dinheiro a esta unidade.']
   if (!stock(g) && eligible(g))

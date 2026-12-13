@@ -26,9 +26,9 @@ O estoque físico sai por ordem de entrada. PEPS usa o custo original de cada lo
 
 Na última hora comercial do mês, reconhecer aluguel integral, salários integrais, imposto de 4% da receita mensal e depreciação. Liquidar obrigações até o limite do caixa. Em falta de dinheiro, o passivo continua aberto e novas vendas ajudam a pagá-lo. Guardar os saldos acumulados após a liquidação. O índice da hora avança uma vez, inclusive em saltos de calendário.
 
-- DRE mensal por diferença dos saldos. Lucro bruto = vendas − CMV. Resultado = lucro bruto − folha − aluguel − tributos − depreciação − juros − marketing − treinamento − multas. No mês aberto, despesas mensais ainda não apropriadas aparecem como estimativa.
-- Balanço acumulado. Ativo = caixa + estoque + mercadorias em trânsito + móveis − depreciação acumulada + mídia antecipada. PL = capital + resultados acumulados + repasses líquidos recebidos. Ativo = contas a pagar + fornecedores + financiamentos + PL.
-- Fluxo de caixa. Investimento = negativo das aquisições de móveis. Financiamento = aportes e variação do principal de empréstimos. Operacional = variação do caixa − investimento − financiamento − repasses líquidos de caixa.
+- DRE mensal por diferença dos saldos. Lucro bruto = vendas − CMV. Resultado = lucro bruto − folha − aluguel − tributos − depreciação − juros − marketing − treinamento − multas − manutenção − distribuição. No mês aberto, despesas mensais ainda não apropriadas aparecem como estimativa.
+- Balanço acumulado. Ativo = caixa + estoque + mercadorias em trânsito + móveis + equipamentos + insumos em trânsito + matéria-prima + produção em elaboração + produtos acabados − depreciação acumulada + mídia antecipada + recebíveis. PL = capital + resultados acumulados + repasses líquidos recebidos. Ativo = contas a pagar + fornecedores + financiamentos + PL.
+- Fluxo de caixa. Investimento = negativo das aquisições de móveis e equipamentos. Financiamento = aportes e variação do principal de empréstimos. Operacional = variação do caixa − investimento − financiamento − repasses líquidos de caixa.
 - Balancete e diário permitem conferir os sinais e filtrar uma conta por período.
 
 Cada unidade pode contratar uma linha uma única vez. A emergencial exige caixa abaixo de R$ 2.000. O mês da contratação tem carência. A partir do fechamento do mês seguinte, a linha emergencial vence em seis amortizações de R$ 1.000 e juros de 2% sobre o saldo antes de amortizar. Os juros vão para despesas e contas a pagar. As obrigações são pagas antes do principal. Amortizações atrasadas permanecem em financiamentos, e os juros continuam até a quitação. O crédito não compõe vendas. As linhas de expansão exigem lucro no mês anterior, PL de ao menos R$ 10 mil, caixa a partir de R$ 2 mil e passivo zero. O Paulista empresta R$ 10 mil em dez parcelas SAC a 1,6% a.m. O Aurora oferece o mesmo valor em doze parcelas Price a 1,9% a.m. A prestação Price é P × i / (1 − (1 + i)⁻ⁿ), com principal P, taxa mensal i e n parcelas. Ajustar os centavos no último vencimento. Todas as linhas têm carência no mês da contratação.
@@ -47,3 +47,21 @@ Aporte de R$ 20.000, 100 unidades a R$ 40 e 100 a R$ 50, venda de 120 por R$ 80 
 |---|---:|---:|---:|---:|---:|---:|
 | PEPS | 5.000 | 4.600 | 2.600 | 4.000 | 22.600 | 0 |
 | Média móvel | 5.400 | 4.200 | 2.200 | 3.600 | 22.200 | 0 |
+
+## Custo industrial na fase 4
+
+| Fato | Débito | Crédito |
+|---|---|---|
+| Instalação da máquina ou compra de utilitário | Máquinas e veículos | Caixa da matriz |
+| Compra à vista de porções | Insumos em trânsito ou matéria-prima | Caixa |
+| Chegada de porções | Matéria-prima | Insumos em trânsito |
+| Abertura da ordem | Produção em elaboração | Matéria-prima, caixa para serviços, energia e embalagem, depreciação acumulada pelo uso da máquina |
+| Conclusão | Produtos acabados no CD | Produção em elaboração |
+| Despacho à matriz | Mercadorias em trânsito | Produtos acabados no CD |
+| Despacho à filial | Repasses de mercadorias na matriz e trânsito na filial | Acabados na matriz e repasses na filial |
+| Entrega | Estoques da loja | Mercadorias em trânsito |
+| Venda | CMV | Estoques da loja |
+
+O valor total da ordem inclui os custos das perdas normais e do retrabalho. Dividir esse valor pela produção aprovada e atribuir os centavos residuais às primeiras unidades. Com PEPS, cada remessa preserva o custo de cada sublote. A ordem reserva a utilização da máquina e paga os serviços ao iniciar. A depreciação por uso é limitada ao custo de aquisição. O utilitário deprecia R$ 0,08 por km de ida e volta. As estantes extras depreciam em 24 meses.
+
+No balanço, acrescentar ao ativo os equipamentos, insumos em trânsito, matéria-prima, produtos em elaboração e acabados. O investimento inclui máquinas e veículos. A DRE deduz distribuição e manutenção. O aluguel do galpão, a depreciação do veículo, as revisões e o frete de saída são despesas do período na matriz. A mão de obra industrial é contratada por ordem, separada da folha das lojas.

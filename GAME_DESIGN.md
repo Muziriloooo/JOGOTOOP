@@ -29,3 +29,11 @@ Após o primeiro fechamento, escolha entre reforçar a matriz ou comprometer ao 
 Acompanhe o resultado por bairro e envie recursos de onde há sobra. Contrate, treine ou realoque uma pessoa para atender na filial. Compare o custo de financiar a expansão com a margem disponível. Negocie volume, prazo e desconto com Helena, avalie uma campanha e veja se os clientes adicionais geraram margem. As novas conquistas acompanham a primeira filial, os três bairros, o treinamento, o cumprimento de contrato e o retorno positivo de uma campanha.
 
 Teste de aceitação da rede • abrir outra loja, realocar um funcionário treinado, enviar mercadorias, vender, conferir o balanço consolidado e retomar a carreira na mesma unidade.
+
+## Quarta entrega • Do insumo à prateleira
+
+O jogador compara o custo e o prazo de fabricar com a compra de um produto pronto. O galpão fica em um dos três bairros e atende toda a rede. A linha animada indica atividade, manutenção e ocupação dos estoques. A doca recebe uma viagem por vez. O utilitário aparece no mapa durante a entrega. O tempo de volta afeta a disponibilidade da frota.
+
+O desafio é produzir antes da falta, preservar caixa para o aluguel e escolher quando interromper a máquina para uma revisão. A interface permite avançar ao evento mais próximo e consultar a composição dos custos. Cinco conquistas acompanham instalação, primeiro lote, primeira entrega, mil unidades produzidas e uso da frota própria.
+
+A partida de exemplo começa com café a caminho da filial e mel em elaboração. Ao concluir as duas etapas, conferir 30 cafés e 98 méis no CD. O próximo despacho pode reunir os dois produtos. A van comporta 120 das 128 unidades.

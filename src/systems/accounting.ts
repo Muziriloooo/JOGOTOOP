@@ -2,7 +2,14 @@ export const accounts = {
   cash: 'Caixa',
   stock: 'Estoques',
   transit: 'Mercadorias em trânsito',
-  fixed: 'Móveis',
+  fixed: 'Móveis e estantes',
+  equipment: 'Máquinas e veículos',
+  raw: 'Matéria-prima',
+  inbound: 'Insumos em trânsito',
+  wip: 'Produção em elaboração',
+  finished: 'Produtos acabados no CD',
+  maintenance: 'Manutenção',
+  freight: 'Distribuição',
   loss: 'Depreciação acumulada',
   due: 'Contas a pagar',
   capital: 'Capital social',
@@ -65,8 +72,23 @@ export function statement(a: Balance, start = blank()) {
   const marketing = a.marketing - start.marketing,
     training = a.training - start.training,
     penalties = a.penalties - start.penalties
-  const net = gross - rent - pay - tax - wear - interest - marketing - training - penalties
-  const assets = a.cash + a.stock + a.transit + a.fixed + a.loss + a.receivable + a.advance,
+  const maintenance = a.maintenance - start.maintenance,
+    freight = a.freight - start.freight
+  const net =
+    gross - rent - pay - tax - wear - interest - marketing - training - penalties - maintenance - freight
+  const assets =
+      a.cash +
+      a.stock +
+      a.transit +
+      a.fixed +
+      a.loss +
+      a.receivable +
+      a.advance +
+      a.raw +
+      a.wip +
+      a.finished +
+      a.equipment +
+      a.inbound,
     liabilities = 0 - a.due - a.loan - a.suppliers
   const retained =
       -a.sales -
@@ -78,9 +100,11 @@ export function statement(a: Balance, start = blank()) {
       a.interest -
       a.marketing -
       a.training -
-      a.penalties,
+      a.penalties -
+      a.maintenance -
+      a.freight,
     equity = retained - a.capital - a.internalCash - a.internalStock
-  const investing = start.fixed - a.fixed,
+  const investing = start.fixed - a.fixed + start.equipment - a.equipment,
     financing = start.capital - a.capital + start.loan - a.loan
   const transfers = start.internalCash - a.internalCash
   const change = a.cash - start.cash,
@@ -95,6 +119,8 @@ export function statement(a: Balance, start = blank()) {
     wear,
     interest,
     marketing,
+    maintenance,
+    freight,
     training,
     penalties,
     transfers,

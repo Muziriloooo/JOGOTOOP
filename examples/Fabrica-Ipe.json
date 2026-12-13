@@ -1,0 +1,165 @@
+{
+  "version": 4,
+  "player": {
+    "name": "Marina",
+    "age": 24,
+    "profile": 0,
+    "look": 2,
+    "seed": 42
+  },
+  "history": [
+    {
+      "type": "lease",
+      "site": 1,
+      "method": "PEPS",
+      "name": "Mercado Ipê"
+    },
+    {
+      "type": "place",
+      "kind": "Caixa",
+      "cell": 10
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 7
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 2
+    },
+    {
+      "type": "hire",
+      "id": 0
+    },
+    {
+      "type": "mix",
+      "remote": false,
+      "qty": 175
+    },
+    {
+      "type": "price",
+      "id": 0,
+      "price": 3850
+    },
+    {
+      "type": "toggle"
+    },
+    {
+      "type": "advance",
+      "hours": 360
+    },
+    {
+      "type": "contract",
+      "minimum": 300,
+      "discount": 5,
+      "deferred": true
+    },
+    {
+      "type": "mix",
+      "remote": false,
+      "qty": 110
+    },
+    {
+      "type": "expand",
+      "site": 0,
+      "amount": 950000
+    },
+    {
+      "type": "place",
+      "kind": "Caixa",
+      "cell": 10
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 7
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 2
+    },
+    {
+      "type": "hire",
+      "id": 2
+    },
+    {
+      "type": "train",
+      "id": 2
+    },
+    {
+      "type": "mix",
+      "remote": false,
+      "qty": 75
+    },
+    {
+      "type": "price",
+      "id": 0,
+      "price": 3650
+    },
+    {
+      "type": "toggle"
+    },
+    {
+      "type": "campaign",
+      "channel": 0,
+      "id": 0
+    },
+    {
+      "type": "advance",
+      "hours": 24
+    },
+    {
+      "type": "plant",
+      "site": 1,
+      "model": 0
+    },
+    {
+      "type": "van"
+    },
+    {
+      "type": "supply",
+      "id": 0,
+      "qty": 130,
+      "direct": true
+    },
+    {
+      "type": "supply",
+      "id": 1,
+      "qty": 130,
+      "direct": true
+    },
+    {
+      "type": "produce",
+      "id": 0,
+      "qty": 100
+    },
+    {
+      "type": "advance",
+      "hours": 15
+    },
+    {
+      "type": "produce",
+      "id": 1,
+      "qty": 100
+    },
+    {
+      "type": "dispatch",
+      "site": 0,
+      "load": [
+        68,
+        0,
+        0
+      ],
+      "own": true
+    },
+    {
+      "type": "advance",
+      "hours": 2
+    }
+  ],
+  "date": 1797167509811,
+  "checksum": "a3314730"
+}

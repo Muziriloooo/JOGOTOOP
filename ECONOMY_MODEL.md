@@ -44,3 +44,23 @@ O teto de desconto da Serra em pontos percentuais é o menor entre 12 e a soma d
 | Redes sociais | R$ 336 | 2.100 | 2,1% | 0,85 / 1,20 / 1,25 |
 
 A procura extra por hora aberta é o alcance × taxa × ajuste do bairro × evento local × resposta ao preço, dividido por 84, com arredondamento probabilístico reproduzível. A resposta é 1 + 2 × (1 − preço / rival), limitada entre zero e 1,5. As vendas atribuídas são as unidades atendidas além da procura habitual daquele produto. O retorno subtrai o CMV proporcional, a mídia consumida e imposto estimado de 4%. Não se identificam clientes únicos nem possíveis vendas perdidas em outros produtos por falta de capacidade.
+
+## Produção industrial
+
+Os custos são parâmetros de jogo, expressos em centavos. A matéria-prima acompanha o preço diário de atacado sem contrato na matriz. A Central cobra 53% desse preço e entrega na hora. A Origem cobra 42% mais 65 centavos de frete por porção, entrega em 24 horas comerciais e tem 28% de chance de atrasar 12 horas. Cada pedido tem de uma a 500 porções. O galpão reserva até 600 porções de insumos e mais 600 unidades acabadas. R$ 1.200 em novas estantes dobram ambas as capacidades.
+
+| Produto | Porção | Processo | Equipe | Energia | Embalagem | Unidades por hora na compacta |
+|---|---|---|---:|---:|---:|---:|
+| Café | 300 g de café verde | Torra e moagem | 170 | 76 | 85 | 8 |
+| Mel | 350 g de mel bruto | Filtragem | 115 | 34 | 108 | 12 |
+| Azeite | 500 ml a granel | Decantação | 155 | 61 | 159 | 10 |
+
+A linha compacta custa R$ 3.000 e deprecia R$ 0,30 por porção iniciada. A dupla custa R$ 5.400, deprecia R$ 0,27 e duplica o ritmo. Para cada ordem de 10 a 200 porções, a duração é de duas horas de preparação e embalagem mais a divisão do volume com retrabalho pela taxa horária, arredondada para cima. O trabalho adicional consome tempo, mão de obra e energia. As perdas são 2% arredondados para baixo. Com desgaste inicial a partir de 75%, as perdas sobem para 6% e há 12% de retrabalho, arredondado para cima.
+
+O desgaste avança com as porções processadas e retrabalhadas. A compacta para com 600 e a dupla com 900. A preventiva da máquina custa R$ 160 e leva 6 horas. O utilitário requer revisão a partir de 480 km e a preventiva custa R$ 110. A manutenção corretiva de qualquer dos equipamentos custa três vezes o valor e dura 24 horas. Uma revisão adicional não renova o valor contábil.
+
+## Distribuição
+
+O aluguel mensal do galpão é R$ 360 na Vila, R$ 480 no Centro e R$ 630 no Jardim. A viagem tem 6 km dentro do bairro, 18 entre Vila e Centro, 16 entre Centro e Jardim ou 36 entre Vila e Jardim. Acima de 20 km há um pedágio de R$ 9,50. A duração é a distância dividida por 8, arredondada para cima, mais uma hora de operação própria ou quatro horas com terceiros. A probabilidade de três horas adicionais por trânsito é distância / 200.
+
+A transportadora aceita 300 itens e cobra R$ 39 mais R$ 1,20 por km de ida, R$ 0,45 por unidade e pedágio. O utilitário custa R$ 2.400 e leva até 120 unidades. Combustível de R$ 0,67 e depreciação de R$ 0,08 por km percorrido incluem a volta. O veículo volta vazio e fica indisponível até retornar. O prazo e o limite da doca afetam só remessas da fábrica. Repasses diretos entre lojas conservam as regras da fase 3.

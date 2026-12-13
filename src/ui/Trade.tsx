@@ -9,6 +9,7 @@ import {
   freight,
   quota,
   reserved,
+  bookedVale,
   nextArrival,
   supplier,
   lead,
@@ -204,7 +205,7 @@ export function Trade(props: Props) {
           <strong>{money(Math.abs(savings))}</strong> em relação à entrega imediata.
         </small>
       )}
-      {g.shipments.length > 0 && (
+      {reserved(g) > 0 && (
         <small>
           <Truck /> {reserved(g)} unidades a caminho. O espaço delas está reservado.
         </small>
@@ -217,7 +218,7 @@ export function Trade(props: Props) {
 }
 
 export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) {
-  const booked = g.received + reserved(g)
+  const booked = g.received + bookedVale(g)
   const groups = new Map<number, Game['shipments']>()
   for (const r of [...g.shipments].sort((a, b) => a.due - b.due)) {
     if (!groups.has(r.ordered)) groups.set(r.ordered, [])
@@ -226,6 +227,37 @@ export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) 
   const all = booked + g.serraUnits
   return (
     <>
+      {g.cargo && (
+        <div className="card">
+          <h4>
+            <Truck />
+            Centro de distribuição
+          </h4>
+          <p>
+            {g.cargo.own ? 'Utilitário próprio' : 'Transportadora'} • {g.cargo.km} km{' '}
+            {g.cargo.delayed && ' • Trânsito intenso (+3h)'}
+          </p>
+          {g.cargo.load.map(
+            (n, i) =>
+              n > 0 && (
+                <div className="line" key={i}>
+                  {catalog[i].name}
+                  <b>{n} un.</b>
+                </div>
+              ),
+          )}
+          <progress value={g.hour - g.cargo.start} max={g.cargo.due - g.cargo.start} />
+          <small>Chegada • {date(g.cargo.due)}</small>
+          <button className="full" onClick={() => go('Fábrica')}>
+            Gerenciar fábrica
+          </button>
+          {!g.shipments.length && (
+            <button className="full primary" onClick={() => go('Próxima entrega')}>
+              Avançar até a próxima entrega
+            </button>
+          )}
+        </div>
+      )}
       <h4>
         <Truck /> {supplier}
       </h4>
@@ -234,7 +266,8 @@ export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) 
       ) : (
         <>
           <p>
-            {reserved(g)} unidades a caminho • {money(g.book.balances.transit)} pagos
+            {bookedVale(g)} unidades a caminho •{' '}
+            {money(g.shipments.reduce((sum, r) => sum + r.qty * r.unit, 0))} pagos
           </p>
           {[...groups.values()].map((group) => {
             const r = group[0]

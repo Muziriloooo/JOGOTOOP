@@ -5,7 +5,7 @@ Aplicação local TypeScript, React e Vite. Canvas 2D para desenhar o salão e s
 - src/game orquestra comandos, tempo discreto e apresentação do mundo. Nenhum relógio de parede ou aleatoriedade gráfica participa das contas.
 - src/ui contém controles e janelas. Os comandos são a fronteira para uma futura sincronização.
 - src/persistence guarda histórico reproduzível em IndexedDB. Testes em tests.
-- A loja compra produtos acabados com entrega imediata ou programada. Indústria e gestão de frota própria estão previstas para a fase 4.
+- A loja compra produtos acabados com entrega imediata ou programada. Também pode receber lotes do centro de distribuição da rede.
 
 ## Fluxo de dados
 
@@ -31,3 +31,10 @@ A matriz mantém as filiais em uma lista, a seleção ativa e a sequência de co
 - commercial.ts calcula propostas, compras com prazo, multas e procura adicional. O motor apropria mídia antes das vendas e verifica o vencimento após as vendas, antes de fechar o mês.
 - credit.ts fixa o cronograma na contratação. A cobrança usa o principal ainda em aberto e a meta de saldo do período. employees.ts deriva a capacidade do local e da equipe treinada.
 - O salvamento e a exportação usam sempre a matriz. Os formulários de proposta e a seleção de relatório são locais à janela. Só a assinatura de contrato altera a carreira.
+
+## Indústria e distribuição na fase 4
+
+- industry.ts declara os esquemas e as regras de compras, processamento, expedição e manutenção. O motor recebe comandos industriais no histórico comum e os aplica na matriz. A filial de destino mantém a carga até a chegada. O avanço processa primeiro todas as lojas e seus fechamentos, depois as chegadas e o término da ordem na nova hora. Uma viagem que cruza o fechamento ainda consta em trânsito no balanço anterior.
+- inventory.takeLots mantém a sequência PEPS ou rateia a média móvel em centavos. logistics.reserved considera pedidos da Vale e do CD. A participação da Vale trata só das compras externas da loja. O CD não aumenta a cota do fornecedor nem o volume contratado.
+- FactoryFloor usa Canvas para representar os estoques, a linha e a equipe. World interpola a posição dos veículos. Desligar animações preserva os mesmos resultados econômicos. A janela Fábrica pausa o calendário entre avanços explícitos.
+- A primeira versão usa prestação de serviço por lote, uma doca por loja e uma máquina instalada por carreira. Cada pedido do fornecedor mais barato tem risco de atraso definido por semente e hora. A capacidade do galpão limita o estoque e os pedidos em aberto.

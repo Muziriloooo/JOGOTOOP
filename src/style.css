@@ -882,3 +882,54 @@ small svg {
     font-size: 8px;
   }
 }
+.floor {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 12px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+}
+.industry .between h4 {
+  margin: 0;
+}
+.industry .tabs {
+  gap: 6px;
+}
+.industry .tabs button {
+  padding: 10px 7px;
+  gap: 6px;
+}
+.industry .fields {
+  margin: 10px 0;
+}
+.industry .vendors button {
+  align-items: center;
+}
+.industry .vendors strong {
+  display: block;
+  margin-top: 6px;
+}
+.productionStatus {
+  min-height: 46px;
+}
+.productionStatus button {
+  color: var(--green);
+  padding: 8px 12px;
+}
+.pin.plantPin {
+  top: 72%;
+  border-color: #ffb65f;
+}
+.rail button:nth-child(6) svg {
+  color: var(--gold);
+}
+@media (max-width: 520px) {
+  .industry .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .industry .fields {
+    grid-template-columns: 1fr;
+  }
+}
