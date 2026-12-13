@@ -6,6 +6,10 @@ Jogo de estratégia em português para navegador desktop. A carreira começa em 
 
 ## Versão 0.9.0 • Dificuldade, áudio e acessibilidade
 
+[**Baixar Business Empire 0.9.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.9.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.9.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.9.0)
+
+Salve o HTML no computador e abra o arquivo no navegador. Para usar a [partida de exemplo](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/examples/Ipe-Realista.json), baixe o JSON e importe pelo menu do jogo.
+
 Para gerar o jogo portátil, execute `npm ci` e `npm run portable` com Node.js 24. Abra `dist/Business-Empire.html` no navegador. Exporte sua carreira antes de trocar de versão.
 
 Para experimentar a fase 9, use **Carregar jogo → Importar carreira** e escolha [Ipe-Realista.json](examples/Ipe-Realista.json). A loja está aberta no Centro e o relógio começa pausado. Há uma ordem de café quase pronta e 65 unidades de mel a caminho.
@@ -64,6 +68,10 @@ Para experimentar a fase 3 sem jogar o primeiro mês, use **Carregar jogo → Im
 
 ## Versões anteriores
 
+- [**Baixar Business Empire 0.8.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.8.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.8.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.8.0)
+- [**Baixar Business Empire 0.7.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.7.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.7.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.7.0)
+- [**Baixar Business Empire 0.6.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.6.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.6.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.6.0)
+- [**Baixar Business Empire 0.5.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.5.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.5.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.5.0)
 - [**Baixar Business Empire 0.4.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.4.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.4.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.4.0)
 - [**Baixar Business Empire 0.3.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.3.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.3.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.3.0)
 - [**Baixar Business Empire 0.2.0 em HTML**](https://github.com/Muziriloooo/JOGOTOOP/raw/refs/heads/main/downloads/Business-Empire-0.2.0.html) · [Código-fonte em ZIP](https://github.com/Muziriloooo/JOGOTOOP/archive/refs/tags/v0.2.0.zip) · [Notas da versão](https://github.com/Muziriloooo/JOGOTOOP/releases/tag/v0.2.0)
