@@ -11,3 +11,13 @@ Administração reduz o aluguel em 10%. Os outros perfis favorecem a demanda ou 
 A preços de referência, um café vendido a R$ 37 com custo de R$ 22 deixa R$ 13,52 após o imposto de R$ 1,48. Para pagar Ana só com café seriam necessárias 119 vendas adicionais no mês. A contratação pode ser ruim se a procura não sustentar esse ganho. A reposição semanal ajuda a evitar perdas. O avanço até o fechamento aceita o risco de ruptura no intervalo.
 
 Ajuste bairros e produtos em src/systems/economy.ts, salários em employees.ts e eventos em events.ts. Valide mudanças com as mesmas sementes. Preserve a reprodução das partidas anteriores ao alterar um coeficiente. Verifique caixa, CMV, faltas, estoque e margem em 36 meses. As simulações cobrem continuidade e integridade. A dificuldade e o interesse de longo prazo ainda precisam de testes com jogadores.
+
+## Prazo e risco
+
+A cooperativa aplica desconto de 14% sobre o custo local e acrescenta R$ 1,50 por unidade. Para um custo local de R$ 22, o custo entregue é R$ 20,42. A economia de R$ 158 em 100 unidades pode desaparecer se faltarem 12 vendas com margem de R$ 13,52 cada. A cota de 450 unidades por dia e a capacidade física limitam o pedido.
+
+Os testes com sementes 42 e 912 começam com 100 itens de cada tipo no Centro, uma prateleira, Ana e o perfil de Administração. A cada quatro dias, a estratégia repõe até 100 unidades de cada produto pelo mesmo fornecedor. Nos dois cenários de 12 meses, as duas estratégias deram lucro, a cooperativa sofreu atrasos e seu CMV total ficou abaixo do local. O resultado depende dos preços, do ponto e da disponibilidade. Não estabelece um vencedor universal.
+
+## Recuperação
+
+O banco externo empresta uma única vez por carreira. Em dia, são seis pagamentos de R$ 1.120, R$ 1.100, R$ 1.080, R$ 1.060, R$ 1.040 e R$ 1.020. O custo total é R$ 420. O objetivo é preservar o incentivo a manter reservas. Não há garantia de recuperação de um negócio com custos maiores que a margem.

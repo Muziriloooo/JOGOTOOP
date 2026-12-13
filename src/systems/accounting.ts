@@ -1,6 +1,7 @@
 export const accounts = {
   cash: 'Caixa',
   stock: 'Estoques',
+  transit: 'Mercadorias em trânsito',
   fixed: 'Móveis',
   loss: 'Depreciação acumulada',
   due: 'Contas a pagar',
@@ -56,7 +57,7 @@ export function statement(a: Balance, start = blank()) {
     wear = a.wear - start.wear,
     interest = a.interest - start.interest
   const net = gross - rent - pay - tax - wear - interest
-  const assets = a.cash + a.stock + a.fixed + a.loss + a.receivable + a.advance,
+  const assets = a.cash + a.stock + a.transit + a.fixed + a.loss + a.receivable + a.advance,
     liabilities = 0 - a.due - a.loan
   const retained = -a.sales - a.cost - a.rent - a.pay - a.tax - a.wear - a.interest,
     equity = retained - a.capital

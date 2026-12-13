@@ -17,3 +17,8 @@
 |Ruptura, demanda perdida por falta de estoque|Procura de 3 com saldo de 1 deixa 2 vendas perdidas|Antecipe as compras de dezembro|Entrega imediata e demanda agregada|
 |Sazonalidade, variação periódica da procura|Fator de 1,48 em dezembro eleva em 48% a procura potencial|Compare a demanda perdida em outubro e dezembro|Calendário anual fixo|
 |Reputação, efeito do atendimento na demanda futura|Atender um produto por completo soma 0,12 ponto|Aumente a reputação sem exceder a folha|Todos os clientes usam o mesmo indicador|
+|Custo de aquisição, gasto para pôr o item à disposição|R$ 22 × 0,86 + R$ 1,50 de frete = R$ 20,42|Compare Serra e Vale no mesmo dia|Frete linear e qualidade uniforme|
+|Prazo de entrega, intervalo até o recebimento|24 horas comerciais mais 12 em caso de atraso|Antecipe a compra de um item com duas jornadas de cobertura|Viagens agrupadas por hora|
+|Cobertura, tempo até consumir o saldo|30 unidades / 10 por dia = 3 dias|Evite a primeira ruptura com reposição mista|Média recente sem ajuste sazonal futuro|
+|Dependência, fração das compras concentrada em um fornecedor|150 unidades de 300 = 50%|Compare risco e custo de abastecer apenas com a cooperativa|Mede volume, sem ponderar valor|
+|Amortização constante, devolução de parcelas iguais de principal|R$ 6.000 / 6 = R$ 1.000, com R$ 120 de juros no primeiro vencimento|Reative uma loja sem capital e quite o crédito|Uma linha por carreira e taxa fixa|

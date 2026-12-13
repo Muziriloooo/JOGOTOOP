@@ -1,28 +1,56 @@
 import { useState } from 'react'
+import { Store, Truck, PackageCheck, AlertTriangle } from 'lucide-react'
 import { type Game, type Action, stock, space, quote } from '../game/engine'
 import { count, average } from '../systems/inventory'
 import { catalog } from '../systems/economy'
+import {
+  deliveredCost,
+  forecast,
+  freight,
+  quota,
+  reserved,
+  nextArrival,
+  supplier,
+  lead,
+} from '../systems/logistics'
 import { money, date } from './common'
+
 type Props = { g: Game; act: (a: Action) => boolean; tips: boolean }
-function Product({ g, act, id }: Props & { id: number }) {
+function Product({ g, act, id, remote }: Props & { id: number; remote: boolean }) {
   const p = g.products[id],
-    unit = quote(g, id)
+    local = quote(g, id),
+    vale = deliveredCost(g, id)
+  const unit = remote ? vale : local
   const [qty, set] = useState(100)
+  const estimate = forecast(g, id)
+  const pending = reserved(g, id)
   return (
     <div className="card">
       <div className="between">
         <h3>{catalog[id].name}</h3>
-        <strong>{count(p.lots)} un.</strong>
+        <strong>
+          {count(p.lots)} un.{pending > 0 && ' + ' + pending + ' em trânsito'}
+        </strong>
       </div>
       <p>
-        Atacado {money(unit)} • Rival {money(p.rival)} • {p.sold} vendidos
+        Serra {money(local)} • Vale {money(vale)} • Rival {money(p.rival)} • {p.sold} vendidos
       </p>
+      {estimate && (
+        <small>
+          Procura de {estimate.daily.toFixed(1).replace('.', ',')} un./dia
+          {estimate.daily > 0 &&
+            ' • Cobertura de ' + estimate.days.toFixed(1).replace('.', ',') + ' dias'}
+          {estimate.shortage > 0 && (
+            <span className="risk"> • Risco de faltar {estimate.shortage} un. em 3 dias</span>
+          )}
+        </small>
+      )}
       <div className="row">
         <form
           className="trade"
           onSubmit={(e) => {
             e.preventDefault()
-            act({ type: 'buy', id, qty })
+            act({ type: remote ? 'order' : 'buy', id, qty })
           }}
         >
           <label>
@@ -37,7 +65,9 @@ function Product({ g, act, id }: Props & { id: number }) {
               onChange={(e) => set(+e.target.value)}
             />
           </label>
-          <button className="primary">Comprar {money(qty * unit)}</button>
+          <button className="primary">
+            {remote ? 'Pedir' : 'Comprar'} {money(qty * unit)}
+          </button>
         </form>
         <form
           className="trade"
@@ -67,8 +97,8 @@ function Product({ g, act, id }: Props & { id: number }) {
         </form>
       </div>
       <small>
-        Preço atual {money(p.price)} • Custo médio {money(Math.round(average(p.lots)))} • Margem sobre a
-        próxima compra {money(p.price - unit)}
+        Preço atual {money(p.price)} • Custo médio {money(Math.round(average(p.lots)))} • Margem na
+        compra {money(p.price - unit)}
       </small>
       {p.lots.length > 0 && (
         <details>
@@ -84,36 +114,161 @@ function Product({ g, act, id }: Props & { id: number }) {
     </div>
   )
 }
+
 export function Trade(props: Props) {
-  const { g, tips, act } = props
-  const amount = Math.min(Math.floor((space(g) - stock(g)) / 3), 300)
+  const { g, act, tips } = props
+  const [remote, select] = useState(false)
+  const free = space(g) - stock(g) - reserved(g)
+  const amount = Math.min(Math.floor(Math.min(free, remote ? quota(g) : Infinity) / catalog.length), 300)
+  const total = catalog.reduce((s, _, i) => s + (remote ? deliveredCost : quote)(g, i) * amount, 0)
+  const savings = catalog.reduce((s, _, i) => s + (quote(g, i) - deliveredCost(g, i)) * amount, 0)
   return (
     <>
       <div className="between">
-        <strong>{money(g.book.balances.cash)}</strong> Estoque {stock(g)} / {space(g)}
+        <strong>{money(g.book.balances.cash)}</strong>
+        <b>
+          {free} vagas de {space(g)}
+        </b>
       </div>
-      {tips && (
+      <div className="vendors">
+        <button aria-pressed={!remote} className={!remote ? 'active' : ''} onClick={() => select(false)}>
+          <Store />
+          <div>
+            Atacado Serra<small>Receba agora</small>
+          </div>
+        </button>
+        <button aria-pressed={remote} className={remote ? 'active' : ''} onClick={() => select(true)}>
+          <Truck />
+          <div>
+            {supplier}
+            <small>2 a 3 dias • menor custo</small>
+          </div>
+        </button>
+      </div>
+      {remote && (
         <p>
-          Atacado Serra • entrega imediata. Os preços mudam a cada dia. O Mercado Sol ajusta os preços
-          conforme os seus. Método de custeio • {g.method}.
+          Pagamento à vista • Frete de {money(freight)}/un. incluído • Cota de hoje disponível para{' '}
+          {quota(g)} un. Chegada prevista em {date(g.hour + lead)}. Há 20% de chance de atraso de um dia.
         </p>
       )}
-      {amount > 0 && (
+      {tips && (
+        <small>
+          {g.method} • A previsão usa até 7 dias de procura e os pedidos pendentes. Fica disponível após
+          12 horas de loja aberta.
+        </small>
+      )}
+      {amount > 0 ? (
         <button
           className="full"
           onClick={() => {
-            if (g.book.balances.cash < catalog.reduce((s, _, i) => s + quote(g, i) * amount, 0)) return
-            catalog.forEach((_, id) => act({ type: 'buy', id, qty: amount }))
+            act({ type: 'mix', remote, qty: amount })
           }}
-          disabled={g.book.balances.cash < catalog.reduce((s, _, i) => s + quote(g, i) * amount, 0)}
+          disabled={g.book.balances.cash < total}
         >
-          Comprar mix • {amount} de cada por{' '}
-          {money(catalog.reduce((s, _, i) => s + quote(g, i) * amount, 0))}
+          {remote ? 'Pedir mix' : 'Comprar mix'} • {amount} de cada por {money(total)}
         </button>
+      ) : (
+        <p>
+          {free < 3
+            ? 'Sem vagas para o mix. Instale mais prateleiras ou libere espaço com vendas.'
+            : 'Cota de entrega insuficiente para o mix.'}
+        </p>
+      )}
+      {remote && amount > 0 && (
+        <small>
+          Economia no mix • <strong>{money(savings)}</strong> em relação à entrega imediata.
+        </small>
+      )}
+      {g.shipments.length > 0 && (
+        <small>
+          <Truck /> {reserved(g)} unidades a caminho. O espaço delas está reservado.
+        </small>
       )}
       {catalog.map((p, id) => (
-        <Product {...props} key={p.name} id={id} />
+        <Product {...props} key={p.name} id={id} remote={remote} />
       ))}
+    </>
+  )
+}
+
+export function Deliveries({ g, go }: { g: Game; go: (label: string) => void }) {
+  const booked = g.received + reserved(g)
+  const groups = new Map<number, Game['shipments']>()
+  for (const r of [...g.shipments].sort((a, b) => a.due - b.due)) {
+    if (!groups.has(r.ordered)) groups.set(r.ordered, [])
+    groups.get(r.ordered)!.push(r)
+  }
+  const all = stock(g) + g.units + reserved(g)
+  return (
+    <>
+      <h4>
+        <Truck /> {supplier}
+      </h4>
+      {g.shipments.length === 0 ? (
+        <p>Nenhuma entrega pendente. Selecione a cooperativa em Estoque para programar uma compra.</p>
+      ) : (
+        <>
+          <p>
+            {reserved(g)} unidades a caminho • {money(g.book.balances.transit)} pagos
+          </p>
+          {[...groups.values()].map((group) => {
+            const r = group[0]
+            return (
+              <div key={r.ordered} className="card">
+                <h4>
+                  {r.delayed ? (
+                    <>
+                      <AlertTriangle />
+                      Atraso de um dia
+                    </>
+                  ) : (
+                    <>
+                      <Truck />
+                      Em viagem
+                    </>
+                  )}
+                </h4>
+                {group.map((item, i) => (
+                  <div key={i} className="between">
+                    <b>
+                      {item.qty} × {catalog[item.id].name}
+                    </b>
+                    {money(item.unit * item.qty)}
+                  </div>
+                ))}
+                <progress
+                  aria-label="Progresso da entrega"
+                  max={r.due - r.ordered}
+                  value={g.hour - r.ordered}
+                />
+                <small>
+                  Pedido em {date(r.ordered)}
+                  <br />
+                  Previsão para {date(r.due)}
+                </small>
+              </div>
+            )
+          })}
+          <button className="primary full" onClick={() => go('Próxima entrega')}>
+            {Math.floor(g.hour / 360) !== Math.floor(nextArrival(g) / 360)
+              ? 'Avançar até o fechamento'
+              : 'Avançar até a próxima entrega'}
+          </button>
+        </>
+      )}
+      <div className="line">
+        <PackageCheck />
+        Unidades recebidas<b>{g.received}</b>
+      </div>
+      <div className="line">
+        Unidades que sofreram atraso<b>{g.delayedUnits}</b>
+      </div>
+      <div className="line">
+        Participação nas compras por volume<b>{all ? Math.round((booked / all) * 100) + '%' : '—'}</b>
+      </div>
+      <button className="full" onClick={() => go('Estoque')}>
+        Comparar fornecedores
+      </button>
     </>
   )
 }

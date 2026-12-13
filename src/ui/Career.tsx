@@ -2,6 +2,8 @@ import { useState, useEffect, useReducer, useRef } from 'react'
 import {
   Map,
   Store,
+  Truck,
+  Landmark,
   Hammer,
   Boxes,
   Users,
@@ -35,7 +37,10 @@ import { statement } from '../systems/accounting'
 import { save } from '../persistence/save'
 import { Reports } from './Reports'
 import { Export } from './Menu'
-import { Trade } from './Trade'
+import { Credit } from './Credit'
+import { reserved, nextArrival, forecast } from '../systems/logistics'
+import { eligible } from '../systems/credit'
+import { Trade, Deliveries } from './Trade'
 import { Panel, money, date, tone, month } from './common'
 type Props = {
   g: Game
@@ -59,6 +64,8 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
   const [from, pick] = useState(-1)
   const [speed, rate] = useState(1)
   const [paused, pause] = useState(true)
+  const insolvent =
+    g.creditMonth !== null && g.book.balances.cash === 0 && !stock(g) && !g.shipments.length
   const suspended = paused || !!modal || !!build
   const [expanded, expand] = useState(false)
   const district = districts[site],
@@ -66,6 +73,8 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     ev = eventAt(g.hour)
   const goals = milestones(g),
     [task, tip] = guide(g)
+  const arrival = nextArrival(g)
+  const risk = g.products.findIndex((_, id) => (forecast(g, id)?.shortage ?? 0) > 0)
   const close = () => set('')
   function act(input: Action) {
     try {
@@ -77,18 +86,27 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     refresh()
     if (input.type === 'price') notify('Preço atualizado.')
     if (input.type === 'hire') notify(staff[input.id].name + ' entrou na equipe!')
-    if (input.type === 'buy') notify('Mercadorias recebidas • ' + stock(g) + ' unidades na loja')
+    if (input.type === 'order' || (input.type === 'mix' && input.remote))
+      notify('Pedido confirmado • ' + reserved(g) + ' unidades em trânsito.')
+    if (input.type === 'borrow') notify('Crédito recebido. Confira os próximos vencimentos.')
+    if (input.type === 'buy' || (input.type === 'mix' && !input.remote))
+      notify('Mercadorias recebidas • ' + stock(g) + ' unidades na loja')
     save(id, g).catch(failure)
     return true
   }
   function advance(hours: number) {
     const n = Math.min(hours, 360 - (g.hour % 360))
-    const before = stock(g)
+    const before = stock(g),
+      received = g.received,
+      delayed = g.delayedUnits,
+      sold = g.units
     if (!act({ type: 'advance', hours: n })) {
       pause(true)
       return
     }
-    if (sound && before > stock(g)) tone(850)
+    if (sound && sold < g.units) tone(850)
+    if (g.received > received) notify('Entrega recebida • ' + (g.received - received) + ' unidades.')
+    else if (g.delayedUnits > delayed) notify('A cooperativa atrasou um dia. Confira Entregas.')
     if (g.hour % 360 === 0) {
       pause(true)
       set('Fechamento mensal')
@@ -147,6 +165,12 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     }
   }
   function go(label: string) {
+    if (label === 'Próxima entrega') {
+      pause(true)
+      close()
+      advance(nextArrival(g) - g.hour)
+      return
+    }
     if (label === 'Abrir loja') return open()
     if (label === 'Cidade' || label === 'Loja') {
       visit(label === 'Cidade')
@@ -169,7 +193,9 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
     { name: city ? 'Loja' : 'Cidade', icon: city ? Store : Map },
     { name: 'Construção', icon: Hammer },
     { name: 'Estoque', icon: Boxes },
+    { name: 'Entregas', icon: Truck },
     { name: 'Equipe', icon: Users },
+    { name: 'Crédito', icon: Landmark },
     { name: 'Finanças', icon: ChartNoAxesCombined },
     { name: 'Jornal', icon: Newspaper },
     { name: 'Conquistas', icon: Trophy },
@@ -288,6 +314,27 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                   {stock(g)} / {space(g)}
                 </b>
               </button>
+              {g.shipments.length > 0 && (
+                <button className="full" onClick={() => go('Entregas')}>
+                  <Truck />
+                  {reserved(g)} em trânsito • {arrival - g.hour}h até a próxima
+                </button>
+              )}
+              {g.open && risk >= 0 && (
+                <button className="full risk" onClick={() => go('Estoque')}>
+                  Risco de falta • {catalog[risk].name}
+                </button>
+              )}
+              {insolvent && (
+                <button className="full risk" onClick={() => go('Fim da operação')}>
+                  Sem capital para operar
+                </button>
+              )}
+              {eligible(g) && (
+                <button className="full risk" onClick={() => go('Crédito')}>
+                  Avaliar capital de giro
+                </button>
+              )}
               {a.due < 0 && (
                 <p className="negative">
                   Em aberto • {money(-a.due)}. As próximas vendas pagam essa dívida.
@@ -384,6 +431,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
       </footer>
       {modal && modal !== 'Configurações' && (
         <Panel
+          key={modal}
           title={modal}
           close={close}
           wide={['Estoque', 'Finanças', 'Fechamento mensal'].includes(modal)}
@@ -479,6 +527,8 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
             </>
           )}
           {modal === 'Estoque' && <Trade g={g} act={act} tips={tips} />}
+          {modal === 'Entregas' && <Deliveries g={g} go={go} />}
+          {modal === 'Crédito' && <Credit g={g} act={act} />}
           {modal === 'Equipe' && (
             <>
               <p>
@@ -519,6 +569,7 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                 vencem mesmo se a loja estiver fechada.
               </p>
               {[
+                ...(Number.isFinite(arrival) ? [['Próxima entrega', arrival - g.hour]] : []),
                 ['Um dia', 12],
                 ['Uma semana', 84],
                 ['Fechar mês', 360],
@@ -586,6 +637,35 @@ export function Career({ g, id, modal, set, sound, tips, reduce, notify, leave, 
                   )}
                 </div>
               ))}
+            </>
+          )}
+          {modal === 'Fim da operação' && (
+            <>
+              <h3>{g.name}</h3>
+              <p>
+                Seu caixa e seu estoque acabaram. Não há entregas pendentes e você já usou o crédito
+                disponível.
+              </p>
+              <div className="line">
+                Meses encerrados <b>{g.months.length}</b>
+              </div>
+              <div className="line">
+                Resultado acumulado <b>{money(ticker.retained)}</b>
+              </div>
+              <div className="line">
+                Dívidas <b>{money(ticker.liabilities)}</b>
+              </div>
+              <p>
+                Na próxima tentativa, reserve pelo menos {money(rent(g) + payroll(g.workers))} para
+                aluguel e folha, além do dinheiro da reposição. Você pode consultar os relatórios ou
+                salvar este histórico e iniciar outra carreira pelo menu.
+              </p>
+              <button className="full" onClick={() => go('Finanças')}>
+                Revisar finanças
+              </button>
+              <button className="primary full" onClick={() => manual(true)}>
+                Salvar e voltar ao início
+              </button>
             </>
           )}
           {modal === 'Menu' && (

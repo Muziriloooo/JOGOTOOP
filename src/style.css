@@ -764,3 +764,37 @@ dialog::backdrop {
   top: auto;
   right: auto;
 }
+
+.vendors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.vendors button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.vendors button.active {
+  border: 2px solid var(--green);
+  padding: 10px 13px;
+}
+.risk {
+  color: var(--gold);
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  accent-color: var(--green);
+  margin: 14px 0;
+}
+small svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+@media (max-width: 480px) {
+  .vendors {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Store, Plus, Minus, LocateFixed } from 'lucide-react'
 import { districts } from '../systems/economy'
-import { fixture, point } from './fixtures'
+import { fixture, point, delivery } from './fixtures'
 import { type Game, stock } from './engine'
 import { money } from '../ui/common'
 type C = CanvasRenderingContext2D
@@ -96,6 +96,8 @@ export function World({ interact, reduce, g, city, build, select, place, paused,
       clock = 0,
       phase = 0,
       tick = g.hour
+    let lastDelivery = g.lastDelivery,
+      unloading = 1
     const keys = new Set<string>()
     const walk = (v: number, to: number, dt: number) =>
       v + Math.sign(to - v) * Math.min(dt * 0.13, Math.abs(v - to))
@@ -242,6 +244,14 @@ export function World({ interact, reduce, g, city, build, select, place, paused,
           })
         }
         draws.sort((a, b) => a.y - b.y).forEach((d) => d.fn())
+        if (g.lastDelivery !== lastDelivery) {
+          unloading = 0
+          lastDelivery = g.lastDelivery
+        }
+        if (unloading < 1 && !reduce) {
+          delivery(c, unloading)
+          if (!latest.current.modal) unloading += dt / 3100
+        }
         if (g.hour % 12 >= 10) rect(c, 0, 0, 720, 480, '#31265430')
       }
       animation = requestAnimationFrame(draw)

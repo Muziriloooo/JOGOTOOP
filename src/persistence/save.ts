@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { profile, action, historyLimit, create, run, type Game } from '../game/engine'
 const format = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   player: profile,
   history: z.array(action).max(historyLimit),
   date: z.int().nonnegative(),
@@ -14,7 +14,7 @@ function checksum(data: string) {
   return (n >>> 0).toString(16)
 }
 export function encode(g: Game, date = Date.now()): Save {
-  const data = { version: 1 as const, player: g.player, history: structuredClone(g.history), date }
+  const data = { version: 2 as const, player: g.player, history: structuredClone(g.history), date }
   return { ...data, checksum: checksum(JSON.stringify(data)) }
 }
 export function decode(input: unknown) {
@@ -22,6 +22,8 @@ export function decode(input: unknown) {
   if (checksum(JSON.stringify(data)) !== hash) throw Error('Arquivo corrompido')
   const g = create(data.player)
   for (const a of data.history) {
+    if (data.version === 1 && (a.type === 'order' || a.type === 'borrow' || a.type === 'mix'))
+      throw Error('Comando incompatível com v1')
     run(g, a)
   }
   return g

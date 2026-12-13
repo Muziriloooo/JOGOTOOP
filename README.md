@@ -11,7 +11,17 @@ Jogo de estratégia em português para navegador desktop. A primeira carreira co
 3. Em **Construção**, escolha o caixa e clique no piso. Repita com uma prateleira. Cada prateleira acomoda 300 itens.
 4. Em **Estoque**, compre um mix e confira os preços do concorrente. Use **Aplicar preço** para testar sua margem. Em **Equipe**, avalie se vale a pena contratar. Você pode atender sozinho.
 5. Use **Abrir loja**. Observe os clientes, o dinheiro recebido e os itens restantes. Avance uma semana e reponha os produtos em falta. O **Jornal** informa os efeitos do mês.
-6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as oito conquistas.
+6. Use **Avançar → Fechar mês** para pagar as despesas automaticamente e consultar o resultado. Compare o lucro com a variação do caixa. Revise as decisões e tente completar as dez conquistas.
+
+## Novidades da versão 0.2.0
+
+- **Estoque** compara os custos por produto. O Atacado Serra entrega na hora. A Cooperativa Vale exige pagamento e reserva de espaço agora, com chegada em dois ou três dias. O frete já está incluído.
+- **Entregas** mostra as viagens, previsões e atrasos. Avance até a próxima chegada para ver o caminhão descarregar na loja. Se o mês terminar antes, examine o fechamento e retome a viagem.
+- **Previsão de falta** usa a demanda observada em até sete dias de funcionamento. Começa após doze horas abertas. Reponha com antecedência ou use o atacadista local para cobrir uma falta imediata.
+- **Crédito** oferece uma única linha de R$ 6.000 se o caixa cair abaixo de R$ 2.000. Confira juros e parcelas antes de contratar. A inadimplência mantém a dívida em aberto.
+- **Primeiro fechamento** liga o lucro da DRE aos ativos do balanço e à variação do caixa. Desative a assistência em Configurações se preferir analisar por conta própria.
+
+Para transferir uma carreira da versão anterior, use **Menu → Exportar** no jogo antigo e **Carregar jogo → Importar carreira** no novo. A importação cria uma carreira separada. Guarde o arquivo antigo, pois a versão 0.1.0 não lê os novos arquivos.
 
 ## Controles
 
@@ -56,7 +66,7 @@ Para os testes de interface, use `npx playwright install chromium` ou informe o 
 
 ## Escopo
 
-Um estabelecimento, três mercadorias, dois atendentes possíveis, um atacadista e um concorrente simulado. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Nesse caso, comece outra partida ou importe uma cópia anterior. O jogo ainda não tem empréstimos jogáveis, falência formal, filiais, produção, academia ou multijogador.
+Um estabelecimento, três mercadorias, dois atendentes possíveis, dois fornecedores e um concorrente simulado. A economia simplifica impostos e calendário. A falta simultânea de caixa e estoque pode inviabilizar a carreira. Se o crédito já foi usado e não houver entregas, consulte o resumo do fim da operação e salve o histórico antes de recomeçar. O jogo ainda não tem falência formal, filiais, produção, academia ou multijogador.
 
 Consulte [design](GAME_DESIGN.md), [arquitetura](ARCHITECTURE.md), [economia](ECONOMY_MODEL.md), [contabilidade](ACCOUNTING_MODEL.md), [balanceamento](BALANCING.md), [aprendizagem](LEARNING_MAP.md), [salvamentos](SAVE_FORMAT.md), [plano de entregas](ROADMAP.md) e [histórico](CHANGELOG.md).
 

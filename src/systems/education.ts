@@ -1,8 +1,18 @@
 import { type Game, stock, space } from '../game/engine'
+import { eligible } from './credit'
 import { catalog } from './economy'
 import { count } from './inventory'
 import { statement } from './accounting'
 export function guide(g: Game): [string, string] {
+  if (!stock(g) && g.shipments.length)
+    return ['Entregas', 'Você já pagou por mercadorias. Avance até a chegada para abastecer a loja.']
+  if (!stock(g) && eligible(g))
+    return ['Crédito', 'O caixa está baixo. Confira as parcelas antes de financiar a reposição.']
+  if (!stock(g) && g.creditMonth !== null && g.book.balances.cash === 0)
+    return [
+      'Fim da operação',
+      'A loja não tem recursos para continuar. Revise o resultado e planeje sua próxima tentativa.',
+    ]
   if (!g.furniture.some((f) => f.kind === 'Caixa'))
     return ['Construção', 'Posicione um caixa para atender clientes.']
   if (!space(g)) return ['Construção', 'Instale uma prateleira para guardar 300 unidades.']

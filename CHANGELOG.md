@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 0.2.0 • 13 de dezembro de 2026
+
+- Segundo fornecedor com preço, frete, cota, viagens, reservas, atrasos e animação de recebimento. Um comando de mix valida todos os itens antes de debitar o caixa.
+- Estimativa de cobertura por mercadoria, alertas de falta e participação do fornecedor nas compras.
+- Capital de giro com amortização, juros e controle de vencidos. Resumo de encerramento para a loja sem recursos. Mais duas conquistas.
+- Primeiro fechamento guiado. Balanço e DRE agora distinguem mercadoria em trânsito, financiamento e juros.
+- Leitura de carreiras v1 e gravação v2. Compatibilidade conferida contra histórico e resultados capturados com a versão anterior.
+
+### Verificações desta entrega
+
+Passaram os 26 testes do Vitest, a compilação TypeScript e Vite e os sete testes de interface no Chromium em Linux. Foram exercitados atraso e recebimento após recarga, reserva de espaço, cota diária, estoque em trânsito na virada mensal, resgate por crédito, quitação, falta de recursos e importação de carreira antiga. A edição portátil foi testada como documento único com acesso a recursos externos bloqueado. O duplo clique no Windows permanece sem teste.
+
 ## 0.1.0 • 13 de dezembro de 2026
 
 Primeira carreira comercial em São Paulo. Inclui personagens configuráveis, três bairros, montagem e exploração da loja, concorrência, eventos mensais, preços, contratações, relatórios e conquistas. Gravação em IndexedDB, recuperação de cópia anterior e intercâmbio JSON. Edição para servidor e HTML autônomo.

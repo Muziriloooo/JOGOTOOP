@@ -10,5 +10,7 @@ export function milestones(g: Game) {
     ['Mês no azul', g.months.some((m, i) => statement(m, g.months[i - 1]).net > 0)],
     ['Um ano no varejo', g.months.length >= 12],
     ['Caixa de seis dígitos', g.peakCash >= 10000000],
+    ['Primeira entrega da cooperativa', g.received > 0],
+    ['Crédito quitado', g.creditMonth !== null && g.book.balances.loan === 0],
   ] as const
 }

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "player": {
+    "name": "Elisa",
+    "age": 22,
+    "profile": 2,
+    "look": 2,
+    "seed": 409
+  },
+  "history": [
+    {
+      "type": "lease",
+      "site": 0,
+      "name": "Empório Sul"
+    },
+    {
+      "type": "place",
+      "kind": "Caixa",
+      "cell": 4
+    },
+    {
+      "type": "place",
+      "kind": "Prateleira",
+      "cell": 8
+    },
+    {
+      "type": "buy",
+      "id": 0,
+      "qty": 100
+    },
+    {
+      "type": "buy",
+      "id": 1,
+      "qty": 100
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 100
+    },
+    {
+      "type": "hire",
+      "id": 1
+    },
+    {
+      "type": "toggle"
+    },
+    {
+      "type": "advance",
+      "hours": 360
+    },
+    {
+      "type": "buy",
+      "id": 2,
+      "qty": 20
+    },
+    {
+      "type": "advance",
+      "hours": 12
+    }
+  ],
+  "date": 1800000000000,
+  "checksum": "f5b6a668"
+}

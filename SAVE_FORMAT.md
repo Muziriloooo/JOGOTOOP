@@ -1,10 +1,10 @@
-# Formato de carreira v1
+# Formato de carreira v2
 
 IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
 
 | Campo JSON | Conteúdo |
 |---|---|
-| version | 1 |
+| version | 2 na gravação, 1 ou 2 na leitura |
 | player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
 | history | Comandos válidos em ordem de execução |
 | date | Milissegundos desde a época Unix |
@@ -16,7 +16,7 @@ O histórico agrupa avanços consecutivos até 360 horas. A carreira suporta 100
 
 ## Compatibilidade
 
-O contrato inicial sem campo method é interpretado como PEPS. Esta é a primeira versão pública. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+O contrato inicial sem campo method é interpretado como PEPS. Os arquivos v1 passam pela verificação original antes da reprodução. O motor recria as contas novas com saldo inicial zero e acumula a série de procura. Os comandos order, mix e borrow só são válidos na v2. A próxima gravação usa a v2. A base local permanece na versão estrutural 1 porque a tabela de slots é a mesma. O jogo antigo não lê a v2. Os arquivos em tests/fixtures foram gerados antes da alteração do motor e permitem conferir a migração. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
 
 ## Backup
 

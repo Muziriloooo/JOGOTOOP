@@ -22,4 +22,12 @@ venda = mínimo(procura, saldo físico, capacidade restante da hora)
 
 O perfil Vendas multiplica o potencial por 1,08. O primeiro produto atendido gira a cada hora. A capacidade inicial é uma unidade por hora. Ana acrescenta duas e Caio três. A procura positiva atendida por inteiro aumenta a reputação em 0,12. Uma falta reduz 0,19. Limites de 0 a 100, início em 50. A diferença entre procura e venda é perdida.
 
-Clientes pagam a empresa. Atacadista, fornecedor de móveis, locador, funcionários e governo recebem as saídas correspondentes. Não há crédito jogável. Renda das famílias, caixa do rival, concorrência entre bairros e inflação geral ficam fora desta versão. A simulação ensina relações de causa e efeito em um mercado aberto simplificado.
+Clientes pagam a empresa. Atacadista, fornecedor de móveis, locador, funcionários e governo recebem as saídas correspondentes. O Banco Horizonte é a fonte externa do capital de giro e recebe juros e principal. Renda das famílias, caixa do rival, concorrência entre bairros e inflação geral ficam fora desta versão. A simulação ensina relações de causa e efeito em um mercado aberto simplificado.
+
+## Compras com prazo de entrega
+
+Custo Vale em centavos por unidade = arredondar(0,86 × preço Serra) + 150 de frete. Cota de 450 unidades por dia comercial, somando os três produtos. Cada pedido reserva espaço e fixa seu custo até a chegada. A participação da cooperativa usa unidades encomendadas divididas pelo total de unidades adquiridas, incluindo as em trânsito.
+
+Pedidos da mesma hora compartilham uma viagem. A chegada prevista ocorre após 24 horas comerciais. Se U(semente, hora do pedido, canal 71) for menor que 0,20 no vencimento, o lote inteiro atrasa mais 12 horas. O teste ocorre uma única vez por viagem. Atrasos afetam a disponibilidade e podem causar perda de vendas.
+
+A janela de demanda contém as últimas 84 horas de loja aberta e começa a fornecer estimativas após 12 observações. Procura diária = 12 × média horária dos pedidos de clientes, incluindo faltas. Cobertura = estoque físico / procura diária. A projeção subtrai a média a cada hora pelas próximas 36 horas e soma as chegadas previstas no fim de cada hora. O maior déficit, arredondado para cima, é a reposição imediata sugerida. A previsão pressupõe preços e procura estáveis. Mudanças sazonais, capacidade de atendimento e atrasos futuros podem alterar as vendas.

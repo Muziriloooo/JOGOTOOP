@@ -4,7 +4,7 @@ import { decode, encode } from '../src/persistence/save'
 
 const click = (p: Page, name: string | RegExp) =>
   p.getByRole('button', { name, exact: true }).first().click()
-async function start(p: Page, name: string) {
+async function furnish(p: Page, name: string) {
   await p.goto('/')
   await click(p, 'Nova carreira')
   await p.getByPlaceholder('Seu nome').fill(name)
@@ -20,6 +20,9 @@ async function start(p: Page, name: string) {
   await click(p, 'Construção')
   await click(p, /^Prateleira/)
   await click(p, 'Espaço 8')
+}
+async function start(p: Page, name: string) {
+  await furnish(p, name)
   await click(p, 'Estoque')
   await click(p, /Comprar mix/)
   await p.getByLabel('Preço de Café especial').fill('38')
@@ -35,7 +38,7 @@ test('carreira de 12 meses, demonstrativos, recarga e arquivo', async ({ page: p
   const errors: string[] = []
   p.on('pageerror', (err) => errors.push(err.message))
   await start(p, 'Lia')
-  await expect(p.locator('aside').getByText('Itens vendidos')).not.toHaveText('Itens vendidos0', {
+  await expect(p.locator('aside').getByText('Itens vendidos').locator('b')).toHaveText(/^[1-9]\d*$/, {
     timeout: 10000,
   })
   await click(p, 'Pausar')
@@ -78,13 +81,11 @@ test('carreira de 12 meses, demonstrativos, recarga e arquivo', async ({ page: p
   await click(p, 'Menu')
   await click(p, 'Salvar e voltar ao início')
   await click(p, 'Carregar jogo')
-  await p
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'teste.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(encode(game))),
-    })
+  await p.locator('input[type=file]').setInputFiles({
+    name: 'teste.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(encode(game))),
+  })
   await expect(p.locator('.hud')).toHaveText(hud)
   await click(p, 'Menu')
   await click(p, 'Salvar e voltar ao início')
@@ -192,4 +193,82 @@ test('retoma a carreira após encerrar e reabrir o Chromium', async ({
   } finally {
     await second.close()
   }
+})
+
+test('reserva um mix, informa atraso e entrega tudo uma única vez após recarga', async ({ page: p }) => {
+  await furnish(p, 'Sofia')
+  await click(p, 'Estoque')
+  await click(p, /Cooperativa Vale/)
+  await click(p, /Pedir mix/)
+  await expect(p.getByRole('dialog')).toContainText('0 vagas de 300')
+  await click(p, 'Fechar')
+  const cash = await p.locator('.hud strong').innerText()
+  await click(p, 'Entregas')
+  await click(p, 'Avançar até a próxima entrega')
+  await click(p, 'Entregas')
+  await expect(p.getByRole('dialog')).toContainText('Atraso de um dia')
+  await p.reload()
+  await click(p, 'Continuar')
+  await click(p, 'Entregas')
+  await click(p, 'Avançar até a próxima entrega')
+  await expect(p.locator('aside')).toContainText('300 / 300')
+  await expect(p.locator('.hud strong')).toHaveText(cash)
+  await click(p, 'Finanças')
+  await click(p, 'Balanço')
+  await expect(p.getByText('Mercadorias em trânsito').locator('b')).toHaveText(/R\$\s*0$/)
+  await click(p, 'Fechar')
+  await click(p, 'Abrir loja')
+  await click(p, 'Avançar')
+  await click(p, 'Fechar mês')
+  await click(p, 'Onde ficou o dinheiro?')
+  await click(p, 'Comparar caixa e lucro')
+  await expect(p.getByRole('dialog')).toContainText('O caixa variou')
+})
+test('recuperação com crédito e retomada de vendas', async ({ page: p }) => {
+  await furnish(p, 'Bruno')
+  await click(p, 'Crédito')
+  await expect(p.getByRole('button', { name: /Contratar crédito/ })).toBeDisabled()
+  await click(p, 'Fechar')
+  for (let i = 0; i < 12; i++) {
+    await click(p, 'Avançar')
+    await click(p, 'Fechar mês')
+    await click(p, 'Fechar')
+  }
+  await click(p, 'Crédito')
+  await click(p, /Contratar crédito/)
+  await expect(p.getByRole('dialog')).toContainText('Saldo do empréstimo')
+  await click(p, 'Fechar')
+  await click(p, 'Estoque')
+  await p.getByLabel('Quantidade de Café especial').fill('50')
+  await click(p, /^Comprar R\$/)
+  await click(p, 'Fechar')
+  await click(p, 'Abrir loja')
+  await click(p, 'Avançar')
+  await click(p, 'Uma semana')
+  await expect(p.locator('aside').getByText('Itens vendidos').locator('b')).toHaveText(/^[1-9]\d*$/)
+  await click(p, 'Estoque')
+  await expect(
+    p
+      .getByRole('dialog')
+      .getByText(/Risco de faltar/)
+      .first(),
+  ).toBeVisible()
+  await click(p, 'Fechar')
+  for (let i = 0; i < 5; i++) {
+    await click(p, 'Avançar')
+    await click(p, 'Fechar mês')
+    await click(p, 'Fechar')
+  }
+  await click(p, 'Sem capital para operar')
+  await expect(p.getByRole('dialog')).toContainText('Dívidas')
+  await click(p, 'Salvar e voltar ao início')
+  await expect(p.getByRole('button', { name: 'Nova carreira' })).toBeVisible()
+})
+test('importa a versão 0.1.0 e preserva a data e o caixa', async ({ page: p }) => {
+  await p.goto('/')
+  await click(p, 'Carregar jogo')
+  await p.locator('input[type=file]').setInputFiles('tests/fixtures/carreira-v1.json')
+  await expect(p.locator('.hud strong')).toHaveText(/R\$\s*19\.678/)
+  await expect(p.locator('.clock')).toContainText('2 Fev 2026')
+  await expect(p.locator('aside')).toContainText('14 / 300')
 })

@@ -2,7 +2,7 @@
 
 - [x] 0 • Design, arquitetura modular, modelos econômico e contábil, direção visual, mapa de aprendizagem e critérios de aceitação.
 - [x] 1 • Menu, personagem, cidade, câmera, loja, construção, relógio, inventário, compras, vendas, partidas dobradas e persistência. A carreira de teste completou doze fechamentos no navegador.
-- [ ] 2 • Primeiro negócio completo. Esta versão já traz preços, clientes, contratação, rival, eventos, PEPS, média móvel, relatórios e orientação contextual. Próxima entrega sugerida abaixo.
+- [x] 2 • Primeira loja com dois fornecedores, pedidos em trânsito, previsão de falta, contratação, preços, concorrência, eventos, PEPS, média móvel, demonstrações, tutorial opcional e recuperação por crédito.
 - [ ] 3 • Filiais, contratos, bancos, marketing e negociações.
 - [ ] 4 • Produção industrial, galpões, transporte e entregas.
 - [ ] 5 • Carreira, mentores, academia e campanhas.
@@ -14,4 +14,6 @@
 
 ## Próximo ciclo
 
-Adicionar um segundo fornecedor com custo e prazo diferentes, previsão de ruptura, orientação para o primeiro fechamento e saída para empresas insolventes. Antes de lançar, reproduzir saves v1, testar atrasos sem recebimentos em dobro, conciliar mercadoria em trânsito e comparar estratégias com sementes fixas. Medir a dificuldade em partidas com jogadores.
+A fase 3 começa com a expansão para um segundo ponto na cidade. Separar estoque, compras, equipe e caixa por filial. Registrar transferências internas sem duplicar receita e criar um teste de consolidação antes de permitir várias lojas. Preservar as carreiras v1 e v2 como empresas de uma unidade. A linha emergencial atual cobre uma parte do sistema bancário. Negociações, outras linhas, prazos comerciais e marketing continuam pendentes.
+
+O balanceamento atual foi verificado por simulações e testes de interface. A avaliação de dificuldade e diversão por jogadores continua em aberto.

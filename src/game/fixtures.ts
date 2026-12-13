@@ -89,3 +89,42 @@ export function fixture(c: CanvasRenderingContext2D, f: Fixture, g: Game) {
     r(23, base + 1, 6, 1, '#945534')
   }
 }
+
+// Caminhão da cooperativa e carrinho de carga no recebimento.
+export function delivery(c: CanvasRenderingContext2D, t: number) {
+  const x = Math.round(t < 0.3 ? -104 + t * 1180 : t > 0.73 ? 250 + (t - 0.73) * 1800 : 250)
+  const r = (dx: number, dy: number, w: number, h: number, color: string) => {
+    c.fillStyle = color
+    c.fillRect(x + dx, 447 + dy, w, h)
+  }
+  const ink = '#13253a'
+  r(2, 5, 102, 9, '#0004')
+  r(0, -37, 74, 41, ink)
+  r(2, -35, 70, 36, '#fff6c8')
+  r(3, -32, 68, 25, '#087056')
+  r(3, -9, 68, 3, '#36b189')
+  r(72, -25, 23, 29, ink)
+  r(74, -23, 19, 24, '#f59921')
+  r(94, -11, 8, 16, ink)
+  r(94, -9, 6, 11, '#e28825')
+  r(77, -21, 15, 12, ink)
+  r(79, -20, 12, 9, '#94d7f3')
+  r(97, -7, 4, 4, '#fffbad')
+  for (const dx of [10, 52, 78]) {
+    r(dx, -3, 13, 14, ink)
+    r(dx + 3, 0, 7, 8, '#a8a4a4')
+    r(dx + 5, 2, 3, 4, ink)
+  }
+  c.fillStyle = '#ffefac'
+  c.font = 'bold 12px Manrope'
+  c.fillText('VALE', x + 21, 431)
+  if (t > 0.3 && t < 0.78) {
+    const y = Math.round(425 - (t - 0.3) * 174)
+    c.fillStyle = '#77462c'
+    c.fillRect(350, y, 22, 16)
+    c.fillStyle = '#d9914f'
+    c.fillRect(352, y + 2, 18, 12)
+    c.fillStyle = '#ffdf91'
+    c.fillRect(359, y + 2, 4, 12)
+  }
+}

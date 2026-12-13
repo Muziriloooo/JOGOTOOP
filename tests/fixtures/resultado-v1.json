@@ -1,0 +1,70 @@
+{
+  "balances": {
+    "cash": 1967800,
+    "stock": 43680,
+    "fixed": 180000,
+    "loss": -7500,
+    "due": 0,
+    "capital": -2000000,
+    "sales": -1211800,
+    "cost": 703120,
+    "rent": 90000,
+    "pay": 180000,
+    "tax": 47200,
+    "wear": 7500,
+    "loan": 0,
+    "interest": 0,
+    "receivable": 0,
+    "advance": 0
+  },
+  "months": [
+    {
+      "cash": 1998400,
+      "stock": 0,
+      "fixed": 180000,
+      "loss": -7500,
+      "due": 0,
+      "capital": -2000000,
+      "sales": -1180000,
+      "cost": 684400,
+      "rent": 90000,
+      "pay": 180000,
+      "tax": 47200,
+      "wear": 7500,
+      "loan": 0,
+      "interest": 0,
+      "receivable": 0,
+      "advance": 0
+    }
+  ],
+  "units": 306,
+  "rep": 58.79000000000086,
+  "products": [
+    {
+      "price": 3700,
+      "rival": 3734,
+      "lots": [],
+      "sold": 100
+    },
+    {
+      "price": 2800,
+      "rival": 2774,
+      "lots": [],
+      "sold": 100
+    },
+    {
+      "price": 5300,
+      "rival": 5395,
+      "lots": [
+        {
+          "qty": 14,
+          "unit": 3120,
+          "purchase": 3120,
+          "hour": 360,
+          "supplier": "Atacado Serra"
+        }
+      ],
+      "sold": 106
+    }
+  ]
+}
