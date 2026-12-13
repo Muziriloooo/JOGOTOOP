@@ -1,0 +1,35 @@
+import { type Game, stock, space } from '../game/engine'
+import { catalog } from './economy'
+import { count } from './inventory'
+import { statement } from './accounting'
+export function guide(g: Game): [string, string] {
+  if (!g.furniture.some((f) => f.kind === 'Caixa'))
+    return ['Construção', 'Posicione um caixa para atender clientes.']
+  if (!space(g)) return ['Construção', 'Instale uma prateleira para guardar 300 unidades.']
+  if (!stock(g)) return ['Estoque', 'Compre produtos no atacado. Diversifique para perder menos vendas.']
+  if (!g.history.some((a) => a.type === 'price') && !g.units)
+    return ['Estoque', 'Compare o preço com o rival. Aplique o valor que deseja testar e abra a loja.']
+  if (!g.open) return ['Abrir loja', 'Tudo pronto! Abra as portas e inicie o relógio.']
+  if (!g.workers.length)
+    return ['Equipe', 'Contrate um atendente para vender mais de uma unidade por hora.']
+  if (g.products.some((p) => p.price > p.rival * 1.3))
+    return ['Estoque', 'Seu preço está alto em relação à concorrência. Teste uma redução.']
+  const missing = g.products.findIndex((p) => !count(p.lots))
+  if (missing !== -1)
+    return ['Estoque', catalog[missing].name + ' em falta. A procura não atendida reduz a reputação.']
+  if (stock(g) < 60)
+    return ['Estoque', 'Poucos itens nas prateleiras. Reponha antes de perder clientes.']
+  if (!g.months.length) return ['Tempo', 'Avance uma semana para testar a sua margem.']
+  return ['Finanças', 'Confira o resultado e reserve caixa para as despesas.']
+}
+export function lesson(s: ReturnType<typeof statement>) {
+  if (!s.revenue)
+    return 'Sem vendas, os custos fixos consomem o caixa. Confira estoque, preços e abertura da loja.'
+  if (s.gross <= 0)
+    return 'A receita não cobre o custo dos itens vendidos. Verifique os preços antes de repor.'
+  if (s.net < 0)
+    return 'A margem bruta não cobriu todas as despesas. Venda mais por hora ou aumente a margem sem perder demanda.'
+  if (s.change < s.net)
+    return 'O caixa cresceu menos que o lucro. Compras de estoque e móveis usam dinheiro antes de virar despesa.'
+  return 'A margem pagou as despesas. Compare o caixa com o lucro antes de investir em mais estoque.'
+}

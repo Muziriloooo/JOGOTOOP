@@ -1,0 +1,23 @@
+# Formato de carreira v1
+
+IndexedDB, base empire, tabela slots, chave id. Cada carreira possui current e até uma cópia previous. O menu ordena pela data de gravação. O jogo salva após cada comando e no botão Salvar. Uma única transação troca a versão corrente e a anterior. O carregamento tenta reconstruir a atual e, em caso de erro, recupera a anterior em outro slot. A importação também cria outro slot.
+
+| Campo JSON | Conteúdo |
+|---|---|
+| version | 1 |
+| player | Nome, idade inicial, perfil, aparência e semente de 0 a 999999 |
+| history | Comandos válidos em ordem de execução |
+| date | Milissegundos desde a época Unix |
+| checksum | FNV-1a de 32 bits em hexadecimal sobre o JSON dos campos anteriores em ordem de esquema, por unidade UTF-16 |
+
+O checksum detecta danos acidentais. Qualquer pessoa com o arquivo pode recalculá-lo. Evite importar arquivos de fontes desconhecidas. O Zod valida o formato, depois o motor reproduz cada comando, inclusive validações de caixa e estoque. Saldos, lotes, funcionários, mobiliário, conquistas e relatórios são reconstruídos. Posição visual, zoom, janelas e velocidade são transitórios. O jogo sempre retoma em pausa. Preferências ficam em localStorage.
+
+O histórico agrupa avanços consecutivos até 360 horas. A carreira suporta 100 mil comandos armazenados ou 100 anos simulados. O custo de carregamento cresce com a duração. Não edite uma mesma carreira em duas abas simultaneamente.
+
+## Compatibilidade
+
+O contrato inicial sem campo method é interpretado como PEPS. Esta é a primeira versão pública. Versões desconhecidas são recusadas. Para alterar o contrato ou os coeficientes econômicos, mantenha o leitor anterior, teste um arquivo de referência e migre uma cópia verificando saldos, estoque, tempo e demonstrações antes de substituir dados.
+
+## Backup
+
+Em Menu, use Exportar para guardar um JSON. Para restaurar, use Carregar jogo e Importar carreira. Arquivos locais, perfis, portas e navegadores podem ter áreas de armazenamento diferentes. Exporte antes de limpar o navegador, trocar de máquina ou atualizar a versão portátil. Os arquivos incluem o nome escolhido pelo jogador.

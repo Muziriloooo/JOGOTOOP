@@ -1,0 +1,62 @@
+import { z } from 'zod'
+import { profile, action, historyLimit, create, run, type Game } from '../game/engine'
+const format = z.object({
+  version: z.literal(1),
+  player: profile,
+  history: z.array(action).max(historyLimit),
+  date: z.int().nonnegative(),
+  checksum: z.string(),
+})
+type Save = z.infer<typeof format>
+function checksum(data: string) {
+  let n = 2166136261
+  for (let i = 0; i < data.length; i++) n = Math.imul(n ^ data.charCodeAt(i), 16777619)
+  return (n >>> 0).toString(16)
+}
+export function encode(g: Game, date = Date.now()): Save {
+  const data = { version: 1 as const, player: g.player, history: structuredClone(g.history), date }
+  return { ...data, checksum: checksum(JSON.stringify(data)) }
+}
+export function decode(input: unknown) {
+  const { checksum: hash, ...data } = format.parse(input)
+  if (checksum(JSON.stringify(data)) !== hash) throw Error('Arquivo corrompido')
+  const g = create(data.player)
+  for (const a of data.history) {
+    run(g, a)
+  }
+  return g
+}
+type Slot = { id: string; current: Save; previous?: Save }
+let db: Promise<IDBDatabase> | undefined
+function database() {
+  return (db ??= new Promise((resolve, reject) => {
+    const req = indexedDB.open('empire', 1)
+    req.onupgradeneeded = () => req.result.createObjectStore('slots', { keyPath: 'id' })
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  }))
+}
+export async function save(id: string, g: Game) {
+  const current = encode(g)
+  const conn = await database()
+  return new Promise<void>((ok, fail) => {
+    const tx = conn.transaction('slots', 'readwrite'),
+      store = tx.objectStore('slots')
+    const req = store.get(id)
+    req.onsuccess = () => {
+      const old: Slot | undefined = req.result
+      store.put({ id, current, previous: old?.current })
+    }
+    tx.oncomplete = () => ok()
+    tx.onabort = () => fail(tx.error)
+  })
+}
+export async function slots(): Promise<Slot[]> {
+  const conn = await database()
+  return new Promise((ok, fail) => {
+    const req = conn.transaction('slots').objectStore('slots').getAll()
+    req.onsuccess = () =>
+      ok(req.result.sort((a: Slot, b: Slot) => (b.current?.date ?? 0) - (a.current?.date ?? 0)))
+    req.onerror = () => fail(req.error)
+  })
+}
